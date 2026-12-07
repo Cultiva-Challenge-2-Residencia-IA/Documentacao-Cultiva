@@ -1,6 +1,6 @@
 # App
 
-O App é Android, feito com Expo (React Native) e distribuído por APK. Ele guarda a conta e os registros no Supabase e chama a API de IA só para o que usa inteligência artificial.
+O App é feito com Expo (React Native). No Android é distribuído por APK; no iPhone e em navegadores roda como versão web (PWA), publicada no Cloudflare Pages. Ele guarda a conta e os registros no Supabase e chama a API de IA só para o que usa inteligência artificial.
 
 [![Abas do App, Supabase e API de IA](../assets/sistema/02-app.png)](../assets/sistema/02-app.png){ target=_blank }
 
@@ -12,7 +12,7 @@ O App é Android, feito com Expo (React Native) e distribuído por APK. Ele guar
 |---|---|
 | **Hoje** | Check-in do dia (corpo, mente, prioridade e nota), água e resumo do dia. A RPC `record_daily_checkin` cria tarefas a partir do check-in |
 | **Agentes** | Chat com os agentes de Nutrição e de Saúde Física, scanner de foto e PDF, importação de plano alimentar e ficha de treino, cadernos e relatórios. Mental e Estudos aparecem como "em desenvolvimento" |
-| **Agenda** | Semana e dia, tarefas e lembretes locais (notificações no aparelho) |
+| **Agenda** | Semana e dia, tarefas e lembretes locais (notificações no aparelho, só no Android) |
 | **Registros** | Histórico com filtros e exportação em CSV |
 | **Perfil** | Consentimentos, exclusão de conversas e exclusão da conta |
 
@@ -51,6 +51,24 @@ Quatro migrações criam as tabelas `checkins`, `tasks`, `notes`, `note_files`, 
 - **Apagar conversas:** apaga no Supabase e na API.
 - **Excluir conta:** o App apaga o histórico na API (um erro aí não bloqueia) e depois chama `delete_my_account`.
 
+## Versão web (PWA) e iPhone
+
+Não há app nativo para iPhone: a distribuição pela App Store e pelo TestFlight exige conta paga da Apple. No iPhone, a pessoa abre o endereço da versão web no Safari (ou no Chrome do iOS) e usa **Compartilhar, depois Adicionar à Tela de Início**. O iPhone não tem botão "Instalar", e o site não consegue abrir esse menu. Por isso, na tela de login, um aviso ensina o caminho. Ele volta a cada login novo e não aparece no app já instalado, no Android nem no computador.
+
+Diferenças em relação ao app Android:
+
+- **Lembretes:** não existem na versão web, e a tela avisa.
+- **Sessão:** fica no `localStorage` do navegador. No Safari comum, o iOS pode apagá-la depois de cerca de 7 dias sem uso; instalada na Tela de Início, isso em geral não acontece.
+- **Arquivos:** a exportação em CSV e os anexos são baixados pelo navegador, em vez de abrir o compartilhamento do sistema.
+- **API de IA:** o endereço da versão web precisa estar em `CULTIVA_CORS_ORIGENS` na API.
+
+A versão web só foi testada num navegador de computador com user agent de iPhone. A validação num iPhone real está em [Pendências](../pendencias.md).
+
 ## Distribuição
 
-O APK sai do GitHub Actions a cada push na `main`: `expo prebuild`, `gradlew assembleRelease`, assinatura e publicação de um GitHub Release (`cultiva-<versão>-<código>.apk`). A versão atual está na lista de releases do repositório do App. Veja [Qualidade, LLMOps e deploy](qualidade-e-deploy.md).
+Todo PR de release (da `develop` para a `main`) entrega os dois canais juntos, salvo exceção justificada na descrição do PR:
+
+- **Android:** o `release-apk.yml` compila, assina e publica o APK (`cultiva-<versão>-<código>.apk`) num GitHub Release, mas só quando `version` ou `versionCode` mudam no `app.json`.
+- **iPhone e navegadores:** o `release-web.yml` gera a versão web e publica no Cloudflare Pages a cada push na `main` que altere o app.
+
+A versão atual está na lista de releases do repositório do App. Veja [Qualidade, LLMOps e deploy](qualidade-e-deploy.md).

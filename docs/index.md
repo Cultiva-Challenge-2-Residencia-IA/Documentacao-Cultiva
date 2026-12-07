@@ -16,7 +16,7 @@ hide:
 
 > **Pergunta essencial:** como a IA pode transformar bons hábitos em decisões simples e sustentáveis, sem substituir o profissional?
 
-O CULTIVA é um aplicativo Android que reúne registros, agenda e agentes de IA por área. Em produção, o App tem check-in diário, agenda e chat com os agentes de **Nutrição** e de **Saúde Física**, que esclarecem dúvidas **sempre com fontes** e apoiam o planejamento da rotina. **Estudos** e **Saúde Mental** ainda estão em desenvolvimento.
+O CULTIVA é um aplicativo, para Android (APK) e para iPhone e navegadores (versão web instalável pela Tela de Início), que reúne registros, agenda e agentes de IA por área. Em produção, o App tem check-in diário, agenda e chat com os agentes de **Nutrição** e de **Saúde Física**, que esclarecem dúvidas **sempre com fontes** e apoiam o planejamento da rotina. **Estudos** e **Saúde Mental** ainda estão em desenvolvimento.
 
 !!! warning "Limite inegociável"
     A IA oferece apoio educativo e organizacional. **Não diagnostica, não prescreve** e não substitui a avaliação ou a orientação individualizada de profissionais.

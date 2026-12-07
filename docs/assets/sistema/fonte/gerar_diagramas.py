@@ -205,7 +205,7 @@ boards = []
 # ---------------------------------------------------------------- 1. Visão geral
 d = Diagram("Main", "Visão geral do CULTIVA em produção", 1440, 736, "Visão geral: o que está no ar")
 pessoa = d.card(64, 360, 160, 80, T("Pessoa", "usa o app no celular"))
-app = d.card(336, 340, 240, 120, T("App CULTIVA", "Android, Expo. Hoje, Agentes, Agenda, Registros, Perfil"))
+app = d.card(336, 340, 240, 120, T("App CULTIVA", "Android (APK) e web (PWA), Expo. Hoje, Agentes, Agenda, Registros, Perfil"))
 api = d.card(704, 340, 280, 120, Ta("API de IA", "FastAPI em Docker, numa VPS, exposta pelo Tailscale Funnel"), "a")
 oll = d.card(1112, 340, 264, 120, T("Ollama", "PC com GPU, na tailnet. gemma4:e4b, reserva qwen2.5:7b"))
 sup = d.card(336, 150, 648, 100, T("Supabase", "Auth por e-mail e código; Postgres com RLS guardando as tabelas do App (check-ins, tarefas, notas, mensagens)"))
@@ -503,9 +503,9 @@ for i in range(6):
 lb = [
     ("Pull request", "contra a develop"),
     ("Release", "develop para a main"),
-    ("release-apk.yml", "prebuild, assembleRelease e assinatura"),
-    ("GitHub Release", "APK publicado"),
-    ("Instalação", "a pessoa instala o APK"),
+    ("APK e PWA", "release-apk.yml e release-web.yml, em paralelo"),
+    ("Publicação", "GitHub Release e Cloudflare Pages"),
+    ("Instalação", "APK no Android; Tela de Início no iPhone"),
 ]
 Bc = [d.card(x, 362, 144, 112, T(t_, dt)) for x, (t_, dt) in zip(xs, lb)]
 for i in range(4):

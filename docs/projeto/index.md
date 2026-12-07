@@ -10,7 +10,7 @@
 | **Desafio** | Solução baseada em IA que apoie decisões ligadas à qualidade de vida |
 | **ODS** | 3 (Saúde e Bem-Estar), principal; 4 (Educação de Qualidade), pela aba Estudos |
 | **Público** | Jovens adultos e estudantes (18+). Profissionais participam por cadastro na vitrine |
-| **Solução** | App Android com 5 abas (Hoje, Agentes, Agenda, Registros e Perfil), registros e agenda num núcleo comum e agentes de IA por área, com fontes. Hoje há chat de Nutrição e de Saúde Física; veja [Sistema em produção](../sistema/index.md) |
+| **Solução** | App para Android (APK) e para iPhone e navegadores (versão web, PWA), com 5 abas (Hoje, Agentes, Agenda, Registros e Perfil), registros e agenda num núcleo comum e agentes de IA por área, com fontes. Hoje há chat de Nutrição e de Saúde Física; veja [Sistema em produção](../sistema/index.md) |
 | **Diferencial** | Fluxo integrado registrar, resumir e recomendar nas três áreas, mais vitrine de profissionais |
 | **Limite** | Apoio educativo e organizacional: sem diagnóstico, sem prescrição, sem substituir profissionais |
 
