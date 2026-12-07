@@ -62,7 +62,7 @@ Diferenças em relação ao app Android:
 - **Arquivos:** a exportação em CSV e os anexos são baixados pelo navegador, em vez de abrir o compartilhamento do sistema.
 - **API de IA:** o endereço da versão web precisa estar em `CULTIVA_CORS_ORIGENS` na API.
 
-A versão web só foi testada num navegador de computador com user agent de iPhone. A validação num iPhone real está em [Pendências](../pendencias.md).
+A versão web foi validada num iPhone real e funcionou. O critério de compatibilidade com as duas versões mais recentes de cada plataforma segue como proposta ([RNF24](../requisitos/nao-funcionais.md)), porque a validação foi num aparelho só.
 
 ## Distribuição
 

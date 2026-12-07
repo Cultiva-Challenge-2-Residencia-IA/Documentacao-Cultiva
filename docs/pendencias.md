@@ -6,7 +6,7 @@ O que foi resolvido está marcado e, quando houve PR, com o link para ele. O que
 - [ ] Definir o **limite diário de interações** ou créditos com os agentes (RN13)
 - [ ] Definir o **custo máximo por usuário ativo** antes do piloto (RNF07, RNF19)
 - [x] Escolher as **plataformas-alvo** (RNF24): Android por APK e iPhone e navegadores pela versão web (PWA), publicada no Cloudflare Pages. Não há app nativo para iPhone, porque a distribuição pela App Store e pelo TestFlight exige conta paga da Apple
-- [ ] Validar a **PWA num iPhone real** (RNF24): o aviso e a instalação pela Tela de Início, a câmera, o teclado e a sessão depois de dias sem uso. Até agora ela só foi testada num navegador de computador com user agent de iPhone
+- [x] Validar a **PWA num iPhone real** (RNF24): feita em 07/12/2026, e funcionou. O critério de "2 versões mais recentes de cada plataforma" continua como proposta, porque foi um aparelho só
 - [ ] Definir o **canal dos lembretes** (RF-A14). Hoje os lembretes são notificações locais no aparelho, só no Android; a versão web não tem lembretes
 - [ ] Definir **critérios de apresentação, ordenação e indicação** da vitrine
 - [ ] Definir o **modelo de assinatura** dos profissionais (RN12)
