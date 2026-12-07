@@ -1,5 +1,8 @@
 # Entrega multimodal: Assistente de IA Multimodal
 
+!!! info "Retrato de 30/11/2026"
+    Esta página registra a entrega multimodal e não é reescrita depois. O estado atual do multimodal está em [Multimodal](../sistema/multimodal.md) e em [Sistema em produção](../sistema/index.md); as mudanças depois da entrega estão no [Histórico](../historico.md).
+
 Entrega do Segundo Desafio (prazo: 30/11/2026, 8h). O enunciado pede um assistente que processe pelo menos duas modalidades, com documentação das modalidades, das limitações e dos casos de falha com mitigação, e uma demonstração de como a informação enviada vira resposta.
 
 O código do PDF e das imagens já está mesclado no repositório [CultivaProjetoFase1](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1) ([PR #101](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/101), issue [#95](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/issues/95); [PR #102](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/102), issue [#96](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/issues/96)). A demonstração reproduzível e os artefatos da execução de 26/11/2026 estão no [PR #122](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/122) (issue [#97](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/issues/97)), na pasta [`entrega_multimodal/`](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/tree/main/entrega_multimodal/). O documento formatado para entrega no Teams está em [CULTIVA-entrega-multimodal.pdf](../assets/entregas/CULTIVA-entrega-multimodal.pdf){ target=_blank }.

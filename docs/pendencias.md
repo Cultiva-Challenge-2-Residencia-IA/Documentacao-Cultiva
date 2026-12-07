@@ -1,48 +1,58 @@
 # Pendências e decisões em aberto
 
+O que foi resolvido está marcado e, quando houve PR, com o link para ele. O que mudou está no [Histórico](historico.md), e as decisões, no [Registro de decisões](decisoes.md).
+
 - [ ] Definir **X cliques** máximos por registro (RN08)
 - [ ] Definir o **limite diário de interações** ou créditos com os agentes (RN13)
 - [ ] Definir o **custo máximo por usuário ativo** antes do piloto (RNF07, RNF19)
-- [ ] Escolher as **plataformas-alvo**: Android, iOS ou web responsiva (RNF24)
-- [ ] Definir o **canal dos lembretes** (RF-A14)
+- [x] Escolher as **plataformas-alvo** (RNF24): o App em produção é Android, distribuído por APK. O texto do requisito ainda lista as três opções
+- [ ] Definir o **canal dos lembretes** (RF-A14). Hoje os lembretes são notificações locais no aparelho
 - [ ] Definir **critérios de apresentação, ordenação e indicação** da vitrine
 - [ ] Definir o **modelo de assinatura** dos profissionais (RN12)
-- [ ] Confirmar o **escopo do registro por áudio** (RF-A09)
+- [ ] Confirmar o **escopo do registro por áudio** (RF-A09). O áudio ainda não está no ar
 - [ ] **Calibrar** os valores marcados como "proposta" nos requisitos
 - [ ] Registrar as **decisões das perguntas P1** das [Guiding Questions](guiding-questions.md)
 - [ ] Confirmar que os **requisitos refatorados substituem** a lista original
 - [ ] Uniformizar o texto da **RN03** entre os documentos
 
-## RAG de Nutrição
+## Corpus, busca e avaliação
 
-Itens levantados na [entrega da semana 2](entregas/semana-2.md), atualizados em 12/11/2026. O que mudou desde então está no [Histórico](historico.md), e as decisões, no [Registro de decisões](decisoes.md).
-
-- [x] Definir o **esquema do catálogo de fontes**: resolvido pelo `corpus/manifest.yaml` do CultivaProjetoFase1, que substitui o `sources.yaml` previsto
-- [x] Escolher os **embeddings** iniciais: `paraphrase-multilingual-MiniLM-L12-v2`, local, sem envio de texto a terceiros (RNF05)
-- [x] **Filtrar o índice por fonte aprovada**: só `approval_status: aprovado` entra por padrão (issue #7)
-- [x] **Comparar modelos de embeddings** em português no golden set (issue #15): `multilingual-e5-large` escolhido ([PR #103](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/103), ADR 0006)
-- [ ] Decidir o **banco vetorial definitivo**: ChromaDB na implementação, pgvector na proposta
-- [x] **Aprovar as fontes**: 21 de 22 aprovadas no PR #31 (issue #8)
-- [ ] Decidir sobre a **SBAN**, pendente por possível conflito de interesse (material com marca da Nestlé)
-- [x] **Recuperar o MRR**: o reranker por sobreposição de termos decidia o ranking sozinho; com RRF puro, o MRR do v1 foi de 0,750 para 0,778 ([PR #42](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/42), issue #35). O ganho é pequeno e precisa ser confirmado num conjunto novo
-- [ ] **Incluir os resumos do PubMed** (issue #28). O reranker que favorecia textos em português foi desligado no [PR #42](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/42), então resta decidir se entram no manifesto
+- [x] Definir o **esquema do catálogo de fontes**: o `corpus/manifest.yaml` substituiu o `sources.yaml` previsto
+- [x] Escolher os **embeddings**: `multilingual-e5-large`, local, sem envio de texto a terceiros ([PR #103](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/103), "Comparacao embedding"; ADR 0006)
+- [x] **Filtrar o índice por fonte aprovada**: só `approval_status: aprovado` entra por padrão
+- [x] **Aprovar as fontes** de Nutrição, inclusive a SBAN e as 9 incluídas em 20/11, em 03/12 ([PR #152](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/152), "aprova as 10 fontes pendentes de Nutrição e liga o reranker em Nutrição").
+- [ ] **Aprovar fontes para Estudos**: há 4 candidatas pendentes e nenhum Trecho; o agente de Estudos responde sempre com "não sei"
+- [ ] Decidir o **banco vetorial definitivo**: ChromaDB está em produção; o pgvector é opção no ADR 0006 e não foi implementado
+- [x] **Recuperar o MRR** do ranking ([PR #42](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/42), "RRF puro") e, depois, com o reranker cross-encoder, em Nutrição e Saúde Física
+- [x] **Decidir se PubMed e TACO entram no manifesto** (issue "Decidir se PubMed e TACO entram no manifesto do corpus", fechada em 19/11/2026)
 - [ ] Decidir se as **sínteses de `seed_guidelines`** voltam ao índice: hoje ficam fora por não terem origem verificável
-- [ ] **Detector de risco** com CVV 188 (issue #9, RF-IA03): o portão por léxico entrou no [PR #41](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/41), mas o recall em frases novas é 0,133 ([PR #49](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/49)), longe do mínimo de 0,95. A camada semântica é a [issue #48](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/issues/48). Até lá, nenhum material do grupo deve afirmar que o CULTIVA detecta risco de forma confiável
-- [x] **Benchmark v2** com Trecho e página esperados e `dev`/`test` separados ([PR #40](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/40), issue #13)
+- [ ] **Detector de risco** (RF-IA03): só com o léxico, o recall no lote cego é 0,133, que é o que o CI mede. Com a camada de LLM local, o lote cego 4 teve recall 1,000 e precisão 0,900 ([PR #94](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/94)). Falta medir com pessoas reais e definir como o CI passa a medir a camada de LLM. Até lá, nenhum material do grupo deve afirmar que o léxico sozinho detecta risco de forma confiável
+- [ ] Decidir se a **camada de LLM do portão de sinal de alerta** (`CULTIVA_ALERTA_LLM`) é ligada e **revisar o texto** da mensagem de alerta com a linha do CVV: no `test`, ela subiu o alerta com SAMU de 3 para 17 de 18 casos, mas 2 casos de comportamento alimentar de risco passaram a receber o SAMU em vez do CVV ([PR #148](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/148))
+- [x] **Benchmark v2** com Trecho e página esperados e `dev`/`test` separados ([PR #40](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/40))
 - [ ] Trocar o **gate do CI do benchmark v1 para o v2**
-- [ ] Aprovar a decisão do **provedor de LLM** (issue #16): Ollama local virou o padrão no [PR #45](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/45) (ADR 0003, proposta técnica); antes de usar a Groq com dados reais, falta confirmar contrato de não treinamento, retenção zero e transferência internacional
-- [x] Aplicar a **escolha do modelo local** (issue #55): `gemma4:e4b` com `qwen2.5:7b` de reserva, no [PR #80](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/80) (ADR 0004, proposta técnica)
-- [ ] Medir a **fidelidade do `gemma4:e4b` com o prompt atual** de citação por frase ([issue #67](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/issues/67)); até lá, só a forma das citações foi conferida ([detalhes](qualidade/modelo-local.md#conferencia-com-o-prompt-atual))
-- [x] Responder **"não sei"** sem recusar perguntas que o corpus responde (issue #6, [PR #51](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/51))
-- [ ] Definir os **critérios de busca e seleção de novas fontes** para o corpus (issue #47)
+- [x] Aplicar a **escolha do modelo local**: `gemma4:e4b` com `qwen2.5:7b` de reserva ([PR #80](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/80), ADR 0004)
+- [ ] Levar a **fundamentação** de 83% das frases sustentadas até a meta de 95% (RNF27). A checagem literal pega invenção, não exagero ([PR #85](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/85), "fidelidade do gemma4:e4b (83%) e experimento do prompt v5 desfeito")
+- [x] Responder **"não sei"** sem recusar perguntas que o corpus responde ([PR #51](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/51))
+- [x] Definir os **critérios de busca e seleção de novas fontes** para o corpus (issue "Definir os critérios de busca e seleção de fontes para ingestão no corpus", fechada em 19/11/2026 com as decisões do grupo: janela de 10 anos e checklist de origem, vigência, conflito de interesse e escopo)
 - [ ] Revisar os **22 julgamentos de Trecho** acrescentados ao golden set v2 no [PR #42](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/42), ainda sem revisão humana
+- [ ] Conferir se o **avaliador de evidência** (issue "Avaliador de evidência antes da síntese: os Trechos respondem à pergunta?"), hoje atrás de flags desligadas, volta num novo ciclo: no `test` da régua não cumpriu os critérios ([PR #153](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/153))
 
 ## Sistema multiagentes e contexto
 
 - [ ] Aprovar em grupo o **ADR 0005** (arquitetura multiagentes), revisado em 25/11 com o projetor de contexto ([PR #113](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/113))
-- [ ] Implementar o **projetor de contexto e os Fatos do Usuário** ([issue #112](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/issues/112)), com critérios de avaliação escritos antes de medir
+- [x] Implementar o **projetor de contexto e os Fatos do Usuário** (issue "Projetor de contexto: Fatos do Usuário entre áreas, com consentimento e janela por tokens"), no [PR #119](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/119), "Projetor de contexto, guardrail de prescrição em cascata e redação final"
 - [ ] Revisar com a pessoa encarregada de proteção de dados a seção do **RIPD** sobre os Fatos do Usuário, que inclui condição de saúde (dado sensível), antes de qualquer uso com pessoas reais
 - [ ] Calibrar os valores marcados como proposta: **expiração dos fatos** (90 dias) e **orçamento do Histórico** (2.500 tokens, até 20 mensagens)
+
+## Produção e privacidade
+
+- [ ] Aprovar em grupo os **ADRs 0002, 0004 e 0006**, hoje propostas
+- [ ] Confirmar com o Groq o **contrato de não treinamento, a retenção zero e a transferência internacional**, e com o Langfuse o **contrato de tratamento de dados**, pendentes do ADR 0003
+- [ ] Trocar o **reranker** antes de qualquer uso comercial: o `jina-reranker-v2-base-multilingual` tem licença CC BY-NC 4.0, só para pesquisa e avaliação (por exemplo, `BAAI/bge-reranker-v2-m3`, Apache-2.0)
+- [ ] Documentar o **provedor da VPS** e os passos de recuperação: o `infra/README.md` do backend ainda diz que a API cai para a síntese extrativa sem o Ollama, e que o `/multimodal` fica fora do Funnel até exigir token, o que já não vale
+- [ ] **Limpar as referências antigas ao Groq e às Edge Functions** do README e do plano do App ([PR #22 do App](https://github.com/Cultiva-Challenge-2-Residencia-IA/App/pull/22), aberto)
+- [ ] Decidir a **entrada por áudio** (issue [#155](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/issues/155), "Multimodal: áudio transcrito localmente, com portões e texto editável para confirmação", ainda não mesclada)
+- [ ] Decidir o **contexto do App, as ações propostas e o resumo semanal** (issue [#178](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/issues/178), "Decidir contexto do App, ações propostas e resumo semanal (adendo ao ADR 0005)"), que destrava as issues de contexto e onboarding, de ações propostas e de resumo semanal
 
 ## Entrega multimodal (30/11/2026)
 

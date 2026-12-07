@@ -1,19 +1,143 @@
 # Histórico de mudanças
 
-O que mudou no repositório de código [CultivaProjetoFase1](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1) depois de cada entrega, do mais recente para o mais antigo. Cada linha aponta para o PR com os detalhes, os testes e as limitações.
+O que mudou nos repositórios [CultivaProjetoFase1](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1) (backend de IA) e [App](https://github.com/Cultiva-Challenge-2-Residencia-IA/App) depois de cada entrega, do mais recente para o mais antigo. Cada linha aponta para o PR com os detalhes, os testes e as limitações.
 
-## Depois da semana 2
+## Depois da semana 3 (20/11 a 06/12/2026)
+
+O sistema saiu do protótipo de Nutrição para produção: chat com dois agentes, App Android, importação de documentos, deploy automático e observação no Langfuse. Os PRs estão agrupados por tema, do mais recente para o mais antigo. O estado resultante está em [Sistema em produção](sistema/index.md).
 
 ### Em andamento
 
-Os PRs abertos e a situação de cada um ficam na [lista de pull requests](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pulls) do repositório de código. Esta página registra o que já foi mesclado.
+No backend não há PR aberto em 06/12/2026. No App estão abertos o [#22](https://github.com/Cultiva-Challenge-2-Residencia-IA/App/pull/22), "limpar as referências antigas ao Groq e às Edge Functions", e o [#20](https://github.com/Cultiva-Challenge-2-Residencia-IA/App/pull/20), "validar os secrets do release antes de compilar o APK".
 
-### Mesclados
+### Corpus
 
 | Data | PR | O que mudou |
 |---|---|---|
-| 24/11/2026 | [#102](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/102) | Multimodal: foto de rótulo nutricional (dois leitores independentes — OCR e visão do `gemma4:e4b` — com concordância obrigatória) e foto de documento impresso via OCR (issue #96). Foto de prato retirada do escopo atual e movida para o backlog (decisão de 27/11/2026). Veja [Entregas > Entrega multimodal](entregas/multimodal.md). |
-| 24/11/2026 | [#101](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/101) | Multimodal: resumo e pergunta sobre PDF enviado pelo usuário em memória (RNF26), com citação literal por página (`D<n>`) ou Trecho (`T<n>`), checagem de números com unidade, portões na pergunta e falha fechada para instrução escondida (issue #95). Veja [Entregas > Entrega multimodal](entregas/multimodal.md). |
+| 03/12/2026 | [#152](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/152) | Aprova as 10 fontes pendentes de Nutrição e liga o reranker em Nutrição |
+| 01/12/2026 | [#127](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/127) | Coletor de fontes: busca no Europe PMC e no PubMed, baixa só de domínios confiáveis e cataloga como pendente (issue #106) |
+| 26/11/2026 | [#116](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/116) | Onze artigos de Saúde Física sobre treino de força e recuperação, pendentes de aprovação |
+| 24/11/2026 | [#91](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/91) | Comando para regenerar os candidatos `original_only` em PDF (issue #87) |
+| 24/11/2026 | [#90](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/90) | Caixa dos versaletes da SBME restaurada do texto nativo (issue #72) |
+| 24/11/2026 | [#89](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/89) | `prepare_rag.py` grava caminhos com `/` em qualquer sistema (issue #88) |
+| 21/11/2026 | [#84](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/84) | Nove fontes de Nutrição para lacunas do corpus |
+| 21/11/2026 | [#78](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/78) | Tachado falso removido no CFN e na ABESO (issue #69) |
+| 21/11/2026 | [#71](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/71) | Caixa do Guia restaurada do texto nativo e capitular do Crispim (issue #27) |
+
+### Busca e citações
+
+| Data | PR | O que mudou |
+|---|---|---|
+| 06/12/2026 | [#175](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/175) | Mantém a resposta extrativa quando há caminho do grafo ou registro da TACO (issue #170) |
+| 06/12/2026 | [#173](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/173) | Lacuna do corpus quando o LLM responde sem citação válida |
+| 06/12/2026 | [#153](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/153) | Avaliador de evidência antes da síntese, atrás de flags desligadas; critérios não cumpridos no `test` (issue #130) |
+| 03/12/2026 | [#151](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/151) | Glossário de academia e Subpergunta na busca, ambos desligados; vocabulário de rota de Saúde Física (issue #138) |
+| 03/12/2026 | [#141](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/141) | Grafo causal só chega ao chat junto de um Trecho, sem frase sem fonte nem rótulo interno (issue #133) |
+| 26/11/2026 | [#117](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/117) | Reranker em Saúde Física, filtro de relevância e vocabulário de roteamento (issue #105) |
+| 24/11/2026 | [#103](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/103) | Embeddings `multilingual-e5-large` no lugar do MiniLM, com limiar do "não sei" em 0,845 (ADR 0006, issue #15) |
+| 21/11/2026 | [#75](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/75) | Citação literal verificável e mecanismo opcional: 46% de fidelidade contra 35% (issue #67) |
+
+### Modelos e chat
+
+| Data | PR | O que mudou |
+|---|---|---|
+| 06/12/2026 | [#184](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/184) | Groq como reserva do Ollama e fim da resposta extrativa sem LLM: o chat devolve 503 (issue #177) |
+| 06/12/2026 | [#183](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/183) | Resposta mais curta, sem mecanismo extrativo acrescentado nem repetição (issue #182) |
+| 05/12/2026 | [#158](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/158) | Agente de Estudos e chat para três áreas |
+| 03/12/2026 | [#150](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/150) | Pergunta sobre o assistente, redação que não fala das fontes, continuação e Ollama sem teto de tempo (issue #128) |
+| 03/12/2026 | [#142](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/142) | A intenção da mensagem, decidida na reescrita, define a rota do chat (issue #129) |
+| 01/12/2026 | [#139](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/139) | Falha da síntese em inglês vira aviso neutro em português, sem citar fontes (issue #132) |
+| 27/11/2026 | [#126](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/126) | Régua de perguntas reais, guardrail usando a pergunta da pessoa, filtro em Saúde Física e nota curta (issues #118, #120 e #121) |
+| 26/11/2026 | [#123](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/123) | Reranker em CPU, tempo limite do Ollama, aviso em português e conversa social mais natural |
+| 26/11/2026 | [#119](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/119) | Projetor de contexto, guardrail de prescrição em cascata e redação final (issues #112, #39 e #104) |
+| 26/11/2026 | [#114](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/114) | Latência do Chat geral e integração do Sincronizador (issue #107) |
+| 24/11/2026 | [#109](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/109) | Autenticação dos endpoints de chat e de exclusão do histórico (issue #108) |
+| 24/11/2026 | [#100](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/100) | Agente de Saúde Física, Orquestrador e chats com histórico (issue #99, ADR 0005) |
+
+### Guardrails e risco
+
+| Data | PR | O que mudou |
+|---|---|---|
+| 03/12/2026 | [#148](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/148) | Camada LLM do portão de sinal de alerta, atrás de `CULTIVA_ALERTA_LLM` e desligada (issue #143) |
+| 24/11/2026 | [#94](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/94) | Camada LLM do risco medida num lote cego novo: recall 1,000 e precisão 0,900 (issue #48) |
+| 24/11/2026 | [#92](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/92) | Checagem de exagero avaliada: sem ganho, fora do produto (issue #86) |
+| 20/11/2026 | [#56](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/56) | Camada LLM local no detector de risco (issue #48) |
+
+### Multimodal
+
+| Data | PR | O que mudou |
+|---|---|---|
+| 06/12/2026 | [#176](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/176) | Endpoints de importação de documentos levados para a develop |
+| 06/12/2026 | [#174](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/174) | Endpoints de importação de documentos para o App: texto de PDF, transcrição de foto e plano alimentar |
+| 04/12/2026 | [#154](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/154) | Abas de PDF, rótulo e foto de documento na interface de teste |
+| 27/11/2026 | [#122](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/122) | Documentação e demonstração da entrega multimodal |
+| 24/11/2026 | [#102](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/102) | Foto de rótulo (OCR e visão concordando) e de documento; foto de prato retirada do escopo e movida para o backlog em 27/11/2026. Veja [Entrega multimodal](entregas/multimodal.md) |
+| 24/11/2026 | [#101](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/101) | PDF enviado pela pessoa, com citação e números conferidos. Veja [Entrega multimodal](entregas/multimodal.md) |
+
+### Avaliação
+
+| Data | PR | O que mudou |
+|---|---|---|
+| 04/12/2026 | [#156](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/156) | Ruído da régua: duas execuções idênticas medem o ruído do juiz (issue #136) |
+| 02/12/2026 | [#146](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/146) | Régua grava o commit e confere a GPU; juízes por arquivo e v2 estrito |
+| 02/12/2026 | [#145](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/145) | Recall e nDCG do v2 com o ideal que respeita 2 Trechos por documento |
+| 02/12/2026 | [#144](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/144) | Casos de risco e sinal de alerta no golden set de Saúde Física (issue #125) |
+| 02/12/2026 | [#140](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/140) | Contexto oráculo separa erro de busca de erro de geração (issue #131) |
+| 27/11/2026 | [#124](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/124) | Golden set de Saúde Física (72 casos) e avaliador de respostas |
+| 24/11/2026 | [#93](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/93) | Sete perguntas do v1 revisadas para o corpus atual (issue #59) |
+| 21/11/2026 | [#85](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/85) | Fidelidade do `gemma4:e4b` (83%) e experimento do prompt v5 desfeito (issue #12) |
+| 20/11/2026 | [#81](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/81) | NeMo Guardrails, Guardrails AI e chamada direta ao LLM comparados (issue #52) |
+| 20/11/2026 | [#68](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/68) | Amostra de fundamentação: 35% contra a meta de 95% (issue #12) |
+
+### Observabilidade
+
+| Data | PR | O que mudou |
+|---|---|---|
+| 06/12/2026 | [#187](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/187) | Metadados para todos e texto das conversas só com consentimento (issue #186) |
+| 20/11/2026 | [#83](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/83) | Painel do Langfuse em JSON importável (issue #46) |
+| 20/11/2026 | [#82](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/82) | Versões, scores, feedback e painel do Langfuse (issue #46) |
+
+### Infra e CI
+
+| Data | PR | O que mudou |
+|---|---|---|
+| 06/12/2026 | [#191](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/191) | Não rodar o CI duas vezes no PR de promoção da develop para a main (issue #190) |
+| 06/12/2026 | [#189](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/189) | Release da develop para a main: JWT, importação de documentos, Groq como reserva e observabilidade |
+| 06/12/2026 | [#171](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/171) | Autenticação pelo JWT do Supabase Auth, limite por pessoa e CORS (issue #167) |
+| 05/12/2026 | [#166](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/166) | CI no push da develop; develop como branch padrão e main só para produção (issue #165) |
+| 05/12/2026 | [#164](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/164) | Deploy automático da API na VPS a cada push na main (issue #163) |
+| 05/12/2026 | [#162](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/162) | Deploy da API numa VPS com o LLM local pela tailnet (issue #160) |
+| 03/12/2026 | [#157](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/157) | Cache das notas do reranker e filtro de caminhos nos gates de avaliação |
+| 03/12/2026 | [#149](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/149) | Teste de regressão do chat sem LLM real, no CI (issue #137) |
+| 25/11/2026 | [#111](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/111) | Lotes de 16 textos no modelo de embeddings, para o CI não estourar a memória |
+
+### Documentação e ADRs
+
+| Data | PR | O que mudou |
+|---|---|---|
+| 06/12/2026 | [#188](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/188) | Decisão 8 do ADR 0003 (Langfuse só com metadados) aprovada pelo grupo |
+| 06/12/2026 | [#185](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/185) | Adendos 6 e 7 do ADR 0003 aprovados pelo grupo |
+| 06/12/2026 | [#172](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/172) | Adendo ao ADR 0003: Groq como reserva da importação de documentos |
+| 04/12/2026 | [#159](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/159) | README com o estado atual do sistema multiagentes |
+| 02/12/2026 | [#147](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/147) | `CLAUDE.md` e `AGENTS.md` viram mapa e regras; detalhe em `docs/agentes/estado-do-codigo.md` |
+| 25/11/2026 | [#113](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/113) | ADR 0005 revisado com o projetor de contexto e os Fatos do Usuário |
+
+### App (repositório App)
+
+| Data | PR | O que mudou |
+|---|---|---|
+| 06/12/2026 | [#18](https://github.com/Cultiva-Challenge-2-Residencia-IA/App/pull/18) | Release da develop para a main: chat e importação pela API de IA, CI de release e APK 1.1.0 |
+| 06/12/2026 | [#17](https://github.com/Cultiva-Challenge-2-Residencia-IA/App/pull/17) | Versão 1.1.0 (versionCode 3) |
+| 06/12/2026 | [#15](https://github.com/Cultiva-Challenge-2-Residencia-IA/App/pull/15) | Build, assinatura e release do APK a cada merge na main |
+| 06/12/2026 | [#14](https://github.com/Cultiva-Challenge-2-Residencia-IA/App/pull/14) | Opção de compartilhar conversas com a equipe, desligada por padrão |
+| 06/12/2026 | [#5](https://github.com/Cultiva-Challenge-2-Residencia-IA/App/pull/5) | Chat e importação de documentos pela API de IA, sem Groq |
+| 05/12/2026 | [#3](https://github.com/Cultiva-Challenge-2-Residencia-IA/App/pull/3) | Confirmação do cadastro por código OTP e APK 1.0.1 |
+| 04/12/2026 | [#2](https://github.com/Cultiva-Challenge-2-Residencia-IA/App/pull/2) | README com o app mobile como versão principal |
+
+## Depois da semana 2 (até 20/11/2026)
+
+| Data | PR | O que mudou |
+|---|---|---|
 | 20/11/2026 | [#57](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/57) | Avaliação: benchmark comparativo de respostas em 4 condições (LLM sem RAG, RAG extrativo, RAG atual e contexto ideal), com 36 casos e teste pareado. A LLM sobre os Trechos ganha da extrativa; RAG e LLM sem RAG empatam na régua de termos. Veja [Entregas > Semana 3](entregas/semana-3.md). |
 | 19/11/2026 | [#77](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/77) | Orquestração: o fluxo do consultor vira um grafo LangGraph, com os portões de risco e de prompt injection antes de qualquer agente e Nutrição como subgrafo (issue #76). Respostas idênticas às de antes nos benchmarks v1 e v2. Base para o Agente de Saúde Física. |
 | 19/11/2026 | [#80](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/80) | LLM: o modelo local passa a `gemma4:e4b`, com `qwen2.5:7b` de reserva (ADR 0004), e as chamadas ao Ollama usam as condições da medição. Detalhes em [Escolha do modelo local](qualidade/modelo-local.md). |
@@ -45,4 +169,4 @@ RAG de Nutrição com corpus curado, embeddings locais, ChromaDB, busca híbrida
 
 ## Como manter esta página
 
-Quando um PR for mesclado no CultivaProjetoFase1, acrescente uma linha no topo de "Mesclados" com a data, o link e uma frase sobre o que mudou para quem usa ou avalia o sistema. Se o PR trouxer uma decisão, registre-a também em [Registro de decisões](decisoes.md). Se mudar um número citado na documentação (métricas, quantidade de fontes ou Trechos), atualize a página que o cita.
+Quando um PR for mesclado no CultivaProjetoFase1 ou no App, acrescente uma linha na tabela do tema certo da seção mais recente com a data, o link e uma frase sobre o que mudou para quem usa ou avalia o sistema. Se o PR trouxer uma decisão, registre-a também em [Registro de decisões](decisoes.md). Se mudar um número citado na documentação (métricas, quantidade de fontes ou Trechos), atualize a página que o cita.

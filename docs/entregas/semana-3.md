@@ -1,5 +1,8 @@
 # Semana 3: LLM x RAG
 
+!!! info "Retrato de 20/11/2026"
+    Esta página registra o relatório da semana 3 e não é reescrita depois. A configuração de produção mudou desde então. O estado atual do sistema está em [Sistema em produção](../sistema/index.md); as mudanças depois da entrega estão no [Histórico](../historico.md).
+
 Relatório da entrega de 20/11/2026: comparação entre a LLM sozinha e o RAG, régua de avaliação mais rigorosa e quatro formas de usar o RAG, com a escolha da configuração do produto. O código, os dados e o relatório gerado estão no [PR #57](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/57) do repositório CultivaProjetoFase1 (benchmark comparativo de respostas, de IngridHNobrega, com as correções da revisão). O documento técnico da entrega é o [`docs/entrega-semana-3-llm-x-rag.md`](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/blob/main/docs/entrega-semana-3-llm-x-rag.md).
 
 !!! abstract "Resultado em uma frase"

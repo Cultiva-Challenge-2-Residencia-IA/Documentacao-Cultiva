@@ -98,16 +98,24 @@ nav:
       - Funcionais (IA): requisitos/ia.md
       - Não Funcionais: requisitos/nao-funcionais.md
       - Backlog: requisitos/backlog.md
-  - Arquitetura (provisória): arquitetura.md
-  - Entregas:
+  - Sistema:
+      - Visão geral: sistema/index.md
+      - App: sistema/app.md
+      - Chat e agentes: sistema/chat.md
+      - Guardrails: sistema/guardrails.md
+      - Multimodal: sistema/multimodal.md
+      - Corpus e busca: sistema/corpus.md
+      - Dados e privacidade: sistema/dados-e-privacidade.md
+      - Qualidade, LLMOps e deploy: sistema/qualidade-e-deploy.md
+  - Entregas e histórico:
+      - Histórico de mudanças: historico.md
       - Semana 2 (RAG de Nutrição): entregas/semana-2.md
       - Semana 3 (LLM x RAG): entregas/semana-3.md
       - Entrega multimodal: entregas/multimodal.md
-      - Histórico de mudanças: historico.md
+      - Escolha do modelo local: qualidade/modelo-local.md
   - Qualidade:
       - Riscos: riscos.md
       - Métricas de Sucesso: metricas.md
-      - Escolha do modelo local: qualidade/modelo-local.md
   - Decisões:
       - Registro de decisões: decisoes.md
       - Guiding Questions: guiding-questions.md

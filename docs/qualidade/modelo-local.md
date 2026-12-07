@@ -1,5 +1,8 @@
 # Escolha do modelo local
 
+!!! info "Retrato de 19/11/2026"
+    Esta página registra a escolha do modelo local feita em 19/11/2026 e não é reescrita depois. O `gemma4:e4b` segue como modelo principal, e a reserva externa (Groq) foi acrescentada depois. O estado atual do sistema está em [Sistema em produção](../sistema/index.md); as decisões estão no [Registro de decisões](../decisoes.md).
+
 Comparação dos modelos do Ollama que podem fazer a síntese do consultor de Nutrição ([issue #55](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/issues/55)). O código, os dados e o relatório completo estão no [PR #70](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/70), em `eval/modelo_local/`. Números de 19/11/2026.
 
 !!! warning "Proposta técnica"

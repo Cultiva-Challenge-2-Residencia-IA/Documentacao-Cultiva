@@ -16,7 +16,7 @@ hide:
 
 > **Pergunta essencial:** como a IA pode transformar bons hábitos em decisões simples e sustentáveis, sem substituir o profissional?
 
-O CULTIVA é um aplicativo que reúne **Nutrição**, **Saúde Física** e **Estudos** em um núcleo comum de registros, metas e resumos. Agentes de IA especializados em cada área organizam as informações, esclarecem dúvidas **sempre com fontes** e apoiam o planejamento da rotina.
+O CULTIVA é um aplicativo Android que reúne registros, agenda e agentes de IA por área. Em produção, o App tem check-in diário, agenda e chat com os agentes de **Nutrição** e de **Saúde Física**, que esclarecem dúvidas **sempre com fontes** e apoiam o planejamento da rotina. **Estudos** e **Saúde Mental** ainda estão em desenvolvimento.
 
 !!! warning "Limite inegociável"
     A IA oferece apoio educativo e organizacional. **Não diagnostica, não prescreve** e não substitui a avaliação ou a orientação individualizada de profissionais.
@@ -45,6 +45,18 @@ O CULTIVA é um aplicativo que reúne **Nutrição**, **Saúde Física** e **Est
 
     Como vamos medir uso, qualidade da IA, impacto e confiança.
 
+- :material-source-branch: **[Sistema em produção](sistema/index.md)**
+
+    App, API de IA, guardrails, corpus, dados e deploy, com diagramas.
+
+- :material-scale-balance: **[Decisões](decisoes.md)**
+
+    ADRs e decisões da equipe, com data e registro.
+
+- :material-history: **[Histórico](historico.md)**
+
+    O que mudou depois de cada entrega, por tema.
+
 - :material-help-circle-outline: **[Guiding Questions](guiding-questions.md)**
 
     Perguntas que orientam as decisões de produto.
@@ -55,7 +67,7 @@ O CULTIVA é um aplicativo que reúne **Nutrição**, **Saúde Física** e **Est
 
 | Pilar | O que entrega |
 |---|---|
-| Integração | Uma tela "Meu dia" e um resumo que cruza nutrição, treino e estudos |
+| Integração | Aba Hoje com check-in e água, agenda e registros no mesmo App; o chat geral cruza Nutrição e Saúde Física |
 | Confiança | Respostas só com fontes aprovadas, ou "não sei" |
 | Segurança | Recusa de diagnóstico e prescrição; acolhimento e CVV 188 em sinais de risco |
 | Privacidade | Coleta mínima, consentimento revogável e controle total dos dados (LGPD) |
