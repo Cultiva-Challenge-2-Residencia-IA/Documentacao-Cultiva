@@ -2,13 +2,13 @@
 
 O que mudou nos repositórios [CultivaProjetoFase1](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1) (backend de IA) e [App](https://github.com/Cultiva-Challenge-2-Residencia-IA/App) depois de cada entrega, do mais recente para o mais antigo. Cada linha aponta para o PR com os detalhes, os testes e as limitações.
 
-## Depois da semana 3 (20/11 a 06/12/2026)
+## Depois da semana 3 (20/11 a 07/12/2026)
 
-O sistema saiu do protótipo de Nutrição para produção: chat com dois agentes, App Android, importação de documentos, deploy automático e observação no Langfuse. Os PRs estão agrupados por tema, do mais recente para o mais antigo. O estado resultante está em [Sistema em produção](sistema/index.md).
+O sistema saiu do protótipo de Nutrição para produção: chat com dois agentes, App Android e versão web (PWA), importação de documentos, deploy automático e observação no Langfuse. Os PRs estão agrupados por tema, do mais recente para o mais antigo. O estado resultante está em [Sistema em produção](sistema/index.md).
 
 ### Em andamento
 
-No backend não há PR aberto em 06/12/2026. No App estão abertos o [#22](https://github.com/Cultiva-Challenge-2-Residencia-IA/App/pull/22), "limpar as referências antigas ao Groq e às Edge Functions", e o [#20](https://github.com/Cultiva-Challenge-2-Residencia-IA/App/pull/20), "validar os secrets do release antes de compilar o APK".
+No backend não havia PR aberto em 06/12/2026. No App não há PR aberto em 07/12/2026.
 
 ### Corpus
 
@@ -126,6 +126,17 @@ No backend não há PR aberto em 06/12/2026. No App estão abertos o [#22](https
 
 | Data | PR | O que mudou |
 |---|---|---|
+| 07/12/2026 | [#33](https://github.com/Cultiva-Challenge-2-Residencia-IA/App/pull/33) | Release 1.2.0 (versionCode 4) da develop para a main: ícone novo, splash do Android e aviso de instalação no iPhone, com APK e versão web publicados juntos |
+| 07/12/2026 | [#32](https://github.com/Cultiva-Challenge-2-Residencia-IA/App/pull/32) | Versão 1.2.0 (versionCode 4) |
+| 07/12/2026 | [#31](https://github.com/Cultiva-Challenge-2-Residencia-IA/App/pull/31) | Aviso na tela de login que ensina a instalar o app pela Tela de Início do iPhone, e correção dos avisos do React na versão web |
+| 07/12/2026 | [#30](https://github.com/Cultiva-Challenge-2-Residencia-IA/App/pull/30) | Ícone novo (folha escura sobre fundo verde-limão), splash do Android com a folha no lugar do splash padrão do Expo, e página para conferir o recorte do ícone antes de gerar o APK |
+| 07/12/2026 | [#29](https://github.com/Cultiva-Challenge-2-Residencia-IA/App/pull/29) | Regra de release: o PR de release entrega o APK e a versão web juntos, salvo exceção justificada |
+| 07/12/2026 | [#28](https://github.com/Cultiva-Challenge-2-Residencia-IA/App/pull/28) | O release do APK só roda quando a versão do app muda |
+| 07/12/2026 | [#27](https://github.com/Cultiva-Challenge-2-Residencia-IA/App/pull/27) | Release da develop para a main: versão web (PWA) publicada no Cloudflare Pages |
+| 07/12/2026 | [#26](https://github.com/Cultiva-Challenge-2-Residencia-IA/App/pull/26) | Publicação da versão web no Cloudflare Pages a cada merge na main |
+| 07/12/2026 | [#25](https://github.com/Cultiva-Challenge-2-Residencia-IA/App/pull/25) | Versão web (PWA) do app, para instalar no iPhone pela Tela de Início |
+| 07/12/2026 | [#22](https://github.com/Cultiva-Challenge-2-Residencia-IA/App/pull/22) | Limpeza das referências antigas ao Groq e às Edge Functions no App |
+| 07/12/2026 | [#20](https://github.com/Cultiva-Challenge-2-Residencia-IA/App/pull/20) | Validação dos secrets do release antes de compilar o APK |
 | 06/12/2026 | [#18](https://github.com/Cultiva-Challenge-2-Residencia-IA/App/pull/18) | Release da develop para a main: chat e importação pela API de IA, CI de release e APK 1.1.0 |
 | 06/12/2026 | [#17](https://github.com/Cultiva-Challenge-2-Residencia-IA/App/pull/17) | Versão 1.1.0 (versionCode 3) |
 | 06/12/2026 | [#15](https://github.com/Cultiva-Challenge-2-Residencia-IA/App/pull/15) | Build, assinatura e release do APK a cada merge na main |

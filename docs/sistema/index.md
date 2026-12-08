@@ -1,6 +1,6 @@
 # Sistema em produção
 
-Esta seção descreve o que está no ar hoje: o backend de IA na `main` do repositório [CultivaProjetoFase1](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1) e o App Android. O que não está no ar não aparece aqui.
+Esta seção descreve o que está no ar hoje: o backend de IA na `main` do repositório [CultivaProjetoFase1](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1) e o App, em Android e na versão web. O que não está no ar não aparece aqui.
 
 !!! note "Sem versões nem números aqui"
     Versões, contagens de fontes e medições mudam a cada release. Esta seção descreve como o sistema é feito; os valores atuais estão nos repositórios (`eval/`, `eval/gates.toml`, `corpus/manifest.yaml` e a lista de releases do App).
@@ -13,7 +13,7 @@ Esta seção descreve o que está no ar hoje: o backend de IA na `main` do repos
 
 | Peça | O que é | Onde roda |
 |---|---|---|
-| **App CULTIVA** | App Android feito com Expo, com 5 abas: Hoje, Agentes, Agenda, Registros e Perfil | No celular, instalado por APK |
+| **App CULTIVA** | App feito com Expo, com 5 abas: Hoje, Agentes, Agenda, Registros e Perfil | No Android, instalado por APK; no iPhone e em navegadores, pela versão web (PWA) adicionada à Tela de Início |
 | **Supabase** | Conta (e-mail e código) e Postgres com RLS para os dados do App | Nuvem do Supabase |
 | **API de IA** | FastAPI com o chat, os agentes, os guardrails e o multimodal | Container Docker numa VPS, exposta pelo Tailscale Funnel |
 | **Ollama** | Roda o LLM local (`gemma4:e4b`, reserva `qwen2.5:7b`) | PC com GPU, ligado à VPS pela tailnet |

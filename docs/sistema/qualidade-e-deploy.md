@@ -51,7 +51,10 @@ A curadoria lê as lacunas exportadas, traz novas fontes pelo coletor e escreve 
 
 ### App
 
-A cada push na `main`, o `release-apk.yml` roda `expo prebuild`, `gradlew assembleRelease`, alinha e assina o APK com os segredos do ambiente `release` e publica um GitHub Release com `cultiva-<versão>-<código>.apk`. O fluxo falha se o release daquela versão já existir.
+Todo PR de release da `develop` para a `main` entrega o APK (Android) e a versão web (iPhone e navegadores) juntos, salvo exceção justificada na descrição do PR. A cada push na `main`:
+
+- o `release-apk.yml` decide primeiro se `version` ou `versionCode` mudaram em relação ao commit anterior; se não mudaram, o job do APK fica ignorado. Se mudaram, roda `expo prebuild` e `gradlew assembleRelease`, alinha e assina o APK com os segredos do ambiente `release` e publica um GitHub Release com `cultiva-<versão>-<código>.apk`. O fluxo falha se o release daquela versão já existir;
+- o `release-web.yml`, quando o push altera o app, roda o typecheck e os testes, gera a versão web e publica no Cloudflare Pages, no mesmo ambiente `release`.
 
 ## Onde estão os números
 

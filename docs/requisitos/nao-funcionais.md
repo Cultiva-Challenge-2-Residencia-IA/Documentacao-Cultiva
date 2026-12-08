@@ -25,7 +25,7 @@
 | RNF21 | Segurança | Isolar dados entre usuários com controle de acesso | Essencial | Zero falhas nos testes de autorização |
 | RNF22 | Disponibilidade | Serviço disponível e com backup | Importante | ≥ 99% mensal e backup diário (propostas) |
 | RNF23 | Localização | Interface e respostas da IA em pt-BR | Essencial | 100% dos textos em pt-BR |
-| RNF24 | Compatibilidade | Plataformas-alvo a definir (Android, iOS ou web responsiva) | Essencial (pendente) | Funciona nas 2 versões mais recentes de cada plataforma |
+| RNF24 | Compatibilidade | Android por APK; iPhone e demais navegadores pela versão web (PWA), instalável pela Tela de Início | Essencial | Funciona nas 2 versões mais recentes de cada plataforma (proposta) |
 | RNF25 | Conformidade | Registrar cada consentimento com data, hora e versão do termo | Essencial | 100% auditáveis |
 | RNF26 | Privacidade | Descartar foto e áudio originais após o processamento, salvo escolha do usuário | Importante | Descarte em até 24 h (proposta) |
 | RNF27 | Segurança do LLM | Fundamentar respostas nas fontes citadas | Essencial | ≥ 95% das afirmações sustentadas, em amostra humana |
