@@ -20,11 +20,12 @@
 
 ### Em produção
 
-- Cada resposta leva `release` (commit ou arquivo `RELEASE`), versão do prompt e `corpus_version`.
-- Os scores 0/1 por resposta alimentam as taxas do painel: `tipo_resposta`, `citacoes_validas`, `nao_sei`, `risco_acionado`, `prompt_injection`, `guardrail_lei_8234` e `lacuna_relevancia`.
-- `POST /feedback/incorrect` grava o score `resposta_incorreta` no trace da resposta.
-- O painel é importado no Langfuse a partir dos JSON de `docs/observabilidade-painel/` do repositório do backend.
-- Cada resposta de agente também entra num registro de rastreabilidade local, que sustenta o feedback de resposta incorreta.
+- O Langfuse é opcional e desligado por padrão. Quando ativado, usa destino local por padrão; envio para servidor externo requer `ALLOW_EXTERNAL_LANGFUSE=true`. A configuração efetivamente usada no ambiente implantado não é pública, portanto esta documentação não afirma que os traces de produção estejam ativos.
+- Quando o Langfuse está ativado, cada trace leva `release` (commit ou arquivo `RELEASE`), versão do prompt e `corpus_version`.
+- Se o Langfuse estiver ativado, os scores 0/1 por resposta alimentam as taxas do painel: `tipo_resposta`, `citacoes_validas`, `nao_sei`, `risco_acionado`, `prompt_injection`, `guardrail_lei_8234` e `lacuna_relevancia`.
+- Com o Langfuse ativado, `POST /feedback/incorrect` grava o score `resposta_incorreta` no trace da resposta.
+- O painel pode ser importado no Langfuse a partir dos JSON de `docs/observabilidade-painel/` do repositório do backend.
+- Cada resposta de agente também entra num registro de rastreabilidade local, que sustenta o feedback de resposta incorreta, independentemente de o Langfuse estar ligado.
 
 ### De volta ao corpus
 

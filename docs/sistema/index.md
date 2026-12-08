@@ -5,9 +5,18 @@ Esta seção descreve o que está no ar hoje: o backend de IA na `main` do repos
 !!! note "Sem versões nem números aqui"
     Versões, contagens de fontes e medições mudam a cada release. Esta seção descreve como o sistema é feito; os valores atuais estão nos repositórios (`eval/`, `eval/gates.toml`, `corpus/manifest.yaml` e a lista de releases do App).
 
-[![Visão geral do sistema em produção](../assets/sistema/01-visao-geral.png)](../assets/sistema/01-visao-geral.png){ target=_blank }
-
-<small>Clique na imagem para ampliar.</small>
+```mermaid
+flowchart LR
+    P[Pessoa] --> A[App Expo<br/>Android APK ou PWA no iPhone]
+    A -->|Auth e dados com RLS| S[Supabase Auth e Postgres]
+    A -->|HTTPS + JWT| API[FastAPI na VPS]
+    API --> G[Portões e roteamento]
+    G --> O[LangGraph e agentes]
+    O --> R[BM25 + ChromaDB]
+    R --> C[Corpus aprovado]
+    O --> L[Ollama local na tailnet]
+    API -. opcional .-> F[Langfuse local por padrão]
+```
 
 ## As peças
 
@@ -17,10 +26,10 @@ Esta seção descreve o que está no ar hoje: o backend de IA na `main` do repos
 | **Supabase** | Conta (e-mail e código) e Postgres com RLS para os dados do App | Nuvem do Supabase |
 | **API de IA** | FastAPI com o chat, os agentes, os guardrails e o multimodal | Container Docker numa VPS, exposta pelo Tailscale Funnel |
 | **Ollama** | Roda o LLM local (`gemma4:e4b`, reserva `qwen2.5:7b`) | PC com GPU, ligado à VPS pela tailnet |
-| **Groq** | Reserva do LLM, só com consentimento da pessoa na sessão | Nuvem do Groq |
-| **Langfuse** | Traces e scores de qualidade | Langfuse Cloud (EUA) |
+| **Groq** | Reserva externa de LLM, apenas com `ALLOW_EXTERNAL_LLM=true` e consentimento no pedido/sessão | Nuvem do Groq |
+| **Langfuse** | Observabilidade opcional: traces e scores de qualidade | Desligado por padrão; destino local por padrão. Destino externo exige `ALLOW_EXTERNAL_LANGFUSE=true` |
 
-O App fala com o Supabase para conta e dados, e com a API de IA para tudo o que usa inteligência artificial. A API valida o mesmo JWT que o Supabase emitiu, então não existe um segundo login.
+O App fala diretamente com o Supabase para conta e dados, e com a API de IA para o chat e a importação de documentos. Envia o JWT da sessão do Supabase, que a API valida; não há Edge Function no caminho atual.
 
 ## Como ler esta seção
 

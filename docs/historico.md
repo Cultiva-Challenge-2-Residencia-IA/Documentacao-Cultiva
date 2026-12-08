@@ -2,9 +2,9 @@
 
 O que mudou nos repositórios [CultivaProjetoFase1](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1) (backend de IA) e [App](https://github.com/Cultiva-Challenge-2-Residencia-IA/App) depois de cada entrega, do mais recente para o mais antigo. Cada linha aponta para o PR com os detalhes, os testes e as limitações.
 
-## Depois da semana 3 (20/11 a 07/12/2026)
+## Depois da semana 3 (20/11 a 08/12/2026)
 
-O sistema saiu do protótipo de Nutrição para produção: chat com dois agentes, App Android e versão web (PWA), importação de documentos, deploy automático e observação no Langfuse. Os PRs estão agrupados por tema, do mais recente para o mais antigo. O estado resultante está em [Sistema em produção](sistema/index.md).
+O sistema saiu do protótipo de Nutrição para produção: chat com agentes, App Android e versão web (PWA), importação de documentos, deploy automático e suporte opcional de observabilidade pelo Langfuse. Os PRs estão agrupados por tema, do mais recente para o mais antigo. O estado resultante está em [Sistema em produção](sistema/index.md).
 
 ### Em andamento
 
@@ -53,6 +53,12 @@ No backend não havia PR aberto em 06/12/2026. No App não há PR aberto em 07/1
 | 26/11/2026 | [#114](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/114) | Latência do Chat geral e integração do Sincronizador (issue #107) |
 | 24/11/2026 | [#109](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/109) | Autenticação dos endpoints de chat e de exclusão do histórico (issue #108) |
 | 24/11/2026 | [#100](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/100) | Agente de Saúde Física, Orquestrador e chats com histórico (issue #99, ADR 0005) |
+
+### CI e deploy
+
+| Data | PR | O que mudou |
+|---|---|---|
+| 06/12/2026 | [#191](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/191) | Evita rodar o CI duas vezes no PR que promove `develop` para `main` (issue #190) |
 
 ### Guardrails e risco
 

@@ -1,8 +1,14 @@
 # Dados e privacidade
 
-[![Onde cada dado fica](../assets/sistema/08-dados-e-privacidade.png)](../assets/sistema/08-dados-e-privacidade.png){ target=_blank }
-
-<small>Clique na imagem para ampliar.</small>
+```mermaid
+flowchart LR
+    APP[App] -->|conta e dados com RLS| SB[Supabase]
+    APP -->|JWT e pedido de IA| API[API na VPS]
+    API -->|histórico e rastreabilidade| DB[SQLite]
+    API -->|só se ativado| LF[Langfuse opcional<br/>local por padrão]
+    API -->|só com permissão| GQ[Groq externo]
+    API -->|fontes, sem dados de usuário| VS[ChromaDB]
+```
 
 ## Onde cada dado fica
 
@@ -10,8 +16,8 @@
 |---|---|---|
 | **Supabase** | Conta (e-mail), `checkins`, `tasks`, `notes`, `note_files`, `messages`, `events` e `preferences`, todas com RLS por dono | A pessoa, pelo Perfil |
 | **SQLite da API** (na VPS) | Conversas (`conversas.sqlite3`), com posse de cada `conversa_id`, fatos da pessoa, consentimentos e lacunas. Um segundo arquivo guarda a rastreabilidade de cada resposta | A pessoa, pelo Perfil e pela API |
-| **Langfuse Cloud** | Traces com metadados: release, versão do prompt, `corpus_version` e scores 0/1 | A equipe |
-| **Groq** | Nada fica guardado por nós; recebe a pergunta mascarada só se a pessoa permitiu na sessão | A pessoa |
+| **Langfuse (opcional)** | Quando ativado, traces e scores; por padrão, só metadados do chat | Desligado por padrão; destino local (`http://localhost:3000`). Servidor externo, inclusive Langfuse Cloud, exige `ALLOW_EXTERNAL_LANGFUSE=true` |
+| **Groq** | Pode receber a mensagem do chat como reserva ou o conteúdo de operações multimodais que admitem reserva externa, só com configuração e consentimento explícitos. Retenção e contrato do provedor seguem pendentes de confirmação | A pessoa, por consentimento no pedido/sessão |
 | **Índice e cache de vetores** (também na VPS) | Só o corpus aprovado. Nenhum dado de pessoa | A equipe |
 
 A resposta de uma conversa existe nos **dois** lugares: o App a salva em `messages` no Supabase, e a API guarda o histórico no SQLite para dar contexto ao chat. Por isso apagar conversa e excluir conta chamam os dois.
@@ -27,11 +33,11 @@ A resposta de uma conversa existe nos **dois** lugares: o App a salva em `messag
 
 ## O que o Langfuse recebe
 
-Em produção, por padrão só **metadados**. O texto do chat vai ao Langfuse apenas se a pessoa marcou `compartilhar_texto`, e mesmo assim mascarado. O texto dos fatos nunca vai: a categoria substitui o conteúdo. A variável `LANGFUSE_TEXTO_DO_CHAT` (`consentimento`, `sempre`, `nunca`) controla a regra, e o padrão é sem texto.
+Quando o Langfuse está ativado, o padrão de produção registra só **metadados**. No modo `LANGFUSE_TEXTO_DO_CHAT=consentimento`, o texto do chat só é incluído com `compartilhar_texto: true`; o SDK mascara o texto. A variável também aceita `sempre` e `nunca`. O texto dos fatos do Usuário não vai aos traces. A configuração de produção não é pública; não afirmamos que o Langfuse esteja ativo no ambiente implantado.
 
 ## Mascaramento
 
-Dados pessoais são mascarados na pergunta antes de ela chegar ao LLM, ao Groq ou ao Langfuse. Mensagens que o portão de risco detecta vão ao Langfuse só com as categorias.
+Dados pessoais da pergunta são mascarados antes de chegar ao LLM, ao Groq ou aos traces do Langfuse. Documentos e imagens enviados para processamento podem conter dados pessoais; se o fluxo usar o Groq como reserva, o conteúdo necessário ao processamento externo só é enviado com consentimento explícito. Mensagens detectadas pelo portão de risco são registradas no Langfuse só com as categorias; o portão é baseado em léxico e pode não detectar frases novas de risco.
 
 ## Exclusão
 
