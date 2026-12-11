@@ -40,7 +40,7 @@ A busca em si está em [Corpus e busca](corpus.md).
 |---|---|---|
 | LLM principal | `gemma4:e4b` no Ollama | Sem modo "thinking"; parâmetros no ADR 0004 |
 | Reserva local | `qwen2.5:7b` | Usado se o principal falhar |
-| Reserva externa | Groq, com modelos definidos por variável de ambiente | Só com `permitir_externo` e `ALLOW_EXTERNAL_LLM` ligados |
+| IA externa | DeepSeek (`DEEPSEEK_MODEL`) | Só quando a pessoa a escolhe (`modelo: "externo"`) e o servidor tem `DEEPSEEK_API_KEY` e `ALLOW_EXTERNAL_LLM`. Não é reserva automática |
 | Embeddings | `multilingual-e5-large` local | Veja [Corpus e busca](corpus.md) |
 | Reranker | `jina-reranker-v2-base-multilingual` local | Licença CC BY-NC 4.0, só pesquisa e avaliação |
 
@@ -48,7 +48,9 @@ As chamadas ao Ollama usam streaming e **não têm teto de tempo total**: a cham
 
 ### Sem LLM, sem resposta inventada
 
-No chat, se o Ollama está fora do ar, a API responde **503** com o código `ia_local_indisponivel` e `externo_disponivel`. A resposta extrativa (cópia de trechos) deixou de ser usada no chat. O Groq entra depois do Ollama só se a pessoa permitiu na sessão, com os mesmos guardrails e a mesma checagem de citação. A avaliação e o endpoint `/consult` ainda usam a síntese extrativa.
+No chat, a pessoa escolhe a IA a cada mensagem pelo campo `modelo`: `cultiva` usa só o Ollama e nunca envia nada para fora; `externo` envia o pedido ao DeepSeek, com os mesmos guardrails e a mesma checagem de citação. Sem o campo, nada sai. Se o Ollama está fora do ar e a pessoa escolheu a IA do Cultiva, a API responde **503** com o código `ia_local_indisponivel`: não há reserva automática. A resposta extrativa (cópia de trechos) deixou de ser usada no chat. A avaliação e o endpoint `/consult` ainda usam a síntese extrativa.
+
+O `GET /chat/status` diz se o Ollama responde (`ia_local`) e, quando o servidor oferece o DeepSeek, traz `ia_externa: "deepseek"`. O App só mostra a escolha da IA quando esse campo vem. O DeepSeek responde mais perguntas e é menos fiel às fontes do que o gemma, e por isso os dois ficam disponíveis, com a escolha da pessoa.
 
 ## Endpoints
 
@@ -57,7 +59,9 @@ Todos exigem `Authorization: Bearer` com o JWT do Supabase (ou o token HMAC de u
 | Método e caminho | Para quê |
 |---|---|
 | `GET /health` | Saúde da API e se o Ollama responde |
-| `POST /chat/{chat}` | Mensagem para `geral`, `nutricao`, `saude-fisica` ou `estudos` |
+| `GET /chat/status` | O Ollama está no ar? Há IA externa? |
+| `POST /chat/{chat}` | Mensagem para `geral`, `nutricao`, `saude-fisica` ou `estudos`, com `modelo` e o contexto efêmero do App |
+| `PUT /chat/usuarios/{id}/perfil` | Grava o perfil do onboarding como fatos da pessoa |
 | `DELETE /chat/usuarios/{id}/conversas/{conversa_id}` | Apaga uma conversa |
 | `DELETE /chat/usuarios/{id}` | Apaga a pessoa e seus dados na API |
 | `PUT /chat/usuarios/{id}/memoria` | Aceite (opt-in) da memória |

@@ -17,7 +17,7 @@ Esta seção descreve o que está no ar hoje: o backend de IA na `main` do repos
 | **Supabase** | Conta (e-mail e código) e Postgres com RLS para os dados do App | Nuvem do Supabase |
 | **API de IA** | FastAPI com o chat, os agentes, os guardrails e o multimodal | Container Docker numa VPS, exposta pelo Tailscale Funnel |
 | **Ollama** | Roda o LLM local (`gemma4:e4b`, reserva `qwen2.5:7b`) | PC com GPU, ligado à VPS pela tailnet |
-| **Groq** | Reserva do LLM, só com consentimento da pessoa na sessão | Nuvem do Groq |
+| **DeepSeek** | IA externa, só quando a pessoa a escolhe no chat. Também lê foto e documento se o Ollama não responde e a pessoa autoriza na hora | Nuvem do DeepSeek (empresa na China) |
 | **Langfuse** | Traces e scores de qualidade | Langfuse Cloud (EUA) |
 
 O App fala com o Supabase para conta e dados, e com a API de IA para tudo o que usa inteligência artificial. A API valida o mesmo JWT que o Supabase emitiu, então não existe um segundo login.
@@ -37,14 +37,15 @@ Os diagramas seguem do geral para o detalhe:
 ## O que ainda não está no ar
 
 - Entrada por **áudio**.
-- **Onboarding** de perfil, contexto do App enviado ao chat, ações propostas pela IA e resumo semanal.
+- **Resumo semanal** na tela do App. O endpoint existe na API (`POST /resumo/semanal`), mas o App ainda não o chama.
+- **Assistente de rotina** (perguntas sobre os próprios registros e planejamento da semana) e a **agenda de 30 dias** no check-in: estão na `develop` e entram quando ela for promovida para a `main`.
 - Chat dos agentes de **Saúde Mental** e de **Estudos** no App (aparecem como "em desenvolvimento"). O agente de Estudos existe no backend, mas não tem fontes aprovadas e responde sempre com "não sei".
 - Geração de PDF e fila de operação offline.
 
 ## Estado das decisões
 
 !!! note "ADRs ainda como proposta"
-    Os registros de decisão 0002 (contrato do corpus), 0004 (modelo local), 0005 (multiagentes) e 0006 (embeddings e banco vetorial) seguem como **proposta**, com aprovação do grupo pendente. O 0003 (provedor de LLM e dados pessoais) é decisão técnica provisória, com os adendos 6, 7 e 8 aprovados pelo grupo. Veja o [registro de decisões](../decisoes.md).
+    Os registros de decisão 0002 (contrato do corpus), 0004 (modelo local), 0005 (multiagentes) e 0006 (embeddings e banco vetorial) seguem como **proposta**, com aprovação do grupo pendente. O 0003 (provedor de LLM e dados pessoais) é decisão técnica provisória, com os adendos 6, 7 e 8 aprovados pelo grupo e, em 11/12/2026, os do DeepSeek e da saída do Groq aprovados pelo mantenedor. Veja o [registro de decisões](../decisoes.md).
 
 !!! warning "Limites que nenhum texto pode contradizer"
     A IA **não diagnostica nem prescreve**, **sempre cita fonte** e só salva registros vindos de foto, áudio ou PDF **depois da confirmação** da pessoa. As [regras de negócio](../regras-de-negocio.md) e os [requisitos](../requisitos/index.md) continuam valendo como estão.

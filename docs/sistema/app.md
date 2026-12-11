@@ -18,7 +18,9 @@ O App é feito com Expo (React Native). No Android é distribuído por APK; no i
 
 ## Conta
 
-Cadastro por e-mail com um único aceite de armazenamento, confirmação por código e recuperação de senha por código. Não há onboarding de perfil (objetivos, alergias): ele ainda não existe.
+Cadastro por e-mail com um único aceite de armazenamento, confirmação por código e recuperação de senha por código.
+
+Depois do cadastro, um **onboarding em 3 etapas**, com opções selecionáveis e que a pessoa pode pular, pergunta as áreas de interesse, objetivo e restrições alimentares, objetivo e frequência de treino, limitações físicas e horários de estudo. As áreas de interesse ficam só no App. O resto vira fatos da pessoa na API (`PUT /chat/usuarios/{id}/perfil`), só com o consentimento de memória; a condição de saúde exige um aceite à parte.
 
 ## O que o App envia à API de IA
 
@@ -26,7 +28,8 @@ Toda chamada leva `Authorization: Bearer <JWT do Supabase>`. O endereço base ve
 
 | Chamada | Uso |
 |---|---|
-| `POST /chat/nutricao` e `POST /chat/saude-fisica` | Chat. O corpo leva `conversa_id`, `mensagem`, `permitir_externo` e `compartilhar_texto` |
+| `GET /chat/status` | Se o Ollama está no ar e se o servidor oferece o DeepSeek. Sem `ia_externa`, o App não mostra a escolha da IA |
+| `POST /chat/nutricao` e `POST /chat/saude-fisica` | Chat. O corpo leva `conversa_id`, `mensagem`, `modelo` (`cultiva` ou `externo`), `compartilhar_texto` e o `contexto` efêmero das áreas liberadas. O campo antigo `permitir_externo` é aceito e ignorado |
 | `DELETE /chat/usuarios/{id}` | Apaga o histórico da pessoa na API |
 | `POST /multimodal/pdf/texto` | Texto nativo de PDF, sem IA |
 | `POST /multimodal/imagem/rotulo` | Leitura de rótulo nutricional |
@@ -39,7 +42,7 @@ O App salva a resposta do chat na tabela `messages` do Supabase, com `model: "cu
 
 - **401:** sessão expirada.
 - **429:** limite de mensagens por minuto.
-- **503 com `ia_local_indisponivel`:** o Ollama está fora do ar. O App pergunta uma vez por sessão se a pessoa aceita enviar ao Groq; só então repete o pedido com `permitir_externo: true`.
+- **503 com `ia_local_indisponivel`:** o Ollama está fora do ar e a pessoa escolheu a IA do Cultiva. O chat fica indisponível até ele voltar ou até a pessoa trocar para a IA externa no menu do chat, se ela existir. Em foto e documento, o App pergunta uma vez por sessão se a pessoa aceita enviar ao DeepSeek (`permitir_deepseek: true`).
 
 ## Supabase
 
@@ -47,6 +50,8 @@ Quatro migrações criam as tabelas `checkins`, `tasks`, `notes`, `note_files`, 
 
 ## Consentimentos no Perfil
 
+- **Escolha da IA:** na primeira entrada num chat, a pessoa escolhe a IA padrão, a do Cultiva (local, nada sai) ou a externa (DeepSeek, na China), e pode trocar no menu (+) de cada chat. O App grava a data e a versão do aceite.
+- **Contexto das áreas:** um aceite por bloco (check-in e agenda, Nutrição, Saúde Física, Estudos), além de memória e condição de saúde. Veja [Dados e privacidade](dados-e-privacidade.md).
 - **Compartilhar conversas com a equipe:** vem desligado. Quando ligado, o App manda `compartilhar_texto: true` e o texto mascarado da conversa pode ir ao Langfuse.
 - **Apagar conversas:** apaga no Supabase e na API.
 - **Excluir conta:** o App apaga o histórico na API (um erro aí não bloqueia) e depois chama `delete_my_account`.

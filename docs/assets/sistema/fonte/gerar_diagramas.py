@@ -221,15 +221,15 @@ d.arrow([api.t(), (844, 250)], "Da API de IA para o Supabase, validação do JWT
 d.label("valida o JWT (JWKS)", 856, 287, 160, "left")
 disk = d.card(360, 560, 280, 96, T("Disco da VPS", "SQLite (conversas, fatos, lacunas) e ChromaDB (índice)"))
 lf = d.card(704, 560, 280, 96, T("Langfuse Cloud", "metadados dos traces; texto só se a pessoa compartilhar"))
-gq = d.card(1048, 560, 280, 96, T("Groq (reserva)", "só se a pessoa permitir; pergunta com dados pessoais mascarados"), "s")
+gq = d.card(1048, 560, 280, 96, T("DeepSeek (IA externa)", "só se a pessoa escolher; pedido e contexto do App mascarados"), "s")
 d.line([api.b(), (844, 520)])
 d.line([(500, 520), (1188, 520)])
 d.arrow([(500, 520), disk.t()], "Da API de IA para o disco da VPS")
 d.arrow([(844, 520), lf.t()], "Da API de IA para o Langfuse")
-d.arrow([(1188, 520), gq.t()], "Da API de IA para o Groq, só com consentimento", dashed=True)
+d.arrow([(1188, 520), gq.t()], "Da API de IA para o DeepSeek, só com a escolha da pessoa", dashed=True)
 d.label("grava", 512, 532, 48, "left")
 d.label("metadados", 856, 532, 80, "left")
-d.label("só com consentimento", 1200, 532, 160, "left")
+d.label("só se escolher", 1200, 532, 120, "left")
 d.write()
 boards.append(("Main", d))
 
@@ -336,7 +336,7 @@ d.arrow([(164, 312), R2[0].t()], "Do grafo causal para o não sei")
 r3 = [
     d.card(64, 584, 200, 88, T("Resposta “não sei”", "sem LLM"), "s"),
     d.card(336, 584, 200, 88, T("Lacuna explícita", "registrada para a curadoria"), "s"),
-    d.card(608, 584, 200, 88, T("Erro 503", "IA local indisponível; Groq só com consentimento"), "s"),
+    d.card(608, 584, 200, 88, T("Erro 503", "IA do Cultiva fora do ar; sem reserva automática"), "s"),
 ]
 for i, rot in enumerate(["fora do domínio", "sem Trecho útil", "LLM fora do ar"]):
     cxm = 164 + 272 * i
@@ -375,7 +375,7 @@ itens = [
     ("PDF", "texto nativo", "POST /multimodal/pdf/texto", "extrai o texto, sem IA"),
     ("Foto de rótulo", "tabela nutricional", "POST /multimodal/imagem/rotulo", "OCR e visão do gemma; só mostra o valor em que os dois concordam"),
     ("Foto de documento", "transcrição da página", "POST /multimodal/imagem/documento/transcricao", "OCR e visão do gemma"),
-    ("Plano alimentar", "texto ou PDF", "POST /multimodal/plano-alimentar", "gemma, depois qwen2.5; Groq só com consentimento"),
+    ("Plano alimentar", "texto ou PDF", "POST /multimodal/plano-alimentar", "gemma, depois qwen2.5; DeepSeek só com consentimento"),
 ]
 cys = []
 for i, (a, ad, e, ed) in enumerate(itens):
@@ -431,7 +431,7 @@ api = d.card(520, 150, 340, 110, Ta("API de IA", "valida o JWT do Supabase; cada
 sp = d.card(64, 440, 280, 130, T("Supabase", "tabelas do App com RLS: checkins, tasks, notes, messages, events, preferences"))
 dk = d.card(520, 440, 340, 130, T("SQLite da API", "conversas, fatos da pessoa, consentimentos e lacunas, com a pergunta mascarada"))
 lf = d.card(1056, 110, 320, 100, T("Langfuse Cloud", "só metadados; texto mascarado só se a pessoa compartilhar"))
-gq = d.card(1056, 250, 320, 100, T("Groq (reserva)", "só se a pessoa permitir na sessão; pergunta com dados pessoais mascarados"), "s")
+gq = d.card(1056, 250, 320, 100, T("DeepSeek (IA externa)", "só se a pessoa escolher no chat; pedido e contexto do App mascarados"), "s")
 d.arrow([app.r(), api.l()], "Do App para a API de IA")
 d.label("HTTPS, JWT", 388, 177, 88)
 d.arrow([app.b(), (204, 440)], "Do App para o Supabase")
@@ -442,8 +442,8 @@ d.line([api.r(), (930, 205)])
 d.line([(930, 160), (930, 300)])
 d.arrow([(930, 160), lf.l()], "Da API de IA para o Langfuse")
 d.label("metadados", 956, 132, 72)
-d.arrow([(930, 300), gq.l()], "Da API de IA para o Groq, só com consentimento", dashed=True)
-d.label("reserva", 964, 272, 56)
+d.arrow([(930, 300), gq.l()], "Da API de IA para o DeepSeek, só com a escolha da pessoa", dashed=True)
+d.label("opcional", 964, 272, 64)
 d.card(64, 640, 1312, 72, Ta("Apagar conversa ou excluir a conta", "o App apaga no Supabase e chama a API, que apaga o histórico, os fatos e as lacunas do SQLite"), "a")
 d.write()
 boards.append(("Dados", d))

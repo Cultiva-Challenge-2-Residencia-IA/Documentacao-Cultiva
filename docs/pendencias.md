@@ -48,10 +48,13 @@ O que foi resolvido está marcado e, quando houve PR, com o link para ele. O que
 ## Produção e privacidade
 
 - [ ] Aprovar em grupo os **ADRs 0002, 0004 e 0006**, hoje propostas
-- [ ] Confirmar com o Groq o **contrato de não treinamento, a retenção zero e a transferência internacional**, e com o Langfuse o **contrato de tratamento de dados**, pendentes do ADR 0003
+- [ ] Conferir os **termos do DeepSeek** (retenção, uso para treino e local do processamento) e a **transferência internacional** para a China (LGPD, art. 33), e com o Langfuse o **contrato de tratamento de dados**, pendentes do ADR 0003. O Groq saiu do produto em 11/12/2026, e a pendência dele deixou de valer
 - [ ] Trocar o **reranker** antes de qualquer uso comercial: o `jina-reranker-v2-base-multilingual` tem licença CC BY-NC 4.0, só para pesquisa e avaliação (por exemplo, `BAAI/bge-reranker-v2-m3`, Apache-2.0)
 - [ ] Documentar o **provedor da VPS** e os passos de recuperação: o `infra/README.md` do backend ainda diz que a API cai para a síntese extrativa sem o Ollama, e que o `/multimodal` fica fora do Funnel até exigir token, o que já não vale
-- [ ] **Limpar as referências antigas ao Groq e às Edge Functions** do README e do plano do App ([PR #22 do App](https://github.com/Cultiva-Challenge-2-Residencia-IA/App/pull/22), aberto)
+- [x] **Limpar as referências antigas ao Groq e às Edge Functions** do README e do plano do App ([PR #22 do App](https://github.com/Cultiva-Challenge-2-Residencia-IA/App/pull/22), mesclado em 07/12/2026)
+- [ ] **Aceite específico da agenda:** quem aceitou o check-in antes de 11/12/2026 passou a enviar também os compromissos de até 30 dias sem um novo aceite. Decidir se o App deve pedir um novo aceite, ou um toggle só para a agenda ([ADR 0005](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/blob/main/docs/adrs/0005-arquitetura-multiagentes.md), adendo de 11/12/2026)
+- [ ] **RIPD:** cobrir o contexto do App e a agenda enviados ao assistente, com e-mail, CPF, telefone e CEP mascarados e o texto livre dos compromissos sem anonimizar, antes de uso amplo com dados reais
+- [ ] **Medir o assistente de rotina** com o LLM real (gemma e DeepSeek): não há régua em `eval/`; hoje os testes cobrem só a conferência do código. O gemma monta a primeira etapa do planejamento, mas não o plano dia a dia da continuação
 - [ ] Decidir a **entrada por áudio** (issue [#155](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/issues/155), "Multimodal: áudio transcrito localmente, com portões e texto editável para confirmação", ainda não mesclada)
 - [ ] Decidir o **contexto do App, as ações propostas e o resumo semanal** (issue [#178](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/issues/178), "Decidir contexto do App, ações propostas e resumo semanal (adendo ao ADR 0005)"), que destrava as issues de contexto e onboarding, de ações propostas e de resumo semanal
 

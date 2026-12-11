@@ -13,9 +13,9 @@ A pessoa pode mandar PDF e foto. Nenhum desses formatos vira registro sozinho: a
 | `POST /multimodal/pdf/texto` | Extrai o texto nativo do PDF | Sem IA |
 | `POST /multimodal/imagem/rotulo` | Lê a tabela nutricional de um rótulo | Dois leitores, OCR (Tesseract) e visão do gemma; o valor só aparece quando os dois concordam |
 | `POST /multimodal/imagem/documento/transcricao` | Transcreve uma foto de documento | OCR e visão do gemma |
-| `POST /multimodal/plano-alimentar` | Estrutura um plano alimentar a partir de texto ou PDF | `gemma4:e4b`, depois `qwen2.5:7b`; Groq só com `permitir_externo` |
+| `POST /multimodal/plano-alimentar` | Estrutura um plano alimentar a partir de texto ou PDF | `gemma4:e4b`, depois `qwen2.5:7b`; DeepSeek só com `permitir_deepseek` |
 
-Sem IA local e sem permissão externa, o plano alimentar responde 503 com `ia_local_indisponivel`.
+Sem IA local e sem a autorização da pessoa para o DeepSeek, o plano alimentar responde 503 com `ia_local_indisponivel`. Quando o Ollama está fora e o servidor oferece o DeepSeek, o App pergunta uma vez por sessão antes de enviar a foto ou o documento. Como esse material pode trazer dado de saúde, o envio ao DeepSeek (China) pede esse aceite na hora.
 
 ## Resumo e pergunta sobre o documento
 

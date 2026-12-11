@@ -2,6 +2,49 @@
 
 O que mudou nos repositórios [CultivaProjetoFase1](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1) (backend de IA) e [App](https://github.com/Cultiva-Challenge-2-Residencia-IA/App) depois de cada entrega, do mais recente para o mais antigo. Cada linha aponta para o PR com os detalhes, os testes e as limitações.
 
+## Depois de 07/12/2026 (08/12 a 11/12/2026)
+
+O sistema ganhou a escolha entre o gemma local e o DeepSeek, o Groq saiu do produto, o App passou a pedir o onboarding e os consentimentos por área, e o chat ganhou o assistente de rotina com a agenda do mês. Os PRs abaixo são os principais do período, do mais recente para o mais antigo; as atualizações de dependências e os ajustes pequenos estão na lista de PRs de cada repositório. O estado resultante está em [Sistema em produção](sistema/index.md).
+
+### Modelos e chat
+
+| Data | PR | O que mudou |
+|---|---|---|
+| 11/12/2026 | [#269](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/269) | Assistente de rotina: responde perguntas sobre os próprios registros do App e conduz o planejamento da semana, das refeições e da lista de compras, com o tom do Perfil, a hora local e a agenda de 30 dias no check-in. O que precisa de fonte segue para os agentes. Na `develop`, ainda não na `main` |
+| 11/12/2026 | [#262](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/262) | Release da `develop` para a `main`: DeepSeek, saída do Groq e melhorias de resposta |
+| 11/12/2026 | [#261](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/261) | Remove o Groq do produto: sem reserva automática, só a escolha da pessoa envia ao DeepSeek |
+| 11/12/2026 | [#260](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/260) | Liga por padrão as cinco técnicas de melhoria da resposta |
+| 11/12/2026 | [#254](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/254) | Modelo escolhido por mensagem (`modelo`), com o DeepSeek desligado por padrão |
+| 11/12/2026 | [#258](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/258) | Não libera atividade a quem cita um sintoma e pede permissão |
+| 11/12/2026 | [#252](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/252) | Bloqueia a resposta que liberaria um alimento com restrição ou alergia |
+
+### Documentação e ADRs
+
+| Data | PR | O que mudou |
+|---|---|---|
+| 11/12/2026 | [#263](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/263) | Aprovação dos adendos do DeepSeek e da saída do Groq no ADR 0003 |
+| 11/12/2026 | [#259](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/259) | Escolha entre gemma e DeepSeek no ADR 0003 |
+
+### Infra e operação
+
+| Data | PR | O que mudou |
+|---|---|---|
+| 11/12/2026 | [#283](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/283) | Alertas pelo Telegram, vigia da VPS, drift semanal e painel do DeepSeek |
+| 11/12/2026 | [#271](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/271) | Publica a imagem no GHCR e volta sozinho para a tag anterior no deploy |
+
+### App (repositório App)
+
+| Data | PR | O que mudou |
+|---|---|---|
+| 11/12/2026 | [#57](https://github.com/Cultiva-Challenge-2-Residencia-IA/App/pull/57) | Envia a agenda de hoje e dos próximos 30 dias, e a hora local, no check-in do contexto da IA; texto de consentimento atualizado e termo na versão `2026-12-11`. Na `develop`, ainda não na `main` |
+| 11/12/2026 | [#56](https://github.com/Cultiva-Challenge-2-Residencia-IA/App/pull/56) | Release 1.3.0 da `develop` para a `main` |
+| 11/12/2026 | [#54](https://github.com/Cultiva-Challenge-2-Residencia-IA/App/pull/54) | Remove a reserva do Groq: o DeepSeek só entra com a escolha da pessoa ou o aceite do documento |
+| 11/12/2026 | [#53](https://github.com/Cultiva-Challenge-2-Residencia-IA/App/pull/53) | Escolha do modelo padrão na primeira entrada em um chat |
+| 11/12/2026 | [#52](https://github.com/Cultiva-Challenge-2-Residencia-IA/App/pull/52) | Telas e correções do teste manual |
+| 11/12/2026 | [#51](https://github.com/Cultiva-Challenge-2-Residencia-IA/App/pull/51) | O contexto da IA envia só o check-in do dia |
+| 10/12/2026 | [#47](https://github.com/Cultiva-Challenge-2-Residencia-IA/App/pull/47) | Onboarding em 3 etapas com opções selecionáveis |
+| 09/12/2026 | [#42](https://github.com/Cultiva-Challenge-2-Residencia-IA/App/pull/42) | Release 1.2.1 da `develop` para a `main`: onboarding e consentimentos, foto de perfil e correção de hidratação |
+
 ## Depois da semana 3 (20/11 a 07/12/2026)
 
 O sistema saiu do protótipo de Nutrição para produção: chat com dois agentes, App Android e versão web (PWA), importação de documentos, deploy automático e observação no Langfuse. Os PRs estão agrupados por tema, do mais recente para o mais antigo. O estado resultante está em [Sistema em produção](sistema/index.md).
