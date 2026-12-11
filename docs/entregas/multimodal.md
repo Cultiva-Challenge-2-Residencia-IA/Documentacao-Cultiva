@@ -131,6 +131,15 @@ Os critérios foram registrados antes de medir ([`criterios_pdf.md`](https://git
 - **Foto de prato (retirada do escopo atual e movida para o [Backlog](../requisitos/backlog.md) — `RF-B04`, decisão de 27/11/2026).** Sem a porção, o número de calorias é chute, e não há dado rotulado de pratos brasileiros com peso. Além disso, "seu prato tem X kcal" se aproxima de avaliação nutricional (Lei 8.234/1991). Com isso, a foto de refeição de `RF-A08`, `RF-IA12` (parte de refeição) e `RNF13` saiu do escopo atual (ver [Registro de decisões](../decisoes.md)). A parte de **foto de atividade** do `RF-IA12` segue não coberta nesta entrega.
 - **Áudio (fora desta entrega).** O `gemma4:e4b` tem a capacidade no Ollama, mas não houve tempo para registrar critérios e medir, inclusive o `RNF14` (sotaques, WER de até 15%), antes do prazo. `RF-IA13` e `RNF14` ficam não cobertos nesta entrega (`RF-A09` segue pendente de definição de escopo).
 
+    **Atualização de 11/12/2026, depois da entrega (issue #155, [PR #288](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/288), em revisão).** O áudio foi implementado com o faster-whisper local, na CPU (não com o `gemma4:e4b`), e medido com critérios registrados antes:
+
+    - WER no `test` do CORAA com o `medium`: 21,0% a 34,4% nos quatro sotaques brasileiros, então o `RNF14` **não foi atingido**;
+    - termos do domínio: 57 de 59;
+    - recall de risco na Transcrição: 0,982 (no texto, 1,0). Os 2 casos perdidos estão em inglês;
+    - um áudio de quase 2 minutos leva cerca de 45 s.
+
+    Detalhes em [resultado_audio.md](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/blob/develop/eval/multimodal/resultado_audio.md).
+
 ## Requisitos
 
 | Requisito | Situação |
@@ -141,7 +150,7 @@ Os critérios foram registrados antes de medir ([`criterios_pdf.md`](https://git
 | RNF26 (não guardar o original) | arquivos lidos só em memória |
 | RN01 (sem diagnóstico nem prescrição) | atribuição ao profissional, sem recomendação nova; o rótulo não avalia o produto |
 | RF-A08 (foto de refeição), RF-IA12 e RNF13 | **fora do escopo atual / não cobertos** (foto de prato movida para o [Backlog](../requisitos/backlog.md) `RF-B04`, decisão de 27/11/2026; foto de atividade não coberta nesta entrega) |
-| RF-IA13 e RNF14 (áudio) | **não cobertos** nesta entrega |
+| RF-IA13 e RNF14 (áudio) | **não cobertos** nesta entrega; depois dela, RF-IA13 implementado e RNF14 medido e não atingido (atualização de 11/12/2026 acima) |
 
 ## Links e reprodução
 
