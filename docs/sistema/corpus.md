@@ -4,7 +4,7 @@ O agente só responde com fontes aprovadas. O corpus é versionado no repositór
 
 ## Ingestão
 
-[![Ingestão do corpus](../assets/sistema/07-corpus.png)](../assets/sistema/07-corpus.png){ target=_blank }
+[![Ingestão do corpus](../assets/sistema/07-corpus.svg)](../assets/sistema/07-corpus.svg){ target=_blank }
 
 <small>Clique na imagem para ampliar.</small>
 
@@ -29,7 +29,7 @@ Nutrição e Saúde Física têm fontes aprovadas e Trechos no índice. Estudos 
 
 ## Busca híbrida
 
-[![Busca híbrida](../assets/sistema/05-busca-hibrida.png)](../assets/sistema/05-busca-hibrida.png){ target=_blank }
+[![Busca híbrida](../assets/sistema/05-busca-hibrida.svg)](../assets/sistema/05-busca-hibrida.svg){ target=_blank }
 
 <small>Clique na imagem para ampliar.</small>
 

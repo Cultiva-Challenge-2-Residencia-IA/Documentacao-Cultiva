@@ -1,0 +1,142 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Escolha da IA: gemma local ou DeepSeek",
+  "locale": "pt-BR",
+  "translations": {
+   "legend.title": "Legenda"
+  },
+  "output": "11-escolha-da-ia.html",
+  "quality_profile": "showcase",
+  "legend": {
+   "mode": "auto",
+   "entries": {
+    "security": {
+     "label": "Guardrail"
+    },
+    "external": {
+     "label": "Fora do sistema"
+    },
+    "backend": {
+     "label": "Serviço nosso"
+    }
+   }
+  }
+ },
+ "layout": {
+  "mode": "grid",
+  "cols": 3,
+  "gapX": 70,
+  "gapY": 80,
+  "cellW": 190,
+  "cellH": 66
+ },
+ "components": [
+  {
+   "id": "p",
+   "type": "external",
+   "label": "Pessoa",
+   "row": 1,
+   "col": 0,
+   "sublabel": "escolhe a IA no app",
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "g",
+   "type": "backend",
+   "label": "IA do Cultiva",
+   "row": 0,
+   "col": 1,
+   "sublabel": "gemma; sem reserva se cair",
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "l",
+   "type": "security",
+   "label": "Busca e guardrails",
+   "row": 0,
+   "col": 2,
+   "sublabel": "sempre no nosso servidor",
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "d",
+   "type": "external",
+   "label": "DeepSeek",
+   "row": 2,
+   "col": 1,
+   "sublabel": "IA externa, só se escolher",
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "m",
+   "type": "security",
+   "label": "Pergunta e contexto",
+   "row": 2,
+   "col": 2,
+   "sublabel": "mascarados antes de sair",
+   "size": [
+    190,
+    66
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "Nossa infraestrutura",
+   "wraps": [
+    "g",
+    "l"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "Fora da nossa infraestrutura",
+   "wraps": [
+    "d",
+    "m"
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "p-g",
+   "from": "p",
+   "to": "g",
+   "label": "escolhe"
+  },
+  {
+   "id": "g-l",
+   "from": "g",
+   "to": "l"
+  },
+  {
+   "id": "p-d",
+   "from": "p",
+   "to": "d",
+   "label": "escolhe",
+   "variant": "dashed"
+  },
+  {
+   "id": "d-m",
+   "from": "d",
+   "to": "m",
+   "label": "recebe",
+   "variant": "dashed"
+  }
+ ]
+}

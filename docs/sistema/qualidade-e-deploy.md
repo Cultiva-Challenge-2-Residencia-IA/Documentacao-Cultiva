@@ -2,7 +2,7 @@
 
 ## LLMOps
 
-[![LLMOps: avaliação e observação](../assets/sistema/09-llmops.png)](../assets/sistema/09-llmops.png){ target=_blank }
+[![LLMOps: avaliação e observação](../assets/sistema/09-llmops.svg)](../assets/sistema/09-llmops.svg){ target=_blank }
 
 <small>Clique na imagem para ampliar.</small>
 
@@ -33,7 +33,7 @@ A curadoria lê as lacunas exportadas, traz novas fontes pelo coletor e escreve 
 
 ## CI e deploy
 
-[![CI e deploy](../assets/sistema/10-ci-e-deploy.png)](../assets/sistema/10-ci-e-deploy.png){ target=_blank }
+[![CI e deploy](../assets/sistema/10-ci-e-deploy.svg)](../assets/sistema/10-ci-e-deploy.svg){ target=_blank }
 
 <small>Clique na imagem para ampliar.</small>
 

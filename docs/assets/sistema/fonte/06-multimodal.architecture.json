@@ -1,0 +1,242 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Multimodal: nada é gravado antes da confirmação",
+  "locale": "pt-BR",
+  "translations": {
+   "legend.title": "Legenda"
+  },
+  "output": "06-multimodal.html",
+  "quality_profile": "showcase",
+  "legend": {
+   "mode": "auto",
+   "entries": {
+    "database": {
+     "label": "Dados"
+    },
+    "security": {
+     "label": "Guardrail"
+    },
+    "backend": {
+     "label": "Serviço nosso"
+    },
+    "external": {
+     "label": "Fora do sistema"
+    },
+    "frontend": {
+     "label": "App"
+    }
+   }
+  }
+ },
+ "layout": {
+  "mode": "grid",
+  "cols": 5,
+  "gapX": 60,
+  "gapY": 80,
+  "cellW": 190,
+  "cellH": 66
+ },
+ "components": [
+  {
+   "id": "i1",
+   "type": "external",
+   "label": "PDF",
+   "row": 0,
+   "col": 0,
+   "sublabel": "texto nativo",
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "i2",
+   "type": "external",
+   "label": "Foto de rótulo",
+   "row": 1,
+   "col": 0,
+   "sublabel": "tabela nutricional",
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "i3",
+   "type": "external",
+   "label": "Foto de documento",
+   "row": 2,
+   "col": 0,
+   "sublabel": "transcrição da página",
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "i4",
+   "type": "external",
+   "label": "Plano alimentar",
+   "row": 3,
+   "col": 0,
+   "sublabel": "texto ou PDF",
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "e1",
+   "type": "backend",
+   "label": "pdf/texto",
+   "row": 0,
+   "col": 1,
+   "sublabel": "extrai o texto, sem IA",
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "e2",
+   "type": "backend",
+   "label": "imagem/rótulo",
+   "row": 1,
+   "col": 1,
+   "sublabel": "OCR e visão do gemma",
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "e3",
+   "type": "backend",
+   "label": "documento/transcrição",
+   "row": 2,
+   "col": 1,
+   "sublabel": "OCR e visão do gemma",
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "e4",
+   "type": "backend",
+   "label": "plano-alimentar",
+   "row": 3,
+   "col": 1,
+   "sublabel": "gemma, qwen; DeepSeek com aceite",
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "rq",
+   "type": "security",
+   "label": "Pede confirmação",
+   "row": 1,
+   "col": 2,
+   "sublabel": "nada é gravado ainda",
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "rv",
+   "type": "frontend",
+   "label": "A pessoa revisa",
+   "row": 1,
+   "col": 3,
+   "sublabel": "e corrige na tela",
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "sv",
+   "type": "database",
+   "label": "Grava no Supabase",
+   "row": 1,
+   "col": 4,
+   "sublabel": "só depois do aceite",
+   "size": [
+    190,
+    66
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "API de IA",
+   "wraps": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "rq"
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "i1-e1",
+   "from": "i1",
+   "to": "e1"
+  },
+  {
+   "id": "i2-e2",
+   "from": "i2",
+   "to": "e2"
+  },
+  {
+   "id": "i3-e3",
+   "from": "i3",
+   "to": "e3"
+  },
+  {
+   "id": "i4-e4",
+   "from": "i4",
+   "to": "e4"
+  },
+  {
+   "id": "e1-rq",
+   "from": "e1",
+   "to": "rq"
+  },
+  {
+   "id": "e2-rq",
+   "from": "e2",
+   "to": "rq"
+  },
+  {
+   "id": "e3-rq",
+   "from": "e3",
+   "to": "rq"
+  },
+  {
+   "id": "e4-rq",
+   "from": "e4",
+   "to": "rq"
+  },
+  {
+   "id": "rq-rv",
+   "from": "rq",
+   "to": "rv"
+  },
+  {
+   "id": "rv-sv",
+   "from": "rv",
+   "to": "sv",
+   "label": "confirma",
+   "variant": "emphasis"
+  }
+ ]
+}

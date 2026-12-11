@@ -4,7 +4,7 @@ O chat é um serviço Python (`src/chat/servico.py`) em volta de um grafo LangGr
 
 ## Caminho de uma mensagem
 
-[![Caminho de uma mensagem no chat](../assets/sistema/03-chat.png)](../assets/sistema/03-chat.png){ target=_blank }
+[![Caminho de uma mensagem no chat](../assets/sistema/03-chat.svg)](../assets/sistema/03-chat.svg){ target=_blank }
 
 <small>Clique na imagem para ampliar.</small>
 
@@ -27,7 +27,7 @@ Perguntas que não precisam de agente (conversa social, fora do tema, pedido vag
 
 ## Agente de Nutrição
 
-[![Agente de Nutrição, passo a passo](../assets/sistema/04-agente-nutricao.png)](../assets/sistema/04-agente-nutricao.png){ target=_blank }
+[![Agente de Nutrição, passo a passo](../assets/sistema/04-agente-nutricao.svg)](../assets/sistema/04-agente-nutricao.svg){ target=_blank }
 
 <small>Clique na imagem para ampliar.</small>
 
@@ -42,7 +42,7 @@ A busca em si está em [Corpus e busca](corpus.md).
 
 ## Modelos
 
-[![Escolha da IA: gemma local ou DeepSeek](../assets/sistema/11-escolha-da-ia.png)](../assets/sistema/11-escolha-da-ia.png){ target=_blank }
+[![Escolha da IA: gemma local ou DeepSeek](../assets/sistema/11-escolha-da-ia.svg)](../assets/sistema/11-escolha-da-ia.svg){ target=_blank }
 
 <small>Clique na imagem para ampliar.</small>
 

@@ -1,6 +1,6 @@
 # Dados e privacidade
 
-[![Onde cada dado fica](../assets/sistema/08-dados-e-privacidade.png)](../assets/sistema/08-dados-e-privacidade.png){ target=_blank }
+[![Onde cada dado fica](../assets/sistema/08-dados-e-privacidade.svg)](../assets/sistema/08-dados-e-privacidade.svg){ target=_blank }
 
 <small>Clique na imagem para ampliar.</small>
 

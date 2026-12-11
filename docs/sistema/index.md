@@ -5,7 +5,7 @@ Esta seção descreve o que está no ar hoje: o backend de IA na `main` do repos
 !!! note "Sem versões nem números aqui"
     Versões, contagens de fontes e medições mudam a cada release. Esta seção descreve como o sistema é feito; os valores atuais estão nos repositórios (`eval/`, `eval/gates.toml`, `corpus/manifest.yaml` e a lista de releases do App).
 
-[![Visão geral do sistema em produção](../assets/sistema/01-visao-geral.png)](../assets/sistema/01-visao-geral.png){ target=_blank }
+[![Visão geral do sistema em produção](../assets/sistema/01-visao-geral.svg)](../assets/sistema/01-visao-geral.svg){ target=_blank }
 
 <small>Clique na imagem para ampliar.</small>
 
