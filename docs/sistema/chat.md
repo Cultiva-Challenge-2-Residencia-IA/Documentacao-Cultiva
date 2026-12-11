@@ -17,6 +17,12 @@ O chat é um serviço Python (`src/chat/servico.py`) em volta de um grafo LangGr
 7. **Redação final.** Reescreve em tom de conversa, a partir de frases já checadas. Códigos conferem origem, números e unidades; se reprovar, fica o texto anterior.
 8. **Resposta.** Texto com notas ¹ ², fonte, página e link.
 
+### Assistente de rotina
+
+Antes da conversa social e sem passar pelos agentes de área, a API responde a **pergunta sobre os próprios registros do App** ("como está minha energia hoje?", "o que tenho na agenda hoje?") e o **pedido de organização** (planejar a semana, prioridades, refeições, lista de compras). A resposta não vem de Trechos: um LLM, na IA que a pessoa escolheu, usa só o contexto do App das áreas liberadas, no tom do Perfil e com a hora local. O código calcula as janelas livres da agenda, confere a saída (nenhum número fora dos registros, nenhuma dose, quantidade, dieta, julgamento de suficiência ou opinião sobre intensidade de exercício) e, se reprovar, usa uma frase fixa com os registros. O que precisa de fonte, como avaliar a hidratação, segue para os agentes. Em refeições e compras ele só pergunta e organiza o que a pessoa listar, sem sugerir alimento. O planejamento tem duas etapas: a primeira pergunta o que e como a pessoa quer planejar; a continuação monta o plano. As tarefas propostas só viram ação no App depois da confirmação. A resposta tem `tipo: "registros"` ou `"organizacao"`, sem citações.
+
+A API em produção já tem o assistente. A agenda de 30 dias e a hora local dependem da próxima versão do App.
+
 Perguntas que não precisam de agente (conversa social, fora do tema, pedido vago) recebem uma resposta direta ou uma pergunta de esclarecimento. Quando nenhum Trecho sustenta a resposta, vem o "não sei" ou a lacuna explícita, e a lacuna é registrada para a curadoria do corpus.
 
 ## Agente de Nutrição
@@ -35,6 +41,10 @@ O subgrafo de Nutrição segue esta ordem de nós: guardrail de entrada, busca h
 A busca em si está em [Corpus e busca](corpus.md).
 
 ## Modelos
+
+[![Escolha da IA: gemma local ou DeepSeek](../assets/sistema/11-escolha-da-ia.png)](../assets/sistema/11-escolha-da-ia.png){ target=_blank }
+
+<small>Clique na imagem para ampliar.</small>
 
 | Uso | Modelo | Observação |
 |---|---|---|

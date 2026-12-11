@@ -10,7 +10,8 @@ O sistema ganhou a escolha entre o gemma local e o DeepSeek, o Groq saiu do prod
 
 | Data | PR | O que mudou |
 |---|---|---|
-| 11/12/2026 | [#269](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/269) | Assistente de rotina: responde perguntas sobre os próprios registros do App e conduz o planejamento da semana, das refeições e da lista de compras, com o tom do Perfil, a hora local e a agenda de 30 dias no check-in. O que precisa de fonte segue para os agentes. Na `develop`, ainda não na `main` |
+| 11/12/2026 | [#284](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/284) | Release da `develop` para a `main`: deploy por imagem no GHCR, alertas e vigia, registros e agenda no chat |
+| 11/12/2026 | [#269](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/269) | Assistente de rotina: responde perguntas sobre os próprios registros do App e conduz o planejamento da semana, das refeições e da lista de compras, com o tom do Perfil, a hora local e a agenda de 30 dias no check-in. O que precisa de fonte segue para os agentes. Na `main` da API desde o release #284; a agenda e a hora local dependem da próxima versão do App |
 | 11/12/2026 | [#262](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/262) | Release da `develop` para a `main`: DeepSeek, saída do Groq e melhorias de resposta |
 | 11/12/2026 | [#261](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/261) | Remove o Groq do produto: sem reserva automática, só a escolha da pessoa envia ao DeepSeek |
 | 11/12/2026 | [#260](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/pull/260) | Liga por padrão as cinco técnicas de melhoria da resposta |

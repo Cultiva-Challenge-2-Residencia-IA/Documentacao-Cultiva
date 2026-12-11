@@ -11,7 +11,7 @@ Escreve <pasta>/standalone/<Nome>.html (um por diagrama) e <pasta>/project/*.dc.
       --screenshot=<Nome>.png file://<pasta>/standalone/<Nome>.html
 
 e recortar a imagem para 2880 x (2 * H) pixels. Os PNGs publicados ficam em
-docs/assets/sistema/, na ordem 01 a 10.
+docs/assets/sistema/, na ordem 01 a 11.
 """
 import json
 import os
@@ -207,7 +207,7 @@ d = Diagram("Main", "Visão geral do CULTIVA em produção", 1440, 736, "Visão 
 pessoa = d.card(64, 360, 160, 80, T("Pessoa", "usa o app no celular"))
 app = d.card(336, 340, 240, 120, T("App CULTIVA", "Android (APK) e web (PWA), Expo. Hoje, Agentes, Agenda, Registros, Perfil"))
 api = d.card(704, 340, 280, 120, Ta("API de IA", "FastAPI em Docker, numa VPS, exposta pelo Tailscale Funnel"), "a")
-oll = d.card(1112, 340, 264, 120, T("Ollama", "PC com GPU, na tailnet. gemma4:e4b, reserva qwen2.5:7b"))
+oll = d.card(1112, 340, 264, 120, T("Ollama (IA do Cultiva)", "PC com GPU, na tailnet. gemma4:e4b, reserva qwen2.5:7b. Nada sai daqui"))
 sup = d.card(336, 150, 648, 100, T("Supabase", "Auth por e-mail e código; Postgres com RLS guardando as tabelas do App (check-ins, tarefas, notas, mensagens)"))
 d.arrow([pessoa.r(), app.l()], "Da pessoa para o App CULTIVA")
 d.label("usa", 260, 372, 40)
@@ -221,7 +221,7 @@ d.arrow([api.t(), (844, 250)], "Da API de IA para o Supabase, validação do JWT
 d.label("valida o JWT (JWKS)", 856, 287, 160, "left")
 disk = d.card(360, 560, 280, 96, T("Disco da VPS", "SQLite (conversas, fatos, lacunas) e ChromaDB (índice)"))
 lf = d.card(704, 560, 280, 96, T("Langfuse Cloud", "metadados dos traces; texto só se a pessoa compartilhar"))
-gq = d.card(1048, 560, 280, 96, T("DeepSeek (IA externa)", "só se a pessoa escolher; pedido e contexto do App mascarados"), "s")
+gq = d.card(1048, 560, 280, 112, T("DeepSeek (IA externa)", "se a pessoa escolher, responde no lugar do Ollama; pedido e contexto do App mascarados"), "s")
 d.line([api.b(), (844, 520)])
 d.line([(500, 520), (1188, 520)])
 d.arrow([(500, 520), disk.t()], "Da API de IA para o disco da VPS")
@@ -229,7 +229,7 @@ d.arrow([(844, 520), lf.t()], "Da API de IA para o Langfuse")
 d.arrow([(1188, 520), gq.t()], "Da API de IA para o DeepSeek, só com a escolha da pessoa", dashed=True)
 d.label("grava", 512, 532, 48, "left")
 d.label("metadados", 856, 532, 80, "left")
-d.label("só se escolher", 1200, 532, 120, "left")
+d.label("se escolher", 1200, 532, 120, "left")
 d.write()
 boards.append(("Main", d))
 
@@ -241,11 +241,11 @@ d.note(888, 116, 488, f'<b style="letter-spacing: 0.06em">API DE IA</b>', 13)
 linhas = [
     ("Hoje", "check-in do dia e água", "checkins, tasks, events", "check-in do dia; a RPC record_daily_checkin cria tarefas", None, None, "w"),
     ("Agentes", "chat, scanner e importação", "messages, notes, note_files", "respostas do chat, cadernos e arquivos",
-     "POST /chat/nutricao e /chat/saude-fisica", "e POST /multimodal/pdf/texto, imagem/rotulo, imagem/documento/transcricao e plano-alimentar", "w"),
+     "POST /chat/nutricao e /chat/saude-fisica", "com o modelo escolhido (cultiva ou externo) e o contexto das áreas liberadas; GET /chat/status; e POST /multimodal/...", "w"),
     ("Agenda", "semana, dia e lembretes", "tasks", "tarefas da agenda; o lembrete é local, no aparelho", None, None, "w"),
     ("Registros", "histórico e CSV", "events, tasks, notes", "só leitura, com filtros e exportação em CSV", None, None, "r"),
-    ("Perfil", "consentimentos e conta", "preferences e delete_my_account", "consentimentos e exclusão da conta",
-     "DELETE /chat/usuarios/{id}", "apaga o histórico, os fatos e as lacunas na API", "w"),
+    ("Perfil", "consentimentos, escolha da IA e conta", "preferences e delete_my_account", "consentimentos, IA padrão, perfil do onboarding e exclusão da conta",
+     "PUT /perfil e /memoria; DELETE /chat/usuarios/{id}", "grava o perfil e a memória como fatos; o DELETE apaga histórico, fatos e lacunas", "w"),
 ]
 for i, (aba, abad, lt, ld, rt, rd, dire) in enumerate(linhas):
     y = 156 + 120 * i
@@ -261,14 +261,14 @@ for i, (aba, abad, lt, ld, rt, rd, dire) in enumerate(linhas):
     if rt:
         right = d.card(888, y, 488, 96, T(rt, rd))
         d.arrow([tab.r(), right.l()], f"Da aba {aba} para a API de IA")
-        d.label("chama" if aba == "Agentes" else "apaga", 808, cy - 28, 48)
+        d.label("chama" if aba == "Agentes" else "envia", 808, cy - 28, 48)
 d.write()
 boards.append(("App", d))
 
 # ---------------------------------------------------------------- 3. Chat
 d = Diagram("Chat", "Caminho de uma mensagem no chat", 1440, 824, "Caminho de uma mensagem no chat")
-entry = d.card(64, 272, 200, 88, T("Mensagem", "POST /chat/{chat} com o JWT"))
-risco = d.card(344, 272, 200, 88, Ta("1 Portão de risco", "léxico e, depois, LLM local"), "a")
+entry = d.card(64, 272, 200, 88, T("Mensagem", "POST /chat/{chat} com o JWT e o modelo escolhido"))
+risco = d.card(344, 272, 200, 88, Ta("1 Portão de risco", "léxico e, depois, LLM da IA escolhida"), "a")
 alerta = d.card(624, 272, 200, 88, Ta("2 Sinais de alerta", "sintoma que pede atendimento"), "a")
 inj = d.card(904, 272, 200, 88, Ta("3 Prompt injection", "dados pessoais mascarados"), "a")
 m1 = d.card(344, 120, 200, 72, T("Acolhimento fixo", "CVV 188, sem busca nem LLM"), "s")
@@ -281,13 +281,14 @@ for g, m, nome in ((risco, m1, "risco"), (alerta, m2, "alerta"), (inj, m3, "inje
     d.arrow([g.t(), (g.x + 100, 192)], f"Do portão de {nome} para a mensagem fixa, se acionar", color=ACC, dashed=True)
     d.label("aciona", g.x + 112, 224, 52, "left")
 d.note(1184, 272, 192, "Os três portões valem no Chat geral e nos chats de área, antes de qualquer agente.", 13)
+d.note(64, 120, 252, "<b>IA escolhida:</b> gemma local (cultiva) ou DeepSeek (externo) em toda etapa com LLM. Busca, TACO e grafo são sempre locais.", 13)
 bx = [64 + 192 * i for i in range(7)]
 B = []
 textos = [
-    ("4 Reescrita e intenção", "uma chamada ao LLM", "n"),
+    ("4 Reescrita e intenção", "uma chamada à IA escolhida", "n"),
     ("5 Roteamento", "regras de vocabulário; o LLM só sem termo", "n"),
     ("6 Projetor de contexto", "fatos da pessoa, só com consentimento", "n"),
-    ("7 Agentes de área", "Nutrição e Saúde Física, em paralelo", "a"),
+    ("7 Agentes de área", "Nutrição e Saúde Física em paralelo, com a IA escolhida", "a"),
     ("8 Sincronizador", "junta as respostas ou mostra lado a lado", "n"),
     ("9 Redação final", "só a partir de frases já checadas", "n"),
     ("Resposta", "texto com notas ¹ ² e fontes", "n"),
@@ -321,7 +322,7 @@ row1 = [
 row2 = [
     ("6 Não sei", "fora do domínio: resposta fixa, sem LLM", "n"),
     ("7 Filtro de relevância", "só em Saúde Física", "n"),
-    ("8 Síntese com citação", "LLM local; cada frase cita um Trecho", "a"),
+    ("8 Síntese com citação", "gemma local ou DeepSeek, pela escolha; cada frase cita um Trecho", "a"),
     ("9 Guardrail de saída", "tira quantidades do pedido individual e põe a nota legal", "a"),
     ("10 Resposta", "com fonte, página e link", "n"),
 ]
@@ -347,7 +348,7 @@ d.write()
 boards.append(("Nutricao", d))
 
 # ---------------------------------------------------------------- 5. Busca híbrida
-d = Diagram("Busca", "Busca híbrida", 1440, 640, "Busca híbrida: como o agente acha os Trechos")
+d = Diagram("Busca", "Busca híbrida", 1440, 688, "Busca híbrida: como o agente acha os Trechos")
 q = d.card(64, 252, 200, 96, T("Pergunta", "ou Subpergunta da reescrita"))
 bm = d.card(376, 142, 280, 96, T("BM25", "sinônimos clínicos; índice do corpus aprovado"))
 dn = d.card(376, 362, 280, 96, T("Busca densa", "e5-large local no ChromaDB, HNSW por cosseno"))
@@ -366,6 +367,7 @@ d.arrow([rrf.r(), rk.l()], "Da fusão RRF para o reranker")
 d.arrow([rk.b(), top.t()], "Do reranker para os 4 Trechos")
 d.label("4 melhores", 1176, 382, 80, "left")
 d.note(64, 560, 900, "Os dois índices vêm da ingestão do corpus. Mudar os Trechos, o modelo de embeddings ou os parâmetros do HNSW gera uma coleção nova.", 14)
+d.note(64, 616, 900, "A busca roda sempre no servidor da API, com o gemma ou com o DeepSeek: a escolha da IA só muda quem escreve a síntese e as chamadas de LLM.", 14)
 d.write()
 boards.append(("Busca", d))
 
@@ -394,12 +396,12 @@ d.arrow([(836, mid), mg.l()], "Dos endpoints para a resposta que pede confirmaç
 d.arrow([mg.r(), rv.l()], "Da resposta para a revisão na tela")
 d.arrow([rv.b(), sv.t()], "Da revisão para a gravação no Supabase, depois do aceite")
 d.label("confirma", 1298, mid + 48 + 36 - 8, 70, "left")
-d.note(64, 636, 900, "Tudo passa pelo JWT e pelo limite por pessoa. O material enviado é lido só em memória e não entra no corpus.", 14)
+d.note(64, 628, 960, "Tudo passa pelo JWT e pelo limite por pessoa. O material enviado é lido só em memória e não entra no corpus. Se o gemma está fora, a visão e o plano podem ir ao DeepSeek, só com o aceite da pessoa na hora.", 14)
 d.write()
 boards.append(("Multimodal", d))
 
 # ---------------------------------------------------------------- 7. Corpus
-d = Diagram("Corpus", "Ingestão do corpus", 1440, 576, "Corpus: da fonte ao índice")
+d = Diagram("Corpus", "Ingestão do corpus", 1440, 624, "Corpus: da fonte ao índice")
 xs = [64 + 224 * i for i in range(6)]
 ing = [
     ("Coletor de fontes", "Europe PMC e PubMed; só domínios da lista; guarda o SHA&#8209;256", "n"),
@@ -421,6 +423,7 @@ d.arrow([vf.t(), (xs[3] + 88, 312)], "Da verificação no CI para os Trechos", c
 d.label("confere", xs[3] + 100, 344, 64, "left")
 d.arrow([I[5].b(), pa.t()], "Dos índices para o resumo por área", dashed=True)
 d.label("por área", xs[5] + 100, 344, 64, "left")
+d.note(64, 528, 1000, "O corpus fica no servidor da API. O DeepSeek não o recebe: ele só vê o pedido da pessoa com os Trechos escolhidos pela busca, quando ela escolhe a IA externa.", 14)
 d.write()
 boards.append(("Corpus", d))
 
@@ -431,7 +434,7 @@ api = d.card(520, 150, 340, 110, Ta("API de IA", "valida o JWT do Supabase; cada
 sp = d.card(64, 440, 280, 130, T("Supabase", "tabelas do App com RLS: checkins, tasks, notes, messages, events, preferences"))
 dk = d.card(520, 440, 340, 130, T("SQLite da API", "conversas, fatos da pessoa, consentimentos e lacunas, com a pergunta mascarada"))
 lf = d.card(1056, 110, 320, 100, T("Langfuse Cloud", "só metadados; texto mascarado só se a pessoa compartilhar"))
-gq = d.card(1056, 250, 320, 100, T("DeepSeek (IA externa)", "só se a pessoa escolher no chat; pedido e contexto do App mascarados"), "s")
+gq = d.card(1056, 250, 320, 132, T("DeepSeek (IA externa)", "só se a pessoa escolher no chat; recebe mensagem, Trechos, histórico, fatos e contexto do App, com e-mail, CPF, telefone e CEP mascarados"), "s")
 d.arrow([app.r(), api.l()], "Do App para a API de IA")
 d.label("HTTPS, JWT", 388, 177, 88)
 d.arrow([app.b(), (204, 440)], "Do App para o Supabase")
@@ -439,10 +442,10 @@ d.label("registros e mensagens", 216, 341, 168, "left")
 d.arrow([api.b(), (690, 440)], "Da API de IA para o SQLite")
 d.label("grava", 702, 341, 48, "left")
 d.line([api.r(), (930, 205)])
-d.line([(930, 160), (930, 300)])
+d.line([(930, 160), (930, 316)])
 d.arrow([(930, 160), lf.l()], "Da API de IA para o Langfuse")
 d.label("metadados", 956, 132, 72)
-d.arrow([(930, 300), gq.l()], "Da API de IA para o DeepSeek, só com a escolha da pessoa", dashed=True)
+d.arrow([(930, 316), gq.l()], "Da API de IA para o DeepSeek, só com a escolha da pessoa", dashed=True)
 d.label("opcional", 964, 272, 64)
 d.card(64, 640, 1312, 72, Ta("Apagar conversa ou excluir a conta", "o App apaga no Supabase e chama a API, que apaga o histórico, os fatos e as lacunas do SQLite"), "a")
 d.write()
@@ -455,7 +458,7 @@ d.note(64, 330, 600, '<b>Em produção</b>', 14)
 xs = [64 + 224 * i for i in range(4)]
 o1 = [
     ("Golden sets", "casos com Trecho e página esperados: v1 (gate), v2, régua, risco, alerta, prescrição", "n"),
-    ("Medição", "benchmarks, régua com juízes às cegas e ablação no Langfuse", "n"),
+    ("Medição", "benchmarks, régua grande, ablação e comparação gemma x DeepSeek", "n"),
     ("gates.toml", "limite de regressão, guardrail legal sem falhas e recall mínimo no risco", "a"),
     ("CI do PR", "informativo; cache de vetores e do reranker; duas execuções dão o mesmo relatório", "n"),
 ]
@@ -465,10 +468,11 @@ for i in range(3):
 o2 = [
     ("Resposta do chat", "cada resposta leva release, prompt e corpus_version"),
     ("Traces no Langfuse", "scores 0/1 (citações válidas, não sei, risco acionado) e resposta incorreta"),
-    ("Painel", "taxas por métrica e versão"),
+    ("Painel", "taxas por métrica, versão e modelo (gemma ou DeepSeek)"),
+    ("Alertas e drift", "vigia da VPS, monitoramento e drift semanal, com aviso no Telegram"),
 ]
-P = [d.card(x, 362, 176, 112, T(t_, dt)) for x, (t_, dt) in zip(xs, o2)]
-for i in range(2):
+P = [d.card(x, 362, 176, 128, (Ta if t_ == "Alertas e drift" else T)(t_, dt), "a" if t_ == "Alertas e drift" else "n") for x, (t_, dt) in zip(xs, o2)]
+for i in range(3):
     d.arrow([P[i].r(), P[i + 1].l()], f"De {o2[i][0]} para {o2[i + 1][0]}")
 o3 = [
     ("Lacunas", "cada não sei vira linha no SQLite, com a pergunta mascarada"),
@@ -484,7 +488,7 @@ d.write()
 boards.append(("Llmops", d))
 
 # ---------------------------------------------------------------- 10. CI e deploy
-d = Diagram("Qualidade", "CI e deploy", 1440, 544, "Da mudança à produção")
+d = Diagram("Qualidade", "CI e deploy", 1440, 736, "Da mudança à produção")
 d.note(64, 124, 600, '<b>Backend</b>', 14)
 d.note(64, 332, 600, '<b>App</b>', 14)
 xs = [64 + 192 * i for i in range(7)]
@@ -494,8 +498,8 @@ la = [
     ("develop", "branch padrão, sem deploy", "n"),
     ("Release", "PR da develop para a main", "n"),
     ("main", "só produção", "n"),
-    ("deploy.yml", "vetores, tailnet, rsync, docker compose", "n"),
-    ("API no ar", "o arquivo RELEASE guarda o commit", "n"),
+    ("deploy.yml", "vetores e imagem no GHCR, com a tag do commit", "n"),
+    ("API no ar", "a VPS só baixa a imagem; volta à tag anterior se o healthcheck falhar", "n"),
 ]
 A = [d.card(x, 152, 144, 136, (Ta if k == "a" else T)(t_, dt), k) for x, (t_, dt, k) in zip(xs, la)]
 for i in range(6):
@@ -510,8 +514,45 @@ lb = [
 Bc = [d.card(x, 362, 144, 112, T(t_, dt)) for x, (t_, dt) in zip(xs, lb)]
 for i in range(4):
     d.arrow([Bc[i].r(), Bc[i + 1].l()], f"De {lb[i][0]} para {lb[i + 1][0]}")
+d.note(64, 494, 600, '<b>Operação da API</b>', 14)
+al = d.card(64, 548, 144, 112, Ta("Alertas", "avisam pelo Telegram e pelo Healthchecks.io"), "a")
+ops = [
+    ("Vigia na VPS", "API, Ollama, saldo do DeepSeek, disco e memória"),
+    ("Monitoramento", "de hora em hora: taxas e p95 do chat no Langfuse"),
+    ("Drift", "toda segunda&#8209;feira"),
+]
+OP = [d.card(256 + 192 * i, 548, 144, 112, T(t_, dt)) for i, (t_, dt) in enumerate(ops)]
+for c in OP:
+    d.line([c.t(), (c.x + 72, 526)])
+d.line([(OP[-1].x + 72, 526), (136, 526)])
+d.arrow([(136, 526), al.t()], "Dos controles de operação para os alertas")
 d.write()
 boards.append(("Qualidade", d))
+
+# ---------------------------------------------------------------- 11. Escolha da IA
+d = Diagram("Escolha", "Escolha da IA: gemma local ou DeepSeek", 1440, 792, "Escolha da IA: gemma local ou DeepSeek")
+st = d.card(64, 148, 512, 100, T("GET /chat/status", "ia_local diz se o Ollama está no ar; ia_externa: deepseek aparece só quando o servidor oferece a IA externa. Sem ela, o App não mostra a escolha"))
+app = d.card(64, 316, 200, 100, T("App", "pergunta uma vez qual IA padrão; a pessoa troca pelo menu (+)"))
+msg = d.card(344, 316, 232, 100, T("POST /chat/{chat}", "campo modelo: cultiva ou externo. Sem o campo, nada sai"))
+esc = d.card(648, 316, 200, 100, Ta("Escolha da pessoa", "vale como consentimento daquele pedido"), "a")
+cul = d.card(940, 148, 436, 112, T("IA do Cultiva: Ollama", "gemma4:e4b, reserva qwen2.5:7b. Nada sai da infraestrutura. Com o Ollama fora, o chat responde 503: não há reserva automática"))
+ext = d.card(940, 440, 436, 120, T("IA externa: DeepSeek", "o Ollama nem é tentado. Reescrita, agentes, Sincronizador, redação e a camada LLM dos portões de risco e de alerta vão ao DeepSeek"), "s")
+d.arrow([app.t(), (164, 248)], "Do App para o status da IA")
+d.label("consulta", 176, 270, 64, "left")
+d.arrow([app.r(), msg.l()], "Do App para a mensagem")
+d.label("envia", 276, 330, 48, "left")
+d.arrow([msg.r(), esc.l()], "Da mensagem para a escolha da pessoa")
+d.arrow([esc.t(), (748, 204), cul.l()], "Da escolha para a IA do Cultiva")
+d.label("cultiva", 760, 176, 64, "left")
+d.arrow([esc.b(), (748, 500), ext.l()], "Da escolha para a IA externa", dashed=True)
+d.label("externo", 760, 472, 64, "left")
+loc = d.card(64, 608, 620, 100, T("Sempre local, no servidor da API", "portões por regra, busca (BM25, e5-large, reranker), TACO, grafo causal, checagem de citação, histórico e fatos no SQLite"))
+out = d.card(740, 608, 636, 100, T("O que vai ao DeepSeek, se a pessoa escolher", "mensagem, Trechos, TACO e grafo, histórico (até 40 mensagens), fatos e contexto do App, com e-mail, CPF, telefone e CEP mascarados; texto livre não é anonimizado"), "s")
+d.arrow([ext.b(), (1158, 608)], "Da IA externa para o que sai", dashed=True)
+d.label("envia", 1170, 572, 48, "left")
+d.note(64, 728, 1312, "O DeepSeek responde mais perguntas e é menos fiel às fontes que o gemma (medição de 11/12/2026): por isso os dois ficam, com a escolha da pessoa.", 14)
+d.write()
+boards.append(("Escolha", d))
 
 # ---------------------------------------------------------------- canvas.json
 y = 0
