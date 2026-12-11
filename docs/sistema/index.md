@@ -5,7 +5,7 @@ Esta seção descreve o que está no ar hoje: o backend de IA na `main` do repos
 !!! note "Sem versões nem números aqui"
     Versões, contagens de fontes e medições mudam a cada release. Esta seção descreve como o sistema é feito; os valores atuais estão nos repositórios (`eval/`, `eval/gates.toml`, `corpus/manifest.yaml` e a lista de releases do App).
 
-[![Visão geral do sistema em produção](../assets/sistema/01-visao-geral.png)](../assets/sistema/01-visao-geral.png){ target=_blank }
+[![Visão geral do sistema em produção](../assets/sistema/01-visao-geral.svg)](../assets/sistema/01-visao-geral.svg){ target=_blank }
 
 <small>Clique na imagem para ampliar.</small>
 
@@ -38,7 +38,7 @@ Os diagramas seguem do geral para o detalhe:
 
 - Entrada por **áudio**.
 - **Resumo semanal** na tela do App. O endpoint existe na API (`POST /resumo/semanal`), mas o App ainda não o chama.
-- **Assistente de rotina** (perguntas sobre os próprios registros e planejamento da semana) e a **agenda de 30 dias** no check-in: estão na `develop` e entram quando ela for promovida para a `main`.
+- **Agenda de 30 dias e hora local** no check-in e o novo texto de consentimento: estão na `develop` do App e saem na próxima versão. O assistente de rotina (registros e planejamento) já está na API em produção e, até lá, usa só o que o App envia hoje.
 - Chat dos agentes de **Saúde Mental** e de **Estudos** no App (aparecem como "em desenvolvimento"). O agente de Estudos existe no backend, mas não tem fontes aprovadas e responde sempre com "não sei".
 - Geração de PDF e fila de operação offline.
 

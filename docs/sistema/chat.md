@@ -4,7 +4,7 @@ O chat é um serviço Python (`src/chat/servico.py`) em volta de um grafo LangGr
 
 ## Caminho de uma mensagem
 
-[![Caminho de uma mensagem no chat](../assets/sistema/03-chat.png)](../assets/sistema/03-chat.png){ target=_blank }
+[![Caminho de uma mensagem no chat](../assets/sistema/03-chat.svg)](../assets/sistema/03-chat.svg){ target=_blank }
 
 <small>Clique na imagem para ampliar.</small>
 
@@ -17,11 +17,17 @@ O chat é um serviço Python (`src/chat/servico.py`) em volta de um grafo LangGr
 7. **Redação final.** Reescreve em tom de conversa, a partir de frases já checadas. Códigos conferem origem, números e unidades; se reprovar, fica o texto anterior.
 8. **Resposta.** Texto com notas ¹ ², fonte, página e link.
 
+### Assistente de rotina
+
+Antes da conversa social e sem passar pelos agentes de área, a API responde a **pergunta sobre os próprios registros do App** ("como está minha energia hoje?", "o que tenho na agenda hoje?") e o **pedido de organização** (planejar a semana, prioridades, refeições, lista de compras). A resposta não vem de Trechos: um LLM, na IA que a pessoa escolheu, usa só o contexto do App das áreas liberadas, no tom do Perfil e com a hora local. O código calcula as janelas livres da agenda, confere a saída (nenhum número fora dos registros, nenhuma dose, quantidade, dieta, julgamento de suficiência ou opinião sobre intensidade de exercício) e, se reprovar, usa uma frase fixa com os registros. O que precisa de fonte, como avaliar a hidratação, segue para os agentes. Em refeições e compras ele só pergunta e organiza o que a pessoa listar, sem sugerir alimento. O planejamento tem duas etapas: a primeira pergunta o que e como a pessoa quer planejar; a continuação monta o plano. As tarefas propostas só viram ação no App depois da confirmação. A resposta tem `tipo: "registros"` ou `"organizacao"`, sem citações.
+
+A API em produção já tem o assistente. A agenda de 30 dias e a hora local dependem da próxima versão do App.
+
 Perguntas que não precisam de agente (conversa social, fora do tema, pedido vago) recebem uma resposta direta ou uma pergunta de esclarecimento. Quando nenhum Trecho sustenta a resposta, vem o "não sei" ou a lacuna explícita, e a lacuna é registrada para a curadoria do corpus.
 
 ## Agente de Nutrição
 
-[![Agente de Nutrição, passo a passo](../assets/sistema/04-agente-nutricao.png)](../assets/sistema/04-agente-nutricao.png){ target=_blank }
+[![Agente de Nutrição, passo a passo](../assets/sistema/04-agente-nutricao.svg)](../assets/sistema/04-agente-nutricao.svg){ target=_blank }
 
 <small>Clique na imagem para ampliar.</small>
 
@@ -35,6 +41,10 @@ O subgrafo de Nutrição segue esta ordem de nós: guardrail de entrada, busca h
 A busca em si está em [Corpus e busca](corpus.md).
 
 ## Modelos
+
+[![Escolha da IA: gemma local ou DeepSeek](../assets/sistema/11-escolha-da-ia.svg)](../assets/sistema/11-escolha-da-ia.svg){ target=_blank }
+
+<small>Clique na imagem para ampliar.</small>
 
 | Uso | Modelo | Observação |
 |---|---|---|
@@ -51,6 +61,10 @@ As chamadas ao Ollama usam streaming e **não têm teto de tempo total**: a cham
 No chat, a pessoa escolhe a IA a cada mensagem pelo campo `modelo`: `cultiva` usa só o Ollama e nunca envia nada para fora; `externo` envia o pedido ao DeepSeek, com os mesmos guardrails e a mesma checagem de citação. Sem o campo, nada sai. Se o Ollama está fora do ar e a pessoa escolheu a IA do Cultiva, a API responde **503** com o código `ia_local_indisponivel`: não há reserva automática. A resposta extrativa (cópia de trechos) deixou de ser usada no chat. A avaliação e o endpoint `/consult` ainda usam a síntese extrativa.
 
 O `GET /chat/status` diz se o Ollama responde (`ia_local`) e, quando o servidor oferece o DeepSeek, traz `ia_externa: "deepseek"`. O App só mostra a escolha da IA quando esse campo vem. O DeepSeek responde mais perguntas e é menos fiel às fontes do que o gemma, e por isso os dois ficam disponíveis, com a escolha da pessoa.
+
+### Guardrails com as duas IAs
+
+Os guardrails valem com o gemma e com o DeepSeek: os portões por regra (risco, alerta e injeção) rodam antes de qualquer IA, e a checagem da resposta (citação, prescrição e liberação) roda depois dela, sempre no servidor da API. A única parte que muda é a **camada LLM** dos portões de risco e de alerta, que usa a IA escolhida. Essa camada foi calibrada no gemma, e a medição dos portões com o DeepSeek é uma condição registrada no [ADR 0003](../decisoes.md) cujo cumprimento não está registrado lá.
 
 ## Endpoints
 

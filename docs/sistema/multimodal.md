@@ -2,7 +2,7 @@
 
 A pessoa pode mandar PDF e foto. Nenhum desses formatos vira registro sozinho: a API devolve a leitura com `requer_confirmacao`, o App mostra o resultado, a pessoa revisa e corrige, e **só depois do aceite** o App grava no Supabase.
 
-[![Multimodal com confirmação](../assets/sistema/06-multimodal.png)](../assets/sistema/06-multimodal.png){ target=_blank }
+[![Multimodal com confirmação](../assets/sistema/06-multimodal.svg)](../assets/sistema/06-multimodal.svg){ target=_blank }
 
 <small>Clique na imagem para ampliar.</small>
 

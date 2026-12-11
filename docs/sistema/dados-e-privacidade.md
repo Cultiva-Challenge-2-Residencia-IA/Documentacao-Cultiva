@@ -1,6 +1,6 @@
 # Dados e privacidade
 
-[![Onde cada dado fica](../assets/sistema/08-dados-e-privacidade.png)](../assets/sistema/08-dados-e-privacidade.png){ target=_blank }
+[![Onde cada dado fica](../assets/sistema/08-dados-e-privacidade.svg)](../assets/sistema/08-dados-e-privacidade.svg){ target=_blank }
 
 <small>Clique na imagem para ampliar.</small>
 
@@ -39,8 +39,8 @@ O chat recebe, junto da mensagem, um **contexto do App** com os registros das á
 | **Estudos** | Matérias e tarefas próximas | Estudos |
 | **Tom e data** | Tom de resposta do Perfil (acolhedor ou direto), data e hora local do aparelho | Seguem o consentimento de qualquer bloco liberado |
 
-!!! info "Agenda no check-in: na `develop`, ainda não na produção"
-    Com o consentimento de **check-in e agenda**, o App também envia o **título e o horário** dos compromissos pendentes de hoje até 30 dias à frente (até 60 itens) e a hora local do aparelho. É o que permite ao assistente planejar a semana a partir de agora, sem sugerir horário que já passou. O termo de consentimento do App subiu para a versão `2026-12-11`, e o texto do Perfil informa a agenda. Quem aceitou o check-in antes **continua aceito**, então a agenda passa a ser enviada sem um novo aceite específico dessas pessoas: o risco está registrado no adendo do ADR 0005, no repositório da API, e vale reavaliar antes de uso amplo.
+!!! info "Agenda no check-in: a API aceita, o App ainda não envia"
+    Com o consentimento de **check-in e agenda**, o App também envia o **título e o horário** dos compromissos pendentes de hoje até 30 dias à frente (até 60 itens) e a hora local do aparelho. É o que permite ao assistente planejar a semana a partir de agora, sem sugerir horário que já passou. A API em produção já aceita `agenda`, `agenda_mes` e `hora_local`, mas o App publicado ainda não os envia: isso sai na próxima versão do App, que também sobe o termo de consentimento para a versão `2026-12-11` e informa a agenda no texto do Perfil. Quem aceitou o check-in antes **continua aceito**, então a agenda passa a ser enviada sem um novo aceite específico dessas pessoas: o risco está registrado no adendo do ADR 0005, no repositório da API, e vale reavaliar antes de uso amplo.
 
 Com a **IA do Cultiva** (Ollama), esse contexto nunca sai da API. Com a **IA externa**, ele vai ao DeepSeek junto do pedido, com e-mail, CPF, telefone e CEP mascarados, mas **sem anonimizar texto livre**: o título de um compromisso ou o texto de um check-in pode identificar a pessoa.
 

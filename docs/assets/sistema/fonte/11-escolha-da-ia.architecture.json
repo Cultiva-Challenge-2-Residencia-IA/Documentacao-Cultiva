@@ -1,0 +1,148 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Escolha da IA: gemma local ou DeepSeek",
+  "locale": "pt-BR",
+  "translations": {
+   "legend.title": "Legenda"
+  },
+  "output": "11-escolha-da-ia.html",
+  "quality_profile": "showcase",
+  "legend": {
+   "mode": "auto",
+   "entries": {
+    "security": {
+     "label": "Guardrail"
+    },
+    "external": {
+     "label": "Fora do sistema"
+    },
+    "backend": {
+     "label": "Serviço nosso"
+    }
+   }
+  }
+ },
+ "layout": {
+  "mode": "grid",
+  "cols": 4,
+  "gapX": 70,
+  "gapY": 80,
+  "cellW": 190,
+  "cellH": 66
+ },
+ "components": [
+  {
+   "id": "p",
+   "type": "external",
+   "label": "Pessoa",
+   "sublabel": "escolhe a IA no app",
+   "row": 1,
+   "col": 0,
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "g1",
+   "type": "security",
+   "label": "Portões e busca",
+   "sublabel": "risco, alerta, injeção",
+   "row": 1,
+   "col": 1,
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "g",
+   "type": "backend",
+   "label": "IA do Cultiva",
+   "sublabel": "gemma; sem reserva se cair",
+   "row": 0,
+   "col": 2,
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "d",
+   "type": "external",
+   "label": "DeepSeek",
+   "sublabel": "IA externa, só se escolher",
+   "row": 2,
+   "col": 1,
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "g2",
+   "type": "security",
+   "label": "Checagem da resposta",
+   "sublabel": "citação e guardrails",
+   "row": 1,
+   "col": 3,
+   "size": [
+    190,
+    66
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "Nossa infraestrutura",
+   "wraps": [
+    "g1",
+    "g",
+    "g2"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "Fora da nossa infraestrutura",
+   "wraps": [
+    "d"
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "p-g1",
+   "from": "p",
+   "to": "g1",
+   "label": "pergunta"
+  },
+  {
+   "id": "g1-g",
+   "from": "g1",
+   "to": "g",
+   "label": "cultiva"
+  },
+  {
+   "id": "g1-d",
+   "from": "g1",
+   "to": "d",
+   "label": "externo",
+   "variant": "dashed"
+  },
+  {
+   "id": "g-g2",
+   "from": "g",
+   "to": "g2"
+  },
+  {
+   "id": "d-g2",
+   "from": "d",
+   "to": "g2",
+   "label": "mascarada",
+   "variant": "dashed"
+  }
+ ]
+}

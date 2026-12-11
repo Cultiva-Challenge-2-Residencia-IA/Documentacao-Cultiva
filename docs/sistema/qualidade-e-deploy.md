@@ -2,7 +2,7 @@
 
 ## LLMOps
 
-[![LLMOps: avaliação e observação](../assets/sistema/09-llmops.png)](../assets/sistema/09-llmops.png){ target=_blank }
+[![LLMOps: avaliação e observação](../assets/sistema/09-llmops.svg)](../assets/sistema/09-llmops.svg){ target=_blank }
 
 <small>Clique na imagem para ampliar.</small>
 
@@ -11,7 +11,7 @@
 | Peça | O que é |
 |---|---|
 | **Golden sets** | Conjuntos com Trecho e página esperados: o benchmark que serve de gate no CI, o v2 (com `dev` e `test`), a régua de perguntas reais, risco, alerta, prescrição, Saúde Física e outros. Os holdouts têm o SHA-256 registrado em `eval/holdouts.sha256.json` |
-| **Medição** | `run_benchmark.py`, `benchmark_v2.py`, `benchmark_respostas.py`, a régua (`regua.py`) e a comparação de modelos e de guardrails. Os experimentos de ablação rodam no Langfuse (`llm-puro`, `llm-rag`, `llm-rag-grafo`, `completo`), e só o `dev` sobe para o dataset |
+| **Medição** | `run_benchmark.py`, `benchmark_v2.py`, `benchmark_respostas.py`, a régua (`regua.py`, com a régua grande) e a comparação de modelos (gemma e DeepSeek) e de guardrails. Os experimentos de ablação rodam no Langfuse (`llm-puro`, `llm-rag`, `llm-rag-grafo`, `completo`), e só o `dev` sobe para o dataset |
 | **Régua** | O chat inteiro respondendo perguntas reais, medido por dois juízes às cegas, com rubrica 0/1. O próprio juiz tem ruído, e qualquer comparação precisa descontá-lo |
 | **`gates.toml`** | Limite de regressão entre execuções, guardrail legal sem falhas, recall e precisão mínimos para o risco e limites do "não sei". Os valores estão em [`eval/gates.toml`](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/blob/main/eval/gates.toml) |
 
@@ -23,7 +23,8 @@
 - Cada resposta leva `release` (commit ou arquivo `RELEASE`), versão do prompt e `corpus_version`.
 - Os scores 0/1 por resposta alimentam as taxas do painel: `tipo_resposta`, `citacoes_validas`, `nao_sei`, `risco_acionado`, `prompt_injection`, `guardrail_lei_8234` e `lacuna_relevancia`.
 - `POST /feedback/incorrect` grava o score `resposta_incorreta` no trace da resposta.
-- O painel é importado no Langfuse a partir dos JSON de `docs/observabilidade-painel/` do repositório do backend.
+- O painel é importado no Langfuse a partir dos JSON de `docs/observabilidade-painel/` do repositório do backend. Os cards de latência, falhas e tokens cobrem o gemma e o DeepSeek, e há cards do modelo que respondeu e da relevância do melhor Trecho.
+- **Alertas:** um serviço `vigia` na VPS confere a API, o Ollama, o saldo do DeepSeek, o disco e a memória e avisa pelo Telegram, com um sinal ao Healthchecks.io. O workflow `monitoramento.yml` (de hora em hora) julga as taxas e o p95 do chat no Langfuse, e o `drift.yml` (segundas-feiras) compara a semana. Os limites estão em `eval/operacao.toml` e são proposta, sem tráfego real por trás: com menos de 20 chats na janela, taxas e p95 não são julgados.
 - Cada resposta de agente também entra num registro de rastreabilidade local, que sustenta o feedback de resposta incorreta.
 
 ### De volta ao corpus
@@ -32,7 +33,7 @@ A curadoria lê as lacunas exportadas, traz novas fontes pelo coletor e escreve 
 
 ## CI e deploy
 
-[![CI e deploy](../assets/sistema/10-ci-e-deploy.png)](../assets/sistema/10-ci-e-deploy.png){ target=_blank }
+[![CI e deploy](../assets/sistema/10-ci-e-deploy.svg)](../assets/sistema/10-ci-e-deploy.svg){ target=_blank }
 
 <small>Clique na imagem para ampliar.</small>
 
@@ -41,13 +42,14 @@ A curadoria lê as lacunas exportadas, traz novas fontes pelo coletor e escreve 
 - **Branches:** `develop` é a branch padrão e não faz deploy; `main` é só produção. A `main` recebe a `develop` por um PR de release.
 - **CI do PR:** ruff, pytest e a integridade do corpus bloqueiam o merge. O job "Gates de avaliação" é informativo, com caches de modelo, de vetores e de notas do reranker; só roda quando o PR mexe em código ou dados que o benchmark usa. Duas execuções sobre o mesmo índice precisam dar relatórios idênticos.
 - **Regressão do chat:** `tests/test_regressao_chat.py` passa casos fixos pelo serviço de chat com agentes e LLM falsos, sem Ollama.
-- **Deploy** (`deploy.yml`), a cada push na `main` e só com o ambiente `producao`: calcula os vetores novos fora da VPS, entra na tailnet como nó efêmero, envia o código por rsync, roda `docker compose up -d --build` e espera a API ficar saudável. O arquivo `RELEASE` guarda o commit no ar.
+- **Deploy** (`deploy.yml`), a cada push na `main` e só com o ambiente `producao`: calcula os vetores novos fora da VPS e constrói a imagem uma vez, no runner, publicando-a no GHCR com a tag do commit. A VPS só baixa e sobe a imagem: o `infra/atualizar.sh` espera a API ficar saudável e, se ela não ficar, **volta sozinho para a tag anterior**. O Trivy lista vulnerabilidades críticas e altas, só como informação. O arquivo `RELEASE` guarda o commit no ar. O rollback à mão é Actions, Deploy, Run workflow com a tag anterior, sem construir imagem nem recalcular vetores.
+- **Imagem no CI:** quando o PR mexe em `infra/`, `pyproject.toml`, `uv.lock` ou `.dockerignore`, o job "Imagem (build)" constrói a imagem sem publicar. O Dependabot abre PRs semanais para a `develop`.
 
 ### VPS
 
-- A VPS tem pouca memória; por isso o índice vetorial e os vetores são calculados fora dela, e a API roda em um único worker.
+- A VPS tem pouca memória; por isso o índice vetorial e os vetores são calculados fora dela, e a API roda em um único worker, com teto de 6 GB no container e rotação dos logs.
 - A API escuta só no loopback. O Tailscale Funnel expõe `/chat` e `/multimodal`, todos com token.
-- O LLM roda num PC com GPU, na tailnet. Perguntas do Chat geral, que chamam o LLM várias vezes, são as mais lentas.
+- O LLM local roda num PC com GPU, na tailnet; a IA externa (DeepSeek) é chamada direto pela API, sem passar pelo Ollama. Perguntas do Chat geral, que chamam o LLM várias vezes, são as mais lentas.
 
 ### App
 

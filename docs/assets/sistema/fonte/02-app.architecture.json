@@ -1,0 +1,258 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "App: o que cada aba grava e chama",
+  "locale": "pt-BR",
+  "translations": {
+   "legend.title": "Legenda"
+  },
+  "output": "02-app.html",
+  "quality_profile": "showcase",
+  "legend": {
+   "mode": "auto",
+   "entries": {
+    "database": {
+     "label": "Dados"
+    },
+    "frontend": {
+     "label": "App"
+    },
+    "backend": {
+     "label": "Serviço nosso"
+    }
+   }
+  }
+ },
+ "layout": {
+  "mode": "grid",
+  "cols": 3,
+  "gapX": 70,
+  "gapY": 80,
+  "cellW": 190,
+  "cellH": 66
+ },
+ "components": [
+  {
+   "id": "t1",
+   "type": "database",
+   "label": "checkins, tasks, events",
+   "row": 0,
+   "col": 0,
+   "sublabel": "check-in e tarefas",
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "t2",
+   "type": "database",
+   "label": "messages, notes",
+   "row": 1,
+   "col": 0,
+   "sublabel": "chat, cadernos, arquivos",
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "t3",
+   "type": "database",
+   "label": "tasks",
+   "row": 2,
+   "col": 0,
+   "sublabel": "tarefas da agenda",
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "t4",
+   "type": "database",
+   "label": "events, tasks, notes",
+   "row": 3,
+   "col": 0,
+   "sublabel": "só leitura",
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "t5",
+   "type": "database",
+   "label": "preferences",
+   "row": 4,
+   "col": 0,
+   "sublabel": "consentimentos e conta",
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "a1",
+   "type": "frontend",
+   "label": "Hoje",
+   "row": 0,
+   "col": 1,
+   "sublabel": "check-in e água",
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "a2",
+   "type": "frontend",
+   "label": "Agentes",
+   "row": 1,
+   "col": 1,
+   "sublabel": "chat, scanner, importação",
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "a3",
+   "type": "frontend",
+   "label": "Agenda",
+   "row": 2,
+   "col": 1,
+   "sublabel": "semana, dia, lembretes",
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "a4",
+   "type": "frontend",
+   "label": "Registros",
+   "row": 3,
+   "col": 1,
+   "sublabel": "histórico e CSV",
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "a5",
+   "type": "frontend",
+   "label": "Perfil",
+   "row": 4,
+   "col": 1,
+   "sublabel": "consentimentos e IA padrão",
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "p1",
+   "type": "backend",
+   "label": "Chat e multimodal",
+   "row": 1,
+   "col": 2,
+   "sublabel": "nutrição, saúde física",
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "p2",
+   "type": "backend",
+   "label": "Histórico e fatos",
+   "row": 4,
+   "col": 2,
+   "sublabel": "perfil, memória, exclusão",
+   "size": [
+    190,
+    66
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "Supabase",
+   "wraps": [
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "t5"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "App",
+   "wraps": [
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "API de IA",
+   "wraps": [
+    "p1",
+    "p2"
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "a1-t1",
+   "from": "a1",
+   "to": "t1",
+   "label": "grava"
+  },
+  {
+   "id": "a2-t2",
+   "from": "a2",
+   "to": "t2",
+   "label": "grava"
+  },
+  {
+   "id": "a3-t3",
+   "from": "a3",
+   "to": "t3",
+   "label": "grava"
+  },
+  {
+   "id": "t4-a4",
+   "from": "t4",
+   "to": "a4",
+   "label": "lê"
+  },
+  {
+   "id": "a5-t5",
+   "from": "a5",
+   "to": "t5",
+   "label": "grava"
+  },
+  {
+   "id": "a2-p1",
+   "from": "a2",
+   "to": "p1",
+   "label": "chama",
+   "variant": "emphasis"
+  },
+  {
+   "id": "a5-p2",
+   "from": "a5",
+   "to": "p2",
+   "label": "envia"
+  }
+ ]
+}

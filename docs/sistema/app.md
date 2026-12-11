@@ -2,7 +2,7 @@
 
 O App é feito com Expo (React Native). No Android é distribuído por APK; no iPhone e em navegadores roda como versão web (PWA), publicada no Cloudflare Pages. Ele guarda a conta e os registros no Supabase e chama a API de IA só para o que usa inteligência artificial.
 
-[![Abas do App, Supabase e API de IA](../assets/sistema/02-app.png)](../assets/sistema/02-app.png){ target=_blank }
+[![Abas do App, Supabase e API de IA](../assets/sistema/02-app.svg)](../assets/sistema/02-app.svg){ target=_blank }
 
 <small>Clique na imagem para ampliar.</small>
 
