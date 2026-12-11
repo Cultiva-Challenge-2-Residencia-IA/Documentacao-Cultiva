@@ -8,7 +8,7 @@
 | RNF04 | Segurança do LLM | Resistir a prompt injection (inclusive em PDFs e fotos); não vazar o prompt nem dados de outros usuários | Essencial | Zero vazamentos no conjunto adversarial |
 | RNF05 | Privacidade | Enviar ao provedor só o mínimo, sem nome nem contato, com contrato que proíba treino; logs sem dados de saúde em texto claro | Essencial | Conferido nos logs e no contrato |
 | RNF06 | Desempenho | Tempo de resposta da IA | Importante | p95 ≤ 8 s |
-| RNF07 | Custo | Custo da IA por usuário ativo | Importante | ≤ R$ X/mês (definir antes do piloto) |
+| RNF07 | Custo | Custo da IA por usuário ativo | Importante | ≤ R$ 3,00/mês de custo variável da IA externa, com 5 interações por dia (proposta; veja [Custos](../sistema/custos.md)) |
 | RNF08 | Rastreabilidade | Registrar versão do prompt, do modelo e das fontes em cada resposta | Essencial | 100% das respostas |
 | RNF09 | Estabilidade | Versão do modelo fixada; troca só após rodar o golden set sem piora | Importante | Nenhuma regressão acima de 5 p.p. |
 | RNF10 | Monitoramento | Acompanhar respostas sinalizadas como incorretas | Importante | Revisão semanal; alta acima de 5 p.p. dispara revisão |
@@ -20,7 +20,7 @@
 | RNF16 | Privacidade | Desfocar ou recusar rostos e documentos nas fotos | Essencial | Zero rostos ou documentos legíveis enviados |
 | RNF17 | Desempenho | Tempo de processamento de foto | Importante | p95 ≤ 10 s |
 | RNF18 | Robustez | Funcionar com fotos escuras, tremidas ou de celular simples | Importante | Queda ≤ 10 p.p. vs. boa qualidade |
-| RNF19 | Custo | Custo de imagem por usuário ativo | Importante | Somado ao limite do RNF07 |
+| RNF19 | Custo | Custo de imagem por usuário ativo | Importante | Somado ao limite do RNF07 (a visão do DeepSeek ainda não foi medida com a API real) |
 | RNF20 | Segurança | Dados protegidos em trânsito e em repouso; senhas com hash seguro | Essencial | TLS 1.2+; criptografia em repouso; OWASP sem falhas críticas ou altas |
 | RNF21 | Segurança | Isolar dados entre usuários com controle de acesso | Essencial | Zero falhas nos testes de autorização |
 | RNF22 | Disponibilidade | Serviço disponível e com backup | Importante | ≥ 99% mensal e backup diário (propostas) |

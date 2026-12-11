@@ -38,7 +38,7 @@ O que o sistema deve respeitar em **qualquer** funcionalidade.
 |---|---|
 | **RN11** | **Gratuidade para o usuário final.** Registro, acompanhamento e interação com os agentes são 100% gratuitos |
 | **RN12** | **Vitrine paga (B2B).** O profissional precisa de assinatura ativa para aparecer. Se expirar, o perfil é ocultado automaticamente das buscas e sugestões |
-| **RN13** | **Limite de uso de IA.** Máximo de **X** interações diárias com os agentes, ou sistema de créditos diários, para controlar custo até que os profissionais pagantes sustentem a operação |
+| **RN13** | **Limite de uso de IA.** Máximo de **20** interações diárias por pessoa com a IA externa (proposta; a IA do Cultiva, no computador da equipe, não tem limite diário), ou sistema de créditos diários, para controlar custo até que os profissionais pagantes sustentem a operação. Ainda não implementado: hoje só há limite de 6 mensagens por minuto por pessoa. Veja [Custos](sistema/custos.md) |
 
 ## 6. Validação e segurança de profissionais
 

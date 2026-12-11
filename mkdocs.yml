@@ -107,6 +107,8 @@ nav:
       - Corpus e busca: sistema/corpus.md
       - Dados e privacidade: sistema/dados-e-privacidade.md
       - Qualidade, LLMOps e deploy: sistema/qualidade-e-deploy.md
+      - Monitoramento, drift e atualização: sistema/operacao.md
+      - Custos e construir ou comprar: sistema/custos.md
   - Entregas e histórico:
       - Histórico de mudanças: historico.md
       - Semana 2 (RAG de Nutrição): entregas/semana-2.md
