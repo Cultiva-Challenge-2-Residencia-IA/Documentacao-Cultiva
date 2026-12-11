@@ -1,0 +1,347 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Da mudança à produção",
+  "locale": "pt-BR",
+  "translations": {
+   "legend.title": "Legenda"
+  },
+  "output": "10-ci-e-deploy.html",
+  "quality_profile": "showcase",
+  "legend": {
+   "mode": "auto",
+   "entries": {
+    "database": {
+     "label": "Dados"
+    },
+    "security": {
+     "label": "Guardrail"
+    },
+    "backend": {
+     "label": "Serviço nosso"
+    },
+    "cloud": {
+     "label": "Serviço de terceiro"
+    },
+    "external": {
+     "label": "Fora do sistema"
+    },
+    "frontend": {
+     "label": "App"
+    }
+   }
+  }
+ },
+ "layout": {
+  "mode": "grid",
+  "cols": 7,
+  "gapX": 34,
+  "gapY": 80,
+  "cellW": 150,
+  "cellH": 66
+ },
+ "components": [
+  {
+   "id": "b1",
+   "type": "external",
+   "label": "Pull request",
+   "row": 0,
+   "col": 0,
+   "sublabel": "contra a develop",
+   "size": [
+    150,
+    66
+   ]
+  },
+  {
+   "id": "b2",
+   "type": "security",
+   "label": "CI do PR",
+   "row": 0,
+   "col": 1,
+   "sublabel": "ruff, pytest, corpus",
+   "size": [
+    150,
+    66
+   ]
+  },
+  {
+   "id": "b3",
+   "type": "backend",
+   "label": "develop",
+   "row": 0,
+   "col": 2,
+   "sublabel": "branch padrão",
+   "size": [
+    150,
+    66
+   ]
+  },
+  {
+   "id": "b4",
+   "type": "backend",
+   "label": "Release",
+   "row": 0,
+   "col": 3,
+   "sublabel": "develop para main",
+   "size": [
+    150,
+    66
+   ]
+  },
+  {
+   "id": "b5",
+   "type": "backend",
+   "label": "main",
+   "row": 0,
+   "col": 4,
+   "sublabel": "só produção",
+   "size": [
+    150,
+    66
+   ]
+  },
+  {
+   "id": "b6",
+   "type": "backend",
+   "label": "deploy.yml",
+   "row": 0,
+   "col": 5,
+   "sublabel": "vetores e imagem GHCR",
+   "size": [
+    150,
+    66
+   ]
+  },
+  {
+   "id": "b7",
+   "type": "frontend",
+   "label": "API no ar",
+   "row": 0,
+   "col": 6,
+   "sublabel": "volta à tag anterior",
+   "size": [
+    150,
+    66
+   ]
+  },
+  {
+   "id": "a1",
+   "type": "external",
+   "label": "Pull request",
+   "row": 1,
+   "col": 0,
+   "sublabel": "contra a develop",
+   "size": [
+    150,
+    66
+   ]
+  },
+  {
+   "id": "a2",
+   "type": "backend",
+   "label": "Release",
+   "row": 1,
+   "col": 1,
+   "sublabel": "develop para main",
+   "size": [
+    150,
+    66
+   ]
+  },
+  {
+   "id": "a3",
+   "type": "backend",
+   "label": "APK e PWA",
+   "row": 1,
+   "col": 2,
+   "sublabel": "em paralelo",
+   "size": [
+    150,
+    66
+   ]
+  },
+  {
+   "id": "a4",
+   "type": "cloud",
+   "label": "Publicação",
+   "row": 1,
+   "col": 3,
+   "sublabel": "GitHub Release, Cloudflare",
+   "size": [
+    150,
+    66
+   ]
+  },
+  {
+   "id": "a5",
+   "type": "frontend",
+   "label": "Instalação",
+   "row": 1,
+   "col": 4,
+   "sublabel": "APK ou Tela de Início",
+   "size": [
+    150,
+    66
+   ]
+  },
+  {
+   "id": "o1",
+   "type": "database",
+   "label": "Vigia na VPS",
+   "row": 2,
+   "col": 1,
+   "sublabel": "API, Ollama, saldo, disco",
+   "size": [
+    150,
+    66
+   ]
+  },
+  {
+   "id": "o2",
+   "type": "database",
+   "label": "Monitoramento",
+   "row": 2,
+   "col": 3,
+   "sublabel": "taxas e p95, de hora em hora",
+   "size": [
+    150,
+    66
+   ]
+  },
+  {
+   "id": "o3",
+   "type": "database",
+   "label": "Drift",
+   "row": 3,
+   "col": 2,
+   "sublabel": "segunda-feira",
+   "size": [
+    150,
+    66
+   ]
+  },
+  {
+   "id": "o4",
+   "type": "security",
+   "label": "Alertas",
+   "row": 2,
+   "col": 2,
+   "sublabel": "Telegram e Healthchecks",
+   "size": [
+    150,
+    66
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "Backend",
+   "wraps": [
+    "b1",
+    "b2",
+    "b3",
+    "b4",
+    "b5",
+    "b6",
+    "b7"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "App",
+   "wraps": [
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "Operação da API",
+   "wraps": [
+    "o4",
+    "o1",
+    "o2",
+    "o3"
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "b1-b2",
+   "from": "b1",
+   "to": "b2"
+  },
+  {
+   "id": "b2-b3",
+   "from": "b2",
+   "to": "b3"
+  },
+  {
+   "id": "b3-b4",
+   "from": "b3",
+   "to": "b4"
+  },
+  {
+   "id": "b4-b5",
+   "from": "b4",
+   "to": "b5"
+  },
+  {
+   "id": "b5-b6",
+   "from": "b5",
+   "to": "b6"
+  },
+  {
+   "id": "b6-b7",
+   "from": "b6",
+   "to": "b7"
+  },
+  {
+   "id": "a1-a2",
+   "from": "a1",
+   "to": "a2"
+  },
+  {
+   "id": "a2-a3",
+   "from": "a2",
+   "to": "a3"
+  },
+  {
+   "id": "a3-a4",
+   "from": "a3",
+   "to": "a4"
+  },
+  {
+   "id": "a4-a5",
+   "from": "a4",
+   "to": "a5"
+  },
+  {
+   "id": "o1-o4",
+   "from": "o1",
+   "to": "o4",
+   "label": "avisa",
+   "variant": "dashed"
+  },
+  {
+   "id": "o2-o4",
+   "from": "o2",
+   "to": "o4",
+   "label": "avisa",
+   "variant": "dashed"
+  },
+  {
+   "id": "o3-o4",
+   "from": "o3",
+   "to": "o4",
+   "label": "avisa",
+   "variant": "dashed"
+  }
+ ]
+}

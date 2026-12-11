@@ -1,0 +1,258 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "LLMOps: medir antes do merge, observar em produção",
+  "locale": "pt-BR",
+  "translations": {
+   "legend.title": "Legenda"
+  },
+  "output": "09-llmops.html",
+  "quality_profile": "showcase",
+  "legend": {
+   "mode": "auto",
+   "entries": {
+    "database": {
+     "label": "Dados"
+    },
+    "security": {
+     "label": "Guardrail"
+    },
+    "backend": {
+     "label": "Serviço nosso"
+    },
+    "cloud": {
+     "label": "Serviço de terceiro"
+    },
+    "external": {
+     "label": "Fora do sistema"
+    },
+    "frontend": {
+     "label": "App"
+    }
+   }
+  }
+ },
+ "layout": {
+  "mode": "grid",
+  "cols": 4,
+  "gapX": 70,
+  "gapY": 80,
+  "cellW": 180,
+  "cellH": 66
+ },
+ "components": [
+  {
+   "id": "o1",
+   "type": "database",
+   "label": "Golden sets",
+   "row": 0,
+   "col": 0,
+   "sublabel": "casos com Trecho esperado",
+   "size": [
+    180,
+    66
+   ]
+  },
+  {
+   "id": "o2",
+   "type": "backend",
+   "label": "Medição",
+   "row": 0,
+   "col": 1,
+   "sublabel": "régua e gemma x DeepSeek",
+   "size": [
+    180,
+    66
+   ]
+  },
+  {
+   "id": "o3",
+   "type": "security",
+   "label": "gates.toml",
+   "row": 0,
+   "col": 2,
+   "sublabel": "limites de regressão",
+   "size": [
+    180,
+    66
+   ]
+  },
+  {
+   "id": "o4",
+   "type": "backend",
+   "label": "CI do PR",
+   "row": 0,
+   "col": 3,
+   "sublabel": "informativo",
+   "size": [
+    180,
+    66
+   ]
+  },
+  {
+   "id": "p1",
+   "type": "frontend",
+   "label": "Resposta do chat",
+   "row": 1,
+   "col": 0,
+   "sublabel": "release, prompt, corpus",
+   "size": [
+    180,
+    66
+   ]
+  },
+  {
+   "id": "p2",
+   "type": "cloud",
+   "label": "Traces no Langfuse",
+   "row": 1,
+   "col": 1,
+   "sublabel": "scores 0/1",
+   "size": [
+    180,
+    66
+   ]
+  },
+  {
+   "id": "p3",
+   "type": "cloud",
+   "label": "Painel",
+   "row": 1,
+   "col": 2,
+   "sublabel": "por métrica, versão e modelo",
+   "size": [
+    180,
+    66
+   ]
+  },
+  {
+   "id": "p4",
+   "type": "security",
+   "label": "Alertas e drift",
+   "row": 1,
+   "col": 3,
+   "sublabel": "vigia e Telegram",
+   "size": [
+    180,
+    66
+   ]
+  },
+  {
+   "id": "q1",
+   "type": "database",
+   "label": "Lacunas",
+   "row": 2,
+   "col": 0,
+   "sublabel": "cada não sei vira linha",
+   "size": [
+    180,
+    66
+   ]
+  },
+  {
+   "id": "q2",
+   "type": "external",
+   "label": "Curadoria humana",
+   "row": 2,
+   "col": 1,
+   "sublabel": "lê as lacunas",
+   "size": [
+    180,
+    66
+   ]
+  },
+  {
+   "id": "q3",
+   "type": "database",
+   "label": "Novas fontes e casos",
+   "row": 2,
+   "col": 2,
+   "sublabel": "com aprovação humana",
+   "size": [
+    180,
+    66
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "Antes do merge",
+   "wraps": [
+    "o1",
+    "o2",
+    "o3",
+    "o4"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "Em produção",
+   "wraps": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "De volta ao corpus",
+   "wraps": [
+    "q1",
+    "q2",
+    "q3"
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "o1-o2",
+   "from": "o1",
+   "to": "o2"
+  },
+  {
+   "id": "o2-o3",
+   "from": "o2",
+   "to": "o3"
+  },
+  {
+   "id": "o3-o4",
+   "from": "o3",
+   "to": "o4"
+  },
+  {
+   "id": "p1-p2",
+   "from": "p1",
+   "to": "p2"
+  },
+  {
+   "id": "p2-p3",
+   "from": "p2",
+   "to": "p3"
+  },
+  {
+   "id": "p3-p4",
+   "from": "p3",
+   "to": "p4"
+  },
+  {
+   "id": "p1-q1",
+   "from": "p1",
+   "to": "q1",
+   "label": "não sei",
+   "variant": "dashed"
+  },
+  {
+   "id": "q1-q2",
+   "from": "q1",
+   "to": "q2"
+  },
+  {
+   "id": "q2-q3",
+   "from": "q2",
+   "to": "q3"
+  }
+ ]
+}

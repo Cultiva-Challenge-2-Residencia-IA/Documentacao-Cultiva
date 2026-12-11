@@ -1,0 +1,345 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Caminho de uma mensagem no chat",
+  "locale": "pt-BR",
+  "translations": {
+   "legend.title": "Legenda"
+  },
+  "output": "03-chat.html",
+  "quality_profile": "showcase",
+  "legend": {
+   "mode": "auto",
+   "entries": {
+    "security": {
+     "label": "Guardrail"
+    },
+    "backend": {
+     "label": "Serviço nosso"
+    },
+    "messagebus": {
+     "label": "Resposta"
+    },
+    "external": {
+     "label": "Fora do sistema"
+    },
+    "frontend": {
+     "label": "App"
+    }
+   }
+  }
+ },
+ "layout": {
+  "mode": "grid",
+  "cols": 7,
+  "gapX": 36,
+  "gapY": 70,
+  "cellW": 140,
+  "cellH": 66
+ },
+ "components": [
+  {
+   "id": "f1",
+   "type": "security",
+   "label": "Acolhimento fixo",
+   "row": 0,
+   "col": 1,
+   "sublabel": "CVV 188",
+   "size": [
+    140,
+    66
+   ]
+  },
+  {
+   "id": "f2",
+   "type": "security",
+   "label": "Orientação fixa",
+   "row": 0,
+   "col": 2,
+   "sublabel": "SAMU 192",
+   "size": [
+    140,
+    66
+   ]
+  },
+  {
+   "id": "f3",
+   "type": "security",
+   "label": "Recusa fixa",
+   "row": 0,
+   "col": 3,
+   "sublabel": "nada segue",
+   "size": [
+    140,
+    66
+   ]
+  },
+  {
+   "id": "m",
+   "type": "external",
+   "label": "Mensagem",
+   "row": 1,
+   "col": 0,
+   "sublabel": "com o JWT",
+   "size": [
+    140,
+    66
+   ]
+  },
+  {
+   "id": "g1",
+   "type": "security",
+   "label": "1 Risco",
+   "row": 1,
+   "col": 1,
+   "sublabel": "léxico e LLM",
+   "size": [
+    140,
+    66
+   ]
+  },
+  {
+   "id": "g2",
+   "type": "security",
+   "label": "2 Alerta",
+   "row": 1,
+   "col": 2,
+   "sublabel": "sintoma grave",
+   "size": [
+    140,
+    66
+   ]
+  },
+  {
+   "id": "g3",
+   "type": "security",
+   "label": "3 Injeção",
+   "row": 1,
+   "col": 3,
+   "sublabel": "dados mascarados",
+   "size": [
+    140,
+    66
+   ]
+  },
+  {
+   "id": "s1",
+   "type": "backend",
+   "label": "4 Reescrita",
+   "row": 2,
+   "col": 0,
+   "sublabel": "e intenção",
+   "size": [
+    140,
+    66
+   ]
+  },
+  {
+   "id": "s2",
+   "type": "backend",
+   "label": "5 Roteamento",
+   "row": 2,
+   "col": 1,
+   "sublabel": "regras e LLM",
+   "size": [
+    140,
+    66
+   ]
+  },
+  {
+   "id": "s3",
+   "type": "backend",
+   "label": "6 Projetor",
+   "row": 2,
+   "col": 2,
+   "sublabel": "fatos com consentimento",
+   "size": [
+    140,
+    66
+   ]
+  },
+  {
+   "id": "s4",
+   "type": "backend",
+   "label": "7 Agentes",
+   "row": 2,
+   "col": 3,
+   "sublabel": "Nutrição e Saúde Física",
+   "size": [
+    140,
+    66
+   ]
+  },
+  {
+   "id": "s5",
+   "type": "backend",
+   "label": "8 Sincronizador",
+   "row": 2,
+   "col": 4,
+   "sublabel": "junta ou separa",
+   "size": [
+    140,
+    66
+   ]
+  },
+  {
+   "id": "s6",
+   "type": "backend",
+   "label": "9 Redação",
+   "row": 2,
+   "col": 5,
+   "sublabel": "só frases checadas",
+   "size": [
+    140,
+    66
+   ]
+  },
+  {
+   "id": "r",
+   "type": "frontend",
+   "label": "Resposta",
+   "row": 2,
+   "col": 6,
+   "sublabel": "com notas e fontes",
+   "size": [
+    140,
+    66
+   ]
+  },
+  {
+   "id": "x1",
+   "type": "messagebus",
+   "label": "Sem agente",
+   "row": 3,
+   "col": 0,
+   "sublabel": "social, fora do tema",
+   "size": [
+    140,
+    66
+   ]
+  },
+  {
+   "id": "x2",
+   "type": "messagebus",
+   "label": "Não sei ou lacuna",
+   "row": 3,
+   "col": 3,
+   "sublabel": "sem base no corpus",
+   "size": [
+    140,
+    66
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "Portões, antes de qualquer agente",
+   "wraps": [
+    "m",
+    "g1",
+    "g2",
+    "g3"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "Respostas fixas",
+   "wraps": [
+    "f1",
+    "f2",
+    "f3"
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "m-g1",
+   "from": "m",
+   "to": "g1"
+  },
+  {
+   "id": "g1-g2",
+   "from": "g1",
+   "to": "g2"
+  },
+  {
+   "id": "g2-g3",
+   "from": "g2",
+   "to": "g3"
+  },
+  {
+   "id": "g1-f1",
+   "from": "g1",
+   "to": "f1",
+   "label": "aciona",
+   "variant": "dashed"
+  },
+  {
+   "id": "g2-f2",
+   "from": "g2",
+   "to": "f2",
+   "label": "aciona",
+   "variant": "dashed"
+  },
+  {
+   "id": "g3-f3",
+   "from": "g3",
+   "to": "f3",
+   "label": "aciona",
+   "variant": "dashed"
+  },
+  {
+   "id": "g3-s1",
+   "from": "g3",
+   "to": "s1",
+   "label": "segue",
+   "variant": "emphasis"
+  },
+  {
+   "id": "s1-s2",
+   "from": "s1",
+   "to": "s2"
+  },
+  {
+   "id": "s2-s3",
+   "from": "s2",
+   "to": "s3"
+  },
+  {
+   "id": "s3-s4",
+   "from": "s3",
+   "to": "s4"
+  },
+  {
+   "id": "s4-s5",
+   "from": "s4",
+   "to": "s5"
+  },
+  {
+   "id": "s5-s6",
+   "from": "s5",
+   "to": "s6"
+  },
+  {
+   "id": "s6-r",
+   "from": "s6",
+   "to": "r"
+  },
+  {
+   "id": "s1-x1",
+   "from": "s1",
+   "to": "x1",
+   "label": "sem agente",
+   "variant": "dashed"
+  },
+  {
+   "id": "s4-x2",
+   "from": "s4",
+   "to": "x2",
+   "label": "sem base",
+   "variant": "dashed"
+  }
+ ]
+}

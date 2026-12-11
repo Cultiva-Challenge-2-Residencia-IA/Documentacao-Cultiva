@@ -1,0 +1,160 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Busca híbrida: como o agente acha os Trechos",
+  "locale": "pt-BR",
+  "translations": {
+   "legend.title": "Legenda"
+  },
+  "output": "05-busca-hibrida.html",
+  "quality_profile": "showcase",
+  "legend": {
+   "mode": "auto",
+   "entries": {
+    "security": {
+     "label": "Guardrail"
+    },
+    "external": {
+     "label": "Fora do sistema"
+    },
+    "frontend": {
+     "label": "App"
+    },
+    "backend": {
+     "label": "Serviço nosso"
+    }
+   }
+  }
+ },
+ "layout": {
+  "mode": "grid",
+  "cols": 4,
+  "gapX": 70,
+  "gapY": 80,
+  "cellW": 190,
+  "cellH": 66
+ },
+ "components": [
+  {
+   "id": "q",
+   "type": "external",
+   "label": "Pergunta",
+   "row": 1,
+   "col": 0,
+   "sublabel": "ou Subpergunta",
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "bm",
+   "type": "backend",
+   "label": "BM25",
+   "row": 0,
+   "col": 1,
+   "sublabel": "sinônimos clínicos",
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "dn",
+   "type": "backend",
+   "label": "Busca densa",
+   "row": 2,
+   "col": 1,
+   "sublabel": "e5-large no ChromaDB",
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "rrf",
+   "type": "backend",
+   "label": "Fusão RRF",
+   "row": 1,
+   "col": 2,
+   "sublabel": "2 Trechos por documento",
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "rk",
+   "type": "security",
+   "label": "Reranker",
+   "row": 1,
+   "col": 3,
+   "sublabel": "cross-encoder jina",
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "tp",
+   "type": "frontend",
+   "label": "4 Trechos",
+   "row": 2,
+   "col": 3,
+   "sublabel": "seguem para a síntese",
+   "size": [
+    190,
+    66
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "Sempre no nosso servidor",
+   "wraps": [
+    "q",
+    "bm",
+    "dn",
+    "rrf",
+    "rk",
+    "tp"
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "q-bm",
+   "from": "q",
+   "to": "bm"
+  },
+  {
+   "id": "q-dn",
+   "from": "q",
+   "to": "dn"
+  },
+  {
+   "id": "bm-rrf",
+   "from": "bm",
+   "to": "rrf"
+  },
+  {
+   "id": "dn-rrf",
+   "from": "dn",
+   "to": "rrf"
+  },
+  {
+   "id": "rrf-rk",
+   "from": "rrf",
+   "to": "rk"
+  },
+  {
+   "id": "rk-tp",
+   "from": "rk",
+   "to": "tp",
+   "label": "4 melhores",
+   "variant": "emphasis"
+  }
+ ]
+}
