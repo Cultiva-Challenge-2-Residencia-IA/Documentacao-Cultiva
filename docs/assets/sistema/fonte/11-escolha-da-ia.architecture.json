@@ -26,7 +26,7 @@
  },
  "layout": {
   "mode": "grid",
-  "cols": 3,
+  "cols": 4,
   "gapX": 70,
   "gapY": 80,
   "cellW": 190,
@@ -37,9 +37,21 @@
    "id": "p",
    "type": "external",
    "label": "Pessoa",
+   "sublabel": "escolhe a IA no app",
    "row": 1,
    "col": 0,
-   "sublabel": "escolhe a IA no app",
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "g1",
+   "type": "security",
+   "label": "Portões e busca",
+   "sublabel": "risco, alerta, injeção",
+   "row": 1,
+   "col": 1,
    "size": [
     190,
     66
@@ -49,21 +61,9 @@
    "id": "g",
    "type": "backend",
    "label": "IA do Cultiva",
-   "row": 0,
-   "col": 1,
    "sublabel": "gemma; sem reserva se cair",
-   "size": [
-    190,
-    66
-   ]
-  },
-  {
-   "id": "l",
-   "type": "security",
-   "label": "Busca e guardrails",
    "row": 0,
    "col": 2,
-   "sublabel": "sempre no nosso servidor",
    "size": [
     190,
     66
@@ -73,21 +73,21 @@
    "id": "d",
    "type": "external",
    "label": "DeepSeek",
+   "sublabel": "IA externa, só se escolher",
    "row": 2,
    "col": 1,
-   "sublabel": "IA externa, só se escolher",
    "size": [
     190,
     66
    ]
   },
   {
-   "id": "m",
+   "id": "g2",
    "type": "security",
-   "label": "Pergunta e contexto",
-   "row": 2,
-   "col": 2,
-   "sublabel": "mascarados antes de sair",
+   "label": "Checagem da resposta",
+   "sublabel": "citação e guardrails",
+   "row": 1,
+   "col": 3,
    "size": [
     190,
     66
@@ -99,43 +99,49 @@
    "kind": "region",
    "label": "Nossa infraestrutura",
    "wraps": [
+    "g1",
     "g",
-    "l"
+    "g2"
    ]
   },
   {
    "kind": "region",
    "label": "Fora da nossa infraestrutura",
    "wraps": [
-    "d",
-    "m"
+    "d"
    ]
   }
  ],
  "connections": [
   {
-   "id": "p-g",
+   "id": "p-g1",
    "from": "p",
+   "to": "g1",
+   "label": "pergunta"
+  },
+  {
+   "id": "g1-g",
+   "from": "g1",
    "to": "g",
-   "label": "escolhe"
+   "label": "cultiva"
   },
   {
-   "id": "g-l",
-   "from": "g",
-   "to": "l"
-  },
-  {
-   "id": "p-d",
-   "from": "p",
+   "id": "g1-d",
+   "from": "g1",
    "to": "d",
-   "label": "escolhe",
+   "label": "externo",
    "variant": "dashed"
   },
   {
-   "id": "d-m",
+   "id": "g-g2",
+   "from": "g",
+   "to": "g2"
+  },
+  {
+   "id": "d-g2",
    "from": "d",
-   "to": "m",
-   "label": "recebe",
+   "to": "g2",
+   "label": "mascarada",
    "variant": "dashed"
   }
  ]

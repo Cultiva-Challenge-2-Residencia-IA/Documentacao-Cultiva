@@ -62,6 +62,10 @@ No chat, a pessoa escolhe a IA a cada mensagem pelo campo `modelo`: `cultiva` us
 
 O `GET /chat/status` diz se o Ollama responde (`ia_local`) e, quando o servidor oferece o DeepSeek, traz `ia_externa: "deepseek"`. O App só mostra a escolha da IA quando esse campo vem. O DeepSeek responde mais perguntas e é menos fiel às fontes do que o gemma, e por isso os dois ficam disponíveis, com a escolha da pessoa.
 
+### Guardrails com as duas IAs
+
+Os guardrails valem com o gemma e com o DeepSeek: os portões por regra (risco, alerta e injeção) rodam antes de qualquer IA, e a checagem da resposta (citação, prescrição e liberação) roda depois dela, sempre no servidor da API. A única parte que muda é a **camada LLM** dos portões de risco e de alerta, que usa a IA escolhida. Essa camada foi calibrada no gemma, e a medição dos portões com o DeepSeek é uma condição registrada no [ADR 0003](../decisoes.md) cujo cumprimento não está registrado lá.
+
 ## Endpoints
 
 Todos exigem `Authorization: Bearer` com o JWT do Supabase (ou o token HMAC de uso local), e têm limite de mensagens por minuto por pessoa (`CULTIVA_LIMITE_POR_MINUTO`).
