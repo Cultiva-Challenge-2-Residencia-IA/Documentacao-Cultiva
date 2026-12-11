@@ -3,8 +3,8 @@
 O que foi resolvido está marcado e, quando houve PR, com o link para ele. O que mudou está no [Histórico](historico.md), e as decisões, no [Registro de decisões](decisoes.md).
 
 - [ ] Definir **X cliques** máximos por registro (RN08)
-- [ ] Definir o **limite diário de interações** ou créditos com os agentes (RN13)
-- [ ] Definir o **custo máximo por usuário ativo** antes do piloto (RNF07, RNF19)
+- [ ] Definir o **limite diário de interações** ou créditos com os agentes (RN13). Há proposta de 20 por dia na IA externa, em [Custos](sistema/custos.md); falta aprovação do grupo e implementar no backend
+- [ ] Definir o **custo máximo por usuário ativo** antes do piloto (RNF07, RNF19). Há proposta de R$ 3,00 por mês de custo variável da IA externa, em [Custos](sistema/custos.md); falta aprovação do grupo e medir o custo da imagem
 - [x] Escolher as **plataformas-alvo** (RNF24): Android por APK e iPhone e navegadores pela versão web (PWA), publicada no Cloudflare Pages. Não há app nativo para iPhone, porque a distribuição pela App Store e pelo TestFlight exige conta paga da Apple
 - [x] Validar a **PWA num iPhone real** (RNF24): feita em 07/12/2026, e funcionou. O critério de "2 versões mais recentes de cada plataforma" continua como proposta, porque foi um aparelho só
 - [ ] Definir o **canal dos lembretes** (RF-A14). Hoje os lembretes são notificações locais no aparelho, só no Android; a versão web não tem lembretes
