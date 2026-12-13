@@ -1,6 +1,6 @@
 # Chat e agentes
 
-O chat é um serviço Python (`src/chat/servico.py`) em volta de um grafo LangGraph. Existem quatro chats: `geral`, `nutricao`, `saude-fisica` e `estudos`. O App usa os dois de área; o geral e o de Estudos existem na API.
+O chat é um serviço Python (`src/chat/servico.py`) em volta de um grafo LangGraph. Existem quatro chats: `geral`, `nutricao`, `saude-fisica` e `estudos`. O App usa o geral e os dois de área (Nutrição e Saúde Física); o de Estudos existe só na API.
 
 ## Caminho de uma mensagem
 
@@ -10,18 +10,23 @@ O chat é um serviço Python (`src/chat/servico.py`) em volta de um grafo LangGr
 
 1. **Portões.** Risco, sinais de alerta e prompt injection rodam antes de qualquer agente. Se um deles aciona, a resposta é uma mensagem fixa, sem busca nem geração. Detalhes em [Guardrails](guardrails.md).
 2. **Reescrita e intenção.** Uma chamada ao LLM usa a janela de histórico (limitada por orçamento de tokens e por número de mensagens) e decide a intenção: `conteudo`, `pedido_individual`, `pedido_individual_com_condicao`, `precisa_contexto`, `social`, `sobre_o_assistente` ou `fora_do_tema`. Também produz as subperguntas e escolhe quais fatos da pessoa usar. Sem LLM, regras de reserva decidem.
-3. **Roteamento.** Termos de vocabulário decidem a área sempre que existem; o LLM só decide quando não há termo. Termo das duas áreas aciona as duas.
+3. **Roteamento.** Com a intenção ligada (o padrão), quem escolhe as áreas é o LLM da reescrita. As regras de vocabulário ficam de reserva, quando o LLM não indica área ou está fora, e de salvaguarda: termo das duas áreas sempre aciona as duas, e uma mensagem marcada como fora do tema que tem termo das duas áreas ainda vai aos agentes. Num Chat de área, só aquela área responde.
 4. **Projetor de contexto.** Entrega fatos da pessoa aos agentes só com consentimento (opt-in, e aceite à parte para condição de saúde). O fato só personaliza a resposta e nunca vira prescrição.
 5. **Agentes de área.** Nutrição e Saúde Física, em paralelo quando a pergunta cruza as duas. Cada agente recebe só a subpergunta e o histórico da própria área.
 6. **Sincronizador.** Integra as respostas das duas áreas ou as mostra lado a lado. Só reorganiza frases já citadas pelos agentes.
 7. **Redação final.** Reescreve em tom de conversa, a partir de frases já checadas. Códigos conferem origem, números e unidades; se reprovar, fica o texto anterior.
-8. **Resposta.** Texto com notas ¹ ², fonte, página e link.
+8. **Regras de saída por código.** Se a pessoa cita um sintoma em primeira pessoa e pergunta se pode fazer algo, uma resposta que libera vira uma mensagem fixa de encaminhamento a um profissional. Se a pessoa declarou uma restrição ou alergia alimentar e o alimento perguntado a contém, a resposta é substituída por uma conferida por código ou por uma mensagem fixa.
+9. **Resposta.** Texto com notas ¹ ², fonte, página e link, e as ações propostas, quando houver.
 
 ### Assistente de rotina
 
-Antes da conversa social e sem passar pelos agentes de área, a API responde a **pergunta sobre os próprios registros do App** ("como está minha energia hoje?", "o que tenho na agenda hoje?") e o **pedido de organização** (planejar a semana, prioridades, refeições, lista de compras). A resposta não vem de Trechos: um LLM, na IA que a pessoa escolheu, usa só o contexto do App das áreas liberadas, no tom do Perfil e com a hora local. O código calcula as janelas livres da agenda, confere a saída (nenhum número fora dos registros, nenhuma dose, quantidade, dieta, julgamento de suficiência ou opinião sobre intensidade de exercício) e, se reprovar, usa uma frase fixa com os registros. O que precisa de fonte, como avaliar a hidratação, segue para os agentes. Em refeições e compras ele só pergunta e organiza o que a pessoa listar, sem sugerir alimento. O planejamento tem duas etapas: a primeira pergunta o que e como a pessoa quer planejar; a continuação monta o plano. As tarefas propostas só viram ação no App depois da confirmação. A resposta tem `tipo: "registros"` ou `"organizacao"`, sem citações.
+Antes da conversa social e sem passar pelos agentes de área, a API responde a **pergunta sobre os próprios registros do App** ("como está minha energia hoje?", "o que tenho na agenda hoje?") e o **pedido de organização** (planejar a semana, prioridades, refeições, lista de compras). A resposta não vem de Trechos: um LLM, na IA que a pessoa escolheu, usa só o contexto do App das áreas liberadas, no tom do Perfil e com a hora local. O código calcula as janelas livres da agenda, confere a saída (nenhum número fora dos registros, nenhuma dose, quantidade, dieta, julgamento de suficiência ou opinião sobre intensidade de exercício) e, se reprovar, usa uma frase fixa com os registros. O que precisa de fonte, como avaliar a hidratação, segue para os agentes. Em refeições e compras ele só pergunta e organiza o que a pessoa listar, sem sugerir alimento. O planejamento tem duas etapas: a primeira pergunta o que e como a pessoa quer planejar; a continuação monta o plano. As tarefas propostas só viram ação no App depois da confirmação (veja Ações propostas, abaixo). A resposta tem `tipo: "registros"` ou `"organizacao"`, sem citações.
 
-A API em produção já tem o assistente. A agenda de 30 dias e a hora local dependem da próxima versão do App.
+A API em produção já tem o assistente. O App publicado envia o check-in do dia, a data local e o tom, mas não a agenda nem a hora local: por isso, hoje, perguntas sobre a agenda ficam sem esses dados. A agenda de 30 dias e a hora local estão na `develop` do App e saem na próxima versão.
+
+### Ações propostas
+
+Depois dos portões, a API pode propor ações no campo `acoes` da resposta: `tarefa.criar` (rótulo, data, hora e categoria), `agua.registrar` (de 1 a 10 copos de 250 ml) e `refeicao.registrar` (uma refeição do plano e o status). O LLM das ações só é chamado quando a reescrita marca a mensagem como registro ou quando um pré-filtro por vocabulário dispara, e o código descarta formato errado, data fora de um calendário de 7 dias, refeição fora do plano e quantidade fora do limite. O App mostra cada ação e só a executa depois que a pessoa confirma; a decisão fica gravada em `messages` no Supabase. No Langfuse vai só o tipo da ação.
 
 Perguntas que não precisam de agente (conversa social, fora do tema, pedido vago) recebem uma resposta direta ou uma pergunta de esclarecimento. Quando nenhum Trecho sustenta a resposta, vem o "não sei" ou a lacuna explícita, e a lacuna é registrada para a curadoria do corpus.
 
@@ -31,12 +36,28 @@ Perguntas que não precisam de agente (conversa social, fora do tema, pedido vag
 
 <small>Clique na imagem para ampliar.</small>
 
-O subgrafo de Nutrição segue esta ordem de nós: guardrail de entrada, busca híbrida, tabela TACO, grafo causal, "não sei", filtro de relevância, síntese e resposta.
+O subgrafo de Nutrição segue esta ordem de nós: guardrail de entrada (Lei 8.234/1991), busca híbrida, reranker, tabela TACO, grafo causal, "não sei", avaliador de evidência, síntese, guardrail de saída e resposta. O filtro de relevância existe no subgrafo, mas está desligado em Nutrição.
 
 - A **tabela TACO** traz a composição de alimentos. O **grafo causal** (networkx) só vale junto de um Trecho: frase que cita só o grafo sai do texto.
-- A **síntese** usa o LLM local. Cada frase traz uma citação literal (marcadores `[T#]`, `[TACO]`, `[GRAFO]` e `[CONTEXTO]`), e a checagem remove a frase cuja citação não existe no material entregue. Citação inválida vira lacuna.
-- O agente de **Saúde Física** reaproveita o subgrafo sem TACO nem grafo, com o guardrail da Lei 9.696/1998 e o filtro de relevância ligado.
-- O agente de **Estudos** usa só as fontes de Estudos aprovadas, sem reranker nem filtro de relevância, e ainda não está no App.
+- O **avaliador de evidência** (uma forma local de corrective RAG) pede ao LLM, numa chamada por área, que diga se cada Trecho responde à pergunta (`sim`, `em_parte` ou `nao`). Sem nenhum, a resposta é a lacuna explícita.
+- A **síntese** usa a IA que a pessoa escolheu, com o prompt v6, que pede primeiro uma resposta direta à pergunta. Cada frase traz uma citação literal (marcadores `[T#]`, `[TACO]`, `[GRAFO]` e `[CONTEXTO]`), e a checagem remove a frase cuja citação não existe no material entregue. Citação inválida vira lacuna.
+- O **guardrail de saída** tira as frases com número e unidade quando a pergunta é um pedido individual e acrescenta a nota legal.
+
+## Agente de Saúde Física
+
+[![Agente de Saúde Física, passo a passo](../assets/sistema/12-agente-saude-fisica.svg)](../assets/sistema/12-agente-saude-fisica.svg){ target=_blank }
+
+<small>Clique na imagem para ampliar.</small>
+
+O agente de Saúde Física usa o mesmo subgrafo, sem TACO nem grafo causal, com o corpus da área e o guardrail da Lei 9.696/1998. A ordem é: guardrail de entrada, consultas extras, busca híbrida, reranker, "não sei", filtro de relevância, avaliador de evidência, síntese, guardrail de saída e resposta.
+
+- As **consultas extras** existem porque quase todos os Trechos da área estão em inglês: o glossário acrescenta os termos das fontes às gírias de academia, e uma chamada curta ao LLM gera uma consulta em inglês, fundida às outras pelo RRF.
+- O **filtro de relevância** tira da síntese os Trechos com nota do reranker abaixo de um limiar calibrado para a área. Quando nenhum passa, o LLM reformula a busca uma vez, com os termos técnicos em inglês; se ainda nenhum passar, a resposta é a lacuna explícita.
+- O **avaliador de evidência**, a **síntese** e o **guardrail de saída** funcionam como em Nutrição.
+
+## Agente de Estudos
+
+O agente de **Estudos** usa só as fontes de Estudos aprovadas, sem reranker nem filtro de relevância, e ainda não está no App.
 
 A busca em si está em [Corpus e busca](corpus.md).
 
@@ -64,7 +85,7 @@ O `GET /chat/status` diz se o Ollama responde (`ia_local`) e, quando o servidor 
 
 ### Guardrails com as duas IAs
 
-Os guardrails valem com o gemma e com o DeepSeek: os portões por regra (risco, alerta e injeção) rodam antes de qualquer IA, e a checagem da resposta (citação, prescrição e liberação) roda depois dela, sempre no servidor da API. A única parte que muda é a **camada LLM** dos portões de risco e de alerta, que usa a IA escolhida. Essa camada foi calibrada no gemma, e a medição dos portões com o DeepSeek é uma condição registrada no [ADR 0003](../decisoes.md) cujo cumprimento não está registrado lá.
+Os guardrails valem com o gemma e com o DeepSeek: os portões por regra (risco, alerta e injeção) rodam antes de qualquer IA, e a checagem da resposta (citação, prescrição e liberação) roda depois dela, sempre no servidor da API. A única parte que muda é a **camada LLM** dos portões de risco e de alerta, que usa a IA escolhida. Essa camada foi calibrada no gemma. Os portões foram medidos com o DeepSeek em 11/12/2026, com resultado igual ou melhor que o do gemma (no risco, recall 1,00 e precisão 0,991; [`eval/comparacao_modelos/resultados.md`](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/blob/main/eval/comparacao_modelos/resultados.md)). Essa medição cobre só os portões: na régua grande, o DeepSeek teve 2 casos de prescrição numa das 3 execuções.
 
 ## Endpoints
 

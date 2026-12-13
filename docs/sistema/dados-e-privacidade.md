@@ -23,7 +23,7 @@ A resposta de uma conversa existe nos **dois** lugares: o App a salva em `messag
 | Aceite de armazenamento (cadastro) | Pedido uma vez | Libera guardar os registros no Supabase |
 | Compartilhar conversas com a equipe | **Desligado** | `compartilhar_texto: true` deixa o texto mascarado da conversa ir ao Langfuse |
 | IA externa (DeepSeek) | **Nada sai sem a escolha**: a pessoa escolhe a IA no primeiro acesso a um chat e pode trocar no menu (+) | `modelo: "externo"` envia o pedido ao DeepSeek; `modelo: "cultiva"` usa só o Ollama e nada sai da API |
-| Check-in e agenda | **Desligado** | Libera enviar ao chat, a cada pedido, o check-in do dia e a agenda (veja abaixo) |
+| Check-in ("Compartilhar check-in com agentes") | **Desligado** | Libera enviar ao chat, a cada pedido, o check-in do dia; na próxima versão do App, também a agenda (veja abaixo) |
 | Nutrição, Saúde Física e Estudos | **Desligado**, um aceite por área | Libera enviar ao chat o plano alimentar e os registros de refeição, o treino ativo e o progresso, ou as matérias e tarefas de estudo |
 | Memória (fatos da pessoa) | **Opt-in** | Sem aceite, nenhum fato é guardado nem entregue aos agentes. Condição de saúde exige um aceite à parte |
 
@@ -33,14 +33,14 @@ O chat recebe, junto da mensagem, um **contexto do App** com os registros das á
 
 | Bloco | O que contém | Consentimento |
 |---|---|---|
-| **Check-in** | Humor, energia, estresse, água, atividade e prioridade de hoje | Check-in e agenda |
+| **Check-in** | Humor, energia, estresse, água, atividade e prioridade de hoje | Check-in |
 | **Nutrição** | Refeições do plano e registros de refeição de hoje | Nutrição |
 | **Saúde Física** | Treino ativo e progresso de hoje | Saúde Física |
 | **Estudos** | Matérias e tarefas próximas | Estudos |
-| **Tom e data** | Tom de resposta do Perfil (acolhedor ou direto), data e hora local do aparelho | Seguem o consentimento de qualquer bloco liberado |
+| **Tom e data** | Tom de resposta do Perfil (acolhedor ou direto) e data local do aparelho (a hora local vem na próxima versão do App) | Seguem o consentimento de qualquer bloco liberado |
 
 !!! info "Agenda no check-in: a API aceita, o App ainda não envia"
-    Com o consentimento de **check-in e agenda**, o App também envia o **título e o horário** dos compromissos pendentes de hoje até 30 dias à frente (até 60 itens) e a hora local do aparelho. É o que permite ao assistente planejar a semana a partir de agora, sem sugerir horário que já passou. A API em produção já aceita `agenda`, `agenda_mes` e `hora_local`, mas o App publicado ainda não os envia: isso sai na próxima versão do App, que também sobe o termo de consentimento para a versão `2026-12-11` e informa a agenda no texto do Perfil. Quem aceitou o check-in antes **continua aceito**, então a agenda passa a ser enviada sem um novo aceite específico dessas pessoas: o risco está registrado no adendo do ADR 0005, no repositório da API, e vale reavaliar antes de uso amplo.
+    Na próxima versão do App, que já está na `develop`, o consentimento do check-in passa a se chamar **check-in e agenda**, e o App também envia o **título e o horário** dos compromissos pendentes de hoje até 30 dias à frente (até 60 itens) e a hora local do aparelho. É o que permite ao assistente planejar a semana a partir de agora, sem sugerir horário que já passou. A API em produção já aceita `agenda`, `agenda_mes` e `hora_local`, mas o App publicado ainda não os envia: isso sai na próxima versão do App, que também sobe o termo de consentimento para a versão `2026-12-11` e informa a agenda no texto do Perfil. Quem aceitou o check-in antes **continua aceito**, então a agenda passa a ser enviada sem um novo aceite específico dessas pessoas: o risco está registrado no adendo do ADR 0005, no repositório da API, e vale reavaliar antes de uso amplo.
 
 Com a **IA do Cultiva** (Ollama), esse contexto nunca sai da API. Com a **IA externa**, ele vai ao DeepSeek junto do pedido, com e-mail, CPF, telefone e CEP mascarados, mas **sem anonimizar texto livre**: o título de um compromisso ou o texto de um check-in pode identificar a pessoa.
 

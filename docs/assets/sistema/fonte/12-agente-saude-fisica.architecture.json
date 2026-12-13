@@ -1,0 +1,295 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Agente de Saúde Física: do pedido à resposta com fonte",
+  "locale": "pt-BR",
+  "translations": {
+   "legend.title": "Legenda"
+  },
+  "output": "12-agente-saude-fisica.html",
+  "quality_profile": "showcase",
+  "legend": {
+   "mode": "auto",
+   "entries": {
+    "database": {
+     "label": "Dados"
+    },
+    "security": {
+     "label": "Guardrail"
+    },
+    "backend": {
+     "label": "Serviço nosso"
+    },
+    "messagebus": {
+     "label": "Resposta"
+    },
+    "external": {
+     "label": "Fora do sistema"
+    },
+    "frontend": {
+     "label": "App"
+    }
+   }
+  }
+ },
+ "layout": {
+  "mode": "grid",
+  "cols": 5,
+  "gapX": 50,
+  "gapY": 70,
+  "cellW": 170,
+  "cellH": 66
+ },
+ "components": [
+  {
+   "id": "n1",
+   "type": "external",
+   "label": "1 Pergunta",
+   "row": 0,
+   "col": 0,
+   "sublabel": "dados mascarados",
+   "size": [
+    170,
+    66
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "security",
+   "label": "2 Guardrail de entrada",
+   "row": 0,
+   "col": 1,
+   "sublabel": "Lei 9.696/1998",
+   "size": [
+    170,
+    66
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "backend",
+   "label": "3 Consultas extras",
+   "row": 0,
+   "col": 2,
+   "sublabel": "glossário e inglês",
+   "size": [
+    170,
+    66
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "backend",
+   "label": "4 Busca híbrida",
+   "row": 0,
+   "col": 3,
+   "sublabel": "BM25, e5 e RRF",
+   "size": [
+    170,
+    66
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "backend",
+   "label": "5 Reranker",
+   "row": 0,
+   "col": 4,
+   "sublabel": "cross-encoder jina",
+   "size": [
+    170,
+    66
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "backend",
+   "label": "6 Não sei",
+   "row": 1,
+   "col": 4,
+   "sublabel": "fora do domínio",
+   "size": [
+    170,
+    66
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "backend",
+   "label": "7 Filtro de relevância",
+   "row": 1,
+   "col": 3,
+   "sublabel": "reformula 1 vez",
+   "size": [
+    170,
+    66
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "backend",
+   "label": "8 Avaliador",
+   "row": 1,
+   "col": 2,
+   "sublabel": "evidência, via LLM",
+   "size": [
+    170,
+    66
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "backend",
+   "label": "9 Síntese com citação",
+   "row": 1,
+   "col": 1,
+   "sublabel": "IA escolhida",
+   "size": [
+    170,
+    66
+   ]
+  },
+  {
+   "id": "n10",
+   "type": "security",
+   "label": "10 Guardrail de saída",
+   "row": 1,
+   "col": 0,
+   "sublabel": "tira quantidades",
+   "size": [
+    170,
+    66
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "frontend",
+   "label": "11 Resposta",
+   "row": 2,
+   "col": 0,
+   "sublabel": "com fonte, página e link",
+   "size": [
+    170,
+    66
+   ]
+  },
+  {
+   "id": "b3",
+   "type": "messagebus",
+   "label": "Erro 503",
+   "row": 2,
+   "col": 1,
+   "sublabel": "IA do Cultiva fora do ar",
+   "size": [
+    170,
+    66
+   ]
+  },
+  {
+   "id": "b2",
+   "type": "messagebus",
+   "label": "Lacuna explícita",
+   "row": 2,
+   "col": 3,
+   "sublabel": "vai para a curadoria",
+   "size": [
+    170,
+    66
+   ]
+  },
+  {
+   "id": "b1",
+   "type": "messagebus",
+   "label": "Resposta “não sei”",
+   "row": 2,
+   "col": 4,
+   "sublabel": "sem LLM",
+   "size": [
+    170,
+    66
+   ]
+  }
+ ],
+ "boundaries": [],
+ "connections": [
+  {
+   "id": "n1-n2",
+   "from": "n1",
+   "to": "n2"
+  },
+  {
+   "id": "n2-n3",
+   "from": "n2",
+   "to": "n3"
+  },
+  {
+   "id": "n3-n4",
+   "from": "n3",
+   "to": "n4"
+  },
+  {
+   "id": "n4-n5",
+   "from": "n4",
+   "to": "n5"
+  },
+  {
+   "id": "n5-n6",
+   "from": "n5",
+   "to": "n6"
+  },
+  {
+   "id": "n6-n7",
+   "from": "n6",
+   "to": "n7"
+  },
+  {
+   "id": "n7-n8",
+   "from": "n7",
+   "to": "n8"
+  },
+  {
+   "id": "n8-n9",
+   "from": "n8",
+   "to": "n9"
+  },
+  {
+   "id": "n9-n10",
+   "from": "n9",
+   "to": "n10"
+  },
+  {
+   "id": "n10-n11",
+   "from": "n10",
+   "to": "n11"
+  },
+  {
+   "id": "n6-b1",
+   "from": "n6",
+   "to": "b1",
+   "label": "fora do domínio",
+   "variant": "dashed"
+  },
+  {
+   "id": "n7-b2",
+   "from": "n7",
+   "to": "b2",
+   "label": "sem Trecho útil",
+   "variant": "dashed"
+  },
+  {
+   "id": "n8-b2",
+   "from": "n8",
+   "to": "b2",
+   "label": "nenhum responde",
+   "variant": "dashed"
+  },
+  {
+   "id": "n9-b3",
+   "from": "n9",
+   "to": "b3",
+   "label": "IA fora",
+   "variant": "dashed"
+  }
+ ]
+}

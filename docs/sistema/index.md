@@ -45,7 +45,7 @@ Os diagramas seguem do geral para o detalhe:
 ## Estado das decisões
 
 !!! note "ADRs ainda como proposta"
-    Os registros de decisão 0002 (contrato do corpus), 0004 (modelo local), 0005 (multiagentes) e 0006 (embeddings e banco vetorial) seguem como **proposta**, com aprovação do grupo pendente. O 0003 (provedor de LLM e dados pessoais) é decisão técnica provisória, com os adendos 6, 7 e 8 aprovados pelo grupo e, em 11/12/2026, os do DeepSeek e da saída do Groq aprovados pelo mantenedor. Veja o [registro de decisões](../decisoes.md).
+    Os registros de decisão 0002 (contrato do corpus), 0004 (modelo local), 0005 (multiagentes), 0006 (embeddings e banco vetorial) e 0007 (custos e construir ou comprar) seguem como **proposta**, com aprovação do grupo pendente. O 0003 (provedor de LLM e dados pessoais) é decisão técnica provisória, com os adendos 6, 7 e 8 aprovados pelo grupo e, em 11/12/2026, os do DeepSeek e da saída do Groq aprovados pelo mantenedor. Veja o [registro de decisões](../decisoes.md).
 
 !!! warning "Limites que nenhum texto pode contradizer"
     A IA **não diagnostica nem prescreve**, **sempre cita fonte** e só salva registros vindos de foto, áudio ou PDF **depois da confirmação** da pessoa. As [regras de negócio](../regras-de-negocio.md) e os [requisitos](../requisitos/index.md) continuam valendo como estão.

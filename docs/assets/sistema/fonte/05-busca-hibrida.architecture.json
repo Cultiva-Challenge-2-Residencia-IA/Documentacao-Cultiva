@@ -90,7 +90,7 @@
    "label": "Reranker",
    "row": 1,
    "col": 3,
-   "sublabel": "cross-encoder jina",
+   "sublabel": "jina; fora de Estudos",
    "size": [
     190,
     66
@@ -107,6 +107,30 @@
     190,
     66
    ]
+  },
+  {
+   "id": "gl",
+   "type": "backend",
+   "label": "Glossário",
+   "row": 0,
+   "col": 0,
+   "sublabel": "gírias de academia",
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "en",
+   "type": "backend",
+   "label": "Consulta em inglês",
+   "row": 3,
+   "col": 1,
+   "sublabel": "via LLM",
+   "size": [
+    190,
+    66
+   ]
   }
  ],
  "boundaries": [
@@ -119,7 +143,9 @@
     "dn",
     "rrf",
     "rk",
-    "tp"
+    "tp",
+    "gl",
+    "en"
    ]
   }
  ],
@@ -155,6 +181,27 @@
    "to": "tp",
    "label": "4 melhores",
    "variant": "emphasis"
+  },
+  {
+   "id": "gl-q",
+   "from": "gl",
+   "to": "q",
+   "label": "Saúde Física",
+   "variant": "dashed"
+  },
+  {
+   "id": "q-en",
+   "from": "q",
+   "to": "en",
+   "label": "Saúde Física",
+   "variant": "dashed"
+  },
+  {
+   "id": "en-rrf",
+   "from": "en",
+   "to": "rrf",
+   "label": "consulta extra",
+   "variant": "dashed"
   }
  ]
 }

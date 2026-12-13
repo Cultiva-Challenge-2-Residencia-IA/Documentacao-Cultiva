@@ -141,7 +141,7 @@
    "label": "5 Roteamento",
    "row": 2,
    "col": 1,
-   "sublabel": "regras e LLM",
+   "sublabel": "LLM e regras",
    "size": [
     140,
     66
@@ -189,7 +189,7 @@
    "label": "9 Redação",
    "row": 2,
    "col": 5,
-   "sublabel": "só frases checadas",
+   "sublabel": "e regras de saída",
    "size": [
     140,
     66
@@ -213,7 +213,7 @@
    "label": "Sem agente",
    "row": 3,
    "col": 0,
-   "sublabel": "social, fora do tema",
+   "sublabel": "rotina, social, recusa",
    "size": [
     140,
     66
@@ -226,6 +226,18 @@
    "row": 3,
    "col": 3,
    "sublabel": "sem base no corpus",
+   "size": [
+    140,
+    66
+   ]
+  },
+  {
+   "id": "x3",
+   "type": "messagebus",
+   "label": "Ações propostas",
+   "row": 3,
+   "col": 6,
+   "sublabel": "só após confirmar",
    "size": [
     140,
     66
@@ -339,6 +351,13 @@
    "from": "s4",
    "to": "x2",
    "label": "sem base",
+   "variant": "dashed"
+  },
+  {
+   "id": "r-x3",
+   "from": "r",
+   "to": "x3",
+   "label": "pode propor",
    "variant": "dashed"
   }
  ]

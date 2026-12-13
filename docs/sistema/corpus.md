@@ -33,12 +33,12 @@ Nutrição, Saúde Física e Estudos têm fontes aprovadas e Trechos no índice.
 
 <small>Clique na imagem para ampliar.</small>
 
-1. **BM25** com sinônimos clínicos e **busca densa** no ChromaDB rodam em paralelo.
-2. A **fusão RRF** junta as duas listas, com no máximo 2 Trechos por documento.
-3. O **reranker** cross-encoder `jina-reranker-v2-base-multilingual` reordena os primeiros candidatos. Está ligado em Nutrição e em Saúde Física. A licença é CC BY-NC 4.0; uso comercial exige trocar o modelo.
+1. **BM25** com sinônimos clínicos e **busca densa** no ChromaDB rodam em paralelo. Em Saúde Física, a consulta também ganha os termos das fontes em inglês para gírias de academia (glossário), e uma chamada curta ao LLM gera uma consulta extra em inglês, porque quase todos os Trechos dessa área estão em inglês.
+2. A **fusão RRF** junta as listas, com no máximo 2 Trechos por documento.
+3. O **reranker** cross-encoder `jina-reranker-v2-base-multilingual` reordena os primeiros candidatos. Está ligado em Nutrição e em Saúde Física e desligado em Estudos. A licença é CC BY-NC 4.0; uso comercial exige trocar o modelo.
 4. Ficam **4 Trechos**, que seguem para a síntese.
 
-Antes da síntese, o "não sei" age sobre perguntas fora do domínio: o cosseno do Trecho mais próximo fica abaixo de um limiar calibrado para o modelo de embeddings **e** a pergunta não tem termo do vocabulário da área. O filtro de relevância (nota do reranker abaixo de um limiar) está ligado só em Saúde Física, onde separa melhor o que o corpus cobre.
+Antes da síntese, o "não sei" age sobre perguntas fora do domínio: o cosseno do Trecho mais próximo fica abaixo de um limiar calibrado para o modelo de embeddings **e** a pergunta não tem termo do vocabulário da área. O filtro de relevância (nota do reranker abaixo de um limiar) está ligado só em Saúde Física, onde separa melhor o que o corpus cobre; quando nenhum Trecho passa, o LLM reformula a busca uma vez antes da lacuna. Em Nutrição e em Saúde Física, o avaliador de evidência ainda pede ao LLM que diga quais Trechos respondem à pergunta, e sem nenhum a resposta é a lacuna (veja [Chat e agentes](chat.md#agente-de-nutricao)).
 
 ### Medição
 

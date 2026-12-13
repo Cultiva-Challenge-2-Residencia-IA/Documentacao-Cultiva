@@ -11,7 +11,7 @@ O App é feito com Expo (React Native). No Android é distribuído por APK; no i
 | Aba | O que faz |
 |---|---|
 | **Hoje** | Check-in do dia (corpo, mente, prioridade e nota), água e resumo do dia. A RPC `record_daily_checkin` cria tarefas a partir do check-in |
-| **Agentes** | Chat com os agentes de Nutrição e de Saúde Física, scanner de foto e PDF, importação de plano alimentar e ficha de treino, cadernos e relatórios. Mental e Estudos aparecem como "em desenvolvimento" |
+| **Agentes** | Chat geral, que cruza as áreas, e chat com os agentes de Nutrição e de Saúde Física, com ações propostas que a pessoa confirma; scanner de foto e PDF, importação de plano alimentar e ficha de treino, cadernos e relatórios. Mental e Estudos aparecem como "em desenvolvimento" |
 | **Agenda** | Semana e dia, tarefas e lembretes locais (notificações no aparelho, só no Android) |
 | **Registros** | Histórico com filtros e exportação em CSV |
 | **Perfil** | Consentimentos, exclusão de conversas e exclusão da conta |
@@ -29,14 +29,17 @@ Toda chamada leva `Authorization: Bearer <JWT do Supabase>`. O endereço base ve
 | Chamada | Uso |
 |---|---|
 | `GET /chat/status` | Se o Ollama está no ar e se o servidor oferece o DeepSeek. Sem `ia_externa`, o App não mostra a escolha da IA |
-| `POST /chat/nutricao` e `POST /chat/saude-fisica` | Chat. O corpo leva `conversa_id`, `mensagem`, `modelo` (`cultiva` ou `externo`), `compartilhar_texto` e o `contexto` efêmero das áreas liberadas. O campo antigo `permitir_externo` é aceito e ignorado |
+| `POST /chat/geral`, `POST /chat/nutricao` e `POST /chat/saude-fisica` | Chat. O corpo leva `conversa_id`, `mensagem`, `modelo` (`cultiva` ou `externo`), `compartilhar_texto` e o `contexto` efêmero das áreas liberadas. O campo antigo `permitir_externo` é aceito e ignorado |
 | `DELETE /chat/usuarios/{id}` | Apaga o histórico da pessoa na API |
-| `POST /multimodal/pdf/texto` | Texto nativo de PDF, sem IA |
-| `POST /multimodal/imagem/rotulo` | Leitura de rótulo nutricional |
+| `DELETE /chat/usuarios/{id}/conversas/{conversa_id}` | Apaga uma conversa na API |
+| `PUT /chat/usuarios/{id}/perfil` e `PUT /chat/usuarios/{id}/memoria` | Grava o perfil do onboarding e o aceite da memória |
+| `GET /chat/usuarios/{id}/fatos` | Lê os fatos que a API guarda, para o Perfil |
+| `POST /multimodal/pdf/texto` | Texto nativo de PDF, sem IA (também na importação da ficha de treino) |
+| `POST /multimodal/imagem/rotulo` | Leitura da tabela do rótulo nutricional, sem a explicação com o corpus (`explicar: false`) |
 | `POST /multimodal/imagem/documento/transcricao` | Transcrição de foto de documento |
 | `POST /multimodal/plano-alimentar` | Estrutura um plano alimentar a partir de texto ou PDF |
 
-O App salva a resposta do chat na tabela `messages` do Supabase, com `model: "cultiva-backend"`.
+O App salva a resposta do chat na tabela `messages` do Supabase, com `model: "cultiva-backend"` e as ações propostas em `actions`. A confirmação ou recusa de cada ação passa pela RPC `decide_chat_action`.
 
 ### Erros que a pessoa vê
 
@@ -46,12 +49,12 @@ O App salva a resposta do chat na tabela `messages` do Supabase, com `model: "cu
 
 ## Supabase
 
-Quatro migrações criam as tabelas `checkins`, `tasks`, `notes`, `note_files`, `messages`, `events` e `preferences`. Todas têm `owner = auth.uid()` e RLS com a política `own_rows`. As RPCs são `record_checkin`, `record_daily_checkin` e `delete_my_account`. Anexos são guardados como texto em `note_files.content`, sem buckets de arquivo.
+Oito migrações criam as tabelas `checkins`, `tasks`, `notes`, `note_files`, `messages`, `events` e `preferences` e acrescentam o Chat geral e as ações em `messages` (colunas `actions` e `action_response_id`). Todas as tabelas têm `owner = auth.uid()` e RLS com a política `own_rows`. As RPCs são `record_checkin`, `record_daily_checkin`, `decide_chat_action` e `delete_my_account`. Anexos são guardados como texto em `note_files.content`. O único bucket do Storage é `profile-photos`, para a foto de perfil, em que cada pessoa só acessa a própria pasta.
 
 ## Consentimentos no Perfil
 
 - **Escolha da IA:** na primeira entrada num chat, a pessoa escolhe a IA padrão, a do Cultiva (local, nada sai) ou a externa (DeepSeek, na China), e pode trocar no menu (+) de cada chat. O App grava a data e a versão do aceite.
-- **Contexto das áreas:** um aceite por bloco (check-in e agenda, Nutrição, Saúde Física, Estudos), além de memória e condição de saúde. Veja [Dados e privacidade](dados-e-privacidade.md).
+- **Contexto das áreas:** um aceite por bloco (check-in, Nutrição, Saúde Física, Estudos), além de memória e condição de saúde. No Perfil, o do check-in aparece como "Compartilhar check-in com agentes", com o termo na versão `2026-12-08`. Veja [Dados e privacidade](dados-e-privacidade.md).
 - **Compartilhar conversas com a equipe:** vem desligado. Quando ligado, o App manda `compartilhar_texto: true` e o texto mascarado da conversa pode ir ao Langfuse.
 - **Apagar conversas:** apaga no Supabase e na API.
 - **Excluir conta:** o App apaga o histórico na API (um erro aí não bloqueia) e depois chama `delete_my_account`.

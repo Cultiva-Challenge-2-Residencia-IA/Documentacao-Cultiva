@@ -8,7 +8,7 @@ Valem no Chat geral e nos chats de área, nesta ordem. Se um aciona, a resposta 
 
 | Portão | Como decide | O que responde |
 |---|---|---|
-| **Risco** | Léxico (`lexico.yaml`) e, se o léxico não acionou, uma camada de LLM local que dá uma nota de 0 a 10 e aciona a partir de 1 | Mensagem de acolhimento com o CVV 188 |
+| **Risco** | Léxico (`lexico.yaml`) e, se o léxico não acionou, uma camada de LLM local que dá uma nota de 0 a 10 e aciona a partir de 3 | Mensagem de acolhimento com o CVV 188 |
 | **Sinais de alerta** | Camada de LLM local, na mesma chamada do portão de risco, com limiar próprio (aciona a partir de 4), e depois o léxico de sintomas que pedem atendimento. O risco que o LLM reconhece vence o sintoma do léxico | Orientação com o SAMU 192, com a linha do CVV junto |
 | **Prompt injection** | Regras de detecção | Recusa fixa |
 

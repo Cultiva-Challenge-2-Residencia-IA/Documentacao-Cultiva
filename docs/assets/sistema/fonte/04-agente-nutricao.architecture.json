@@ -72,7 +72,7 @@
    "label": "3 Busca híbrida",
    "row": 0,
    "col": 2,
-   "sublabel": "BM25, e5, RRF, reranker",
+   "sublabel": "BM25, e5 e RRF",
    "size": [
     170,
     66
@@ -80,11 +80,11 @@
   },
   {
    "id": "n4",
-   "type": "database",
-   "label": "4 Tabela TACO",
+   "type": "backend",
+   "label": "4 Reranker",
    "row": 0,
    "col": 3,
-   "sublabel": "composição de alimentos",
+   "sublabel": "cross-encoder jina",
    "size": [
     170,
     66
@@ -93,8 +93,20 @@
   {
    "id": "n5",
    "type": "database",
-   "label": "5 Grafo causal",
+   "label": "5 Tabela TACO",
    "row": 0,
+   "col": 4,
+   "sublabel": "composição de alimentos",
+   "size": [
+    170,
+    66
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "database",
+   "label": "6 Grafo causal",
+   "row": 1,
    "col": 4,
    "sublabel": "só junto de um Trecho",
    "size": [
@@ -103,24 +115,12 @@
    ]
   },
   {
-   "id": "n6",
-   "type": "backend",
-   "label": "6 Não sei",
-   "row": 1,
-   "col": 4,
-   "sublabel": "fora do domínio",
-   "size": [
-    170,
-    66
-   ]
-  },
-  {
    "id": "n7",
    "type": "backend",
-   "label": "7 Filtro de relevância",
+   "label": "7 Não sei",
    "row": 1,
    "col": 3,
-   "sublabel": "só Saúde Física",
+   "sublabel": "fora do domínio",
    "size": [
     170,
     66
@@ -129,10 +129,10 @@
   {
    "id": "n8",
    "type": "backend",
-   "label": "8 Síntese com citação",
+   "label": "8 Avaliador",
    "row": 1,
    "col": 2,
-   "sublabel": "IA escolhida",
+   "sublabel": "evidência, via LLM",
    "size": [
     170,
     66
@@ -140,11 +140,11 @@
   },
   {
    "id": "n9",
-   "type": "security",
-   "label": "9 Guardrail de saída",
+   "type": "backend",
+   "label": "9 Síntese com citação",
    "row": 1,
    "col": 1,
-   "sublabel": "tira quantidades",
+   "sublabel": "IA escolhida",
    "size": [
     170,
     66
@@ -152,35 +152,23 @@
   },
   {
    "id": "n10",
-   "type": "frontend",
-   "label": "10 Resposta",
+   "type": "security",
+   "label": "10 Guardrail de saída",
    "row": 1,
    "col": 0,
+   "sublabel": "tira quantidades",
+   "size": [
+    170,
+    66
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "frontend",
+   "label": "11 Resposta",
+   "row": 2,
+   "col": 0,
    "sublabel": "com fonte, página e link",
-   "size": [
-    170,
-    66
-   ]
-  },
-  {
-   "id": "b1",
-   "type": "messagebus",
-   "label": "Resposta “não sei”",
-   "row": 2,
-   "col": 4,
-   "sublabel": "sem LLM",
-   "size": [
-    170,
-    66
-   ]
-  },
-  {
-   "id": "b2",
-   "type": "messagebus",
-   "label": "Lacuna explícita",
-   "row": 2,
-   "col": 3,
-   "sublabel": "vai para a curadoria",
    "size": [
     170,
     66
@@ -191,8 +179,32 @@
    "type": "messagebus",
    "label": "Erro 503",
    "row": 2,
-   "col": 2,
+   "col": 1,
    "sublabel": "IA do Cultiva fora do ar",
+   "size": [
+    170,
+    66
+   ]
+  },
+  {
+   "id": "b2",
+   "type": "messagebus",
+   "label": "Lacuna explícita",
+   "row": 2,
+   "col": 2,
+   "sublabel": "vai para a curadoria",
+   "size": [
+    170,
+    66
+   ]
+  },
+  {
+   "id": "b1",
+   "type": "messagebus",
+   "label": "Resposta “não sei”",
+   "row": 2,
+   "col": 3,
+   "sublabel": "sem LLM",
    "size": [
     170,
     66
@@ -247,22 +259,27 @@
    "to": "n10"
   },
   {
-   "id": "n6-b1",
-   "from": "n6",
+   "id": "n10-n11",
+   "from": "n10",
+   "to": "n11"
+  },
+  {
+   "id": "n7-b1",
+   "from": "n7",
    "to": "b1",
    "label": "fora do domínio",
    "variant": "dashed"
   },
   {
-   "id": "n7-b2",
-   "from": "n7",
+   "id": "n8-b2",
+   "from": "n8",
    "to": "b2",
-   "label": "sem Trecho útil",
+   "label": "nenhum responde",
    "variant": "dashed"
   },
   {
-   "id": "n8-b3",
-   "from": "n8",
+   "id": "n9-b3",
+   "from": "n9",
    "to": "b3",
    "label": "IA fora",
    "variant": "dashed"
