@@ -36,7 +36,7 @@ O subgrafo de Nutrição segue esta ordem de nós: guardrail de entrada, busca h
 - A **tabela TACO** traz a composição de alimentos. O **grafo causal** (networkx) só vale junto de um Trecho: frase que cita só o grafo sai do texto.
 - A **síntese** usa o LLM local. Cada frase traz uma citação literal (marcadores `[T#]`, `[TACO]`, `[GRAFO]` e `[CONTEXTO]`), e a checagem remove a frase cuja citação não existe no material entregue. Citação inválida vira lacuna.
 - O agente de **Saúde Física** reaproveita o subgrafo sem TACO nem grafo, com o guardrail da Lei 9.696/1998 e o filtro de relevância ligado.
-- O agente de **Estudos** não tem fontes aprovadas e responde sempre com "não sei".
+- O agente de **Estudos** usa só as fontes de Estudos aprovadas, sem reranker nem filtro de relevância, e ainda não está no App.
 
 A busca em si está em [Corpus e busca](corpus.md).
 

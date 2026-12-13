@@ -20,7 +20,7 @@
 
     Área do usuário com os agentes de **Nutrição**, **Saúde Física** e **Estudos**.
 
-    Estratégia: prototipar uma área primeiro e ampliar depois. Nutrição e Saúde Física estão no ar; Estudos tem agente no backend, mas ainda sem fontes aprovadas.
+    Estratégia: prototipar uma área primeiro e ampliar depois. Nutrição e Saúde Física estão no ar; Estudos tem agente no backend, com fontes aprovadas, mas ainda não está no App.
 
 === "Backlog"
 

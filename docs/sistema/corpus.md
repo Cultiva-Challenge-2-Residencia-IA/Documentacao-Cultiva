@@ -22,7 +22,7 @@ O portão de aprovação deixa entrar no índice **só** fontes `aprovado`. O co
 
 ### Tamanho do corpus
 
-Nutrição e Saúde Física têm fontes aprovadas e Trechos no índice. Estudos tem só candidatas pendentes, sem Trechos. A contagem atual de fontes e de Trechos está em [`corpus/manifest.yaml`](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/blob/main/corpus/manifest.yaml) e nos relatórios de cada área. Licenças restritivas ou `pendente` seguem o aceite de risco registrado nas [decisões](../decisoes.md) e não bloqueiam o uso acadêmico.
+Nutrição, Saúde Física e Estudos têm fontes aprovadas e Trechos no índice. Estudos ainda tem também candidatas pendentes, que ficam fora do índice até a aprovação. A contagem atual de fontes e de Trechos está em [`corpus/manifest.yaml`](https://github.com/Cultiva-Challenge-2-Residencia-IA/CultivaProjetoFase1/blob/main/corpus/manifest.yaml) e nos relatórios de cada área. Licenças restritivas ou `pendente` seguem o aceite de risco registrado nas [decisões](../decisoes.md) e não bloqueiam o uso acadêmico.
 
 !!! info "Índice novo a cada mudança"
     Mudar Trechos, modelo de embeddings, prefixos ou parâmetros do HNSW gera uma coleção nova no ChromaDB. Os vetores vêm de um cache por modelo e texto, então só Trechos novos ou alterados são recalculados. Indexar tudo em CPU é lento, e na VPS a indexação estourou a memória, por isso o índice é calculado fora dela.
