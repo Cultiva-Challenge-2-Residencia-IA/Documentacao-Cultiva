@@ -1,0 +1,212 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Visão geral: onde cada parte roda",
+  "locale": "pt-BR",
+  "output": "01-visao-geral.html",
+  "quality_profile": "showcase",
+  "translations": {
+   "legend.title": "Legenda"
+  },
+  "legend": {
+   "mode": "auto",
+   "entries": {
+    "frontend": {
+     "label": "App"
+    },
+    "backend": {
+     "label": "Serviço nosso"
+    },
+    "database": {
+     "label": "Dados"
+    },
+    "cloud": {
+     "label": "Serviço de terceiro"
+    },
+    "external": {
+     "label": "Fora do sistema"
+    }
+   }
+  }
+ },
+ "layout": {
+  "mode": "grid",
+  "cols": 4,
+  "gapX": 90,
+  "gapY": 90
+ },
+ "components": [
+  {
+   "id": "pessoa",
+   "type": "external",
+   "label": "Pessoa",
+   "sublabel": "celular ou navegador",
+   "icon": "person",
+   "row": 1,
+   "col": 0
+  },
+  {
+   "id": "app",
+   "type": "frontend",
+   "label": "App CULTIVA",
+   "sublabel": "Android (APK) e web (PWA)",
+   "row": 1,
+   "col": 1
+  },
+  {
+   "id": "supabase",
+   "type": "database",
+   "label": "Supabase",
+   "sublabel": "login e dados",
+   "row": 0,
+   "col": 1
+  },
+  {
+   "id": "api",
+   "type": "backend",
+   "label": "API de IA",
+   "sublabel": "chat e agentes",
+   "row": 1,
+   "col": 2
+  },
+  {
+   "id": "disco",
+   "type": "database",
+   "label": "SQLite e ChromaDB",
+   "sublabel": "conversas e índice",
+   "row": 2,
+   "col": 2
+  },
+  {
+   "id": "ollama",
+   "type": "backend",
+   "label": "Ollama",
+   "sublabel": "gemma",
+   "row": 1,
+   "col": 3
+  },
+  {
+   "id": "deepseek",
+   "type": "external",
+   "label": "DeepSeek",
+   "sublabel": "IA externa, opcional",
+   "row": 0,
+   "col": 2
+  },
+  {
+   "id": "langfuse",
+   "type": "cloud",
+   "label": "Langfuse",
+   "sublabel": "só metadados",
+   "row": 0,
+   "col": 3
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "Nossa VPS",
+   "wraps": [
+    "api",
+    "disco"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "PC com GPU",
+   "wraps": [
+    "ollama"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "Fora da nossa infraestrutura",
+   "wraps": [
+    "supabase",
+    "deepseek",
+    "langfuse"
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "pessoa-app",
+   "from": "pessoa",
+   "to": "app",
+   "label": "usa"
+  },
+  {
+   "id": "app-supabase",
+   "from": "app",
+   "to": "supabase",
+   "label": "login e dados"
+  },
+  {
+   "id": "app-api",
+   "from": "app",
+   "to": "api",
+   "label": "pergunta (HTTPS + JWT)",
+   "variant": "emphasis"
+  },
+  {
+   "id": "api-supabase",
+   "from": "api",
+   "to": "supabase",
+   "label": "valida o JWT",
+   "variant": "security"
+  },
+  {
+   "id": "api-disco",
+   "from": "api",
+   "to": "disco",
+   "label": "grava"
+  },
+  {
+   "id": "api-ollama",
+   "from": "api",
+   "to": "ollama",
+   "label": "IA do Cultiva"
+  },
+  {
+   "id": "api-deepseek",
+   "from": "api",
+   "to": "deepseek",
+   "label": "só se escolher",
+   "variant": "dashed"
+  },
+  {
+   "id": "api-langfuse",
+   "from": "api",
+   "to": "langfuse",
+   "label": "metadados",
+   "variant": "dashed",
+   "fromSide": "top",
+   "toSide": "bottom"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "emerald",
+   "title": "IA do Cultiva",
+   "items": [
+    "Nada sai da nossa infraestrutura"
+   ]
+  },
+  {
+   "dot": "amber",
+   "title": "IA externa",
+   "items": [
+    "Só com a escolha da pessoa",
+    "Pedido e contexto mascarados"
+   ]
+  },
+  {
+   "dot": "cyan",
+   "title": "Langfuse",
+   "items": [
+    "Só metadados; texto só se a pessoa compartilhar"
+   ]
+  }
+ ]
+}

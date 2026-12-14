@@ -1,0 +1,169 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Dados e privacidade: onde cada coisa fica",
+  "locale": "pt-BR",
+  "translations": {
+   "legend.title": "Legenda"
+  },
+  "output": "08-dados-e-privacidade.html",
+  "quality_profile": "showcase",
+  "legend": {
+   "mode": "auto",
+   "entries": {
+    "database": {
+     "label": "Dados"
+    },
+    "backend": {
+     "label": "Serviço nosso"
+    },
+    "cloud": {
+     "label": "Serviço de terceiro"
+    },
+    "external": {
+     "label": "Fora do sistema"
+    },
+    "frontend": {
+     "label": "App"
+    }
+   }
+  }
+ },
+ "layout": {
+  "mode": "grid",
+  "cols": 4,
+  "gapX": 70,
+  "gapY": 80,
+  "cellW": 190,
+  "cellH": 66
+ },
+ "components": [
+  {
+   "id": "s",
+   "type": "database",
+   "label": "Supabase",
+   "row": 0,
+   "col": 0,
+   "sublabel": "checkins, tasks, notes, messages",
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "lf",
+   "type": "cloud",
+   "label": "Langfuse",
+   "row": 0,
+   "col": 2,
+   "sublabel": "só metadados",
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "ds",
+   "type": "external",
+   "label": "DeepSeek",
+   "row": 0,
+   "col": 3,
+   "sublabel": "pedido mascarado, se escolher",
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "app",
+   "type": "frontend",
+   "label": "App CULTIVA",
+   "row": 1,
+   "col": 0,
+   "sublabel": "consentimentos no Perfil",
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "api",
+   "type": "backend",
+   "label": "API de IA",
+   "row": 1,
+   "col": 2,
+   "sublabel": "valida o JWT; conversa de uma pessoa",
+   "size": [
+    190,
+    66
+   ]
+  },
+  {
+   "id": "db",
+   "type": "database",
+   "label": "SQLite da API",
+   "row": 2,
+   "col": 2,
+   "sublabel": "conversas, fatos, lacunas",
+   "size": [
+    190,
+    66
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "Fora da nossa infraestrutura",
+   "wraps": [
+    "s",
+    "lf",
+    "ds"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "Nossa VPS",
+   "wraps": [
+    "api",
+    "db"
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "app-s",
+   "from": "app",
+   "to": "s",
+   "label": "registros e mensagens"
+  },
+  {
+   "id": "app-api",
+   "from": "app",
+   "to": "api",
+   "label": "HTTPS, JWT",
+   "variant": "emphasis"
+  },
+  {
+   "id": "api-db",
+   "from": "api",
+   "to": "db",
+   "label": "grava, mascarado"
+  },
+  {
+   "id": "api-lf",
+   "from": "api",
+   "to": "lf",
+   "label": "metadados",
+   "variant": "dashed"
+  },
+  {
+   "id": "api-ds",
+   "from": "api",
+   "to": "ds",
+   "label": "só se escolher",
+   "variant": "dashed"
+  }
+ ]
+}
