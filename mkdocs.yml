@@ -115,9 +115,11 @@ nav:
       - Semana 3 (LLM x RAG): entregas/semana-3.md
       - Entrega multimodal: entregas/multimodal.md
       - Escolha do modelo local: qualidade/modelo-local.md
+  - Métricas:
+      - Painel de métricas: painel-de-metricas.md
+      - Métricas de Sucesso: metricas.md
   - Qualidade:
       - Riscos: riscos.md
-      - Métricas de Sucesso: metricas.md
   - Decisões:
       - Registro de decisões: decisoes.md
       - Guiding Questions: guiding-questions.md

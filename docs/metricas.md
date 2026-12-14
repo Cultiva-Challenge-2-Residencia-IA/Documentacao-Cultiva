@@ -1,6 +1,6 @@
 # Métricas de sucesso
 
-As metas serão definidas antes da avaliação final. Todo resultado deve informar o período de coleta e a quantidade de participantes ou respostas avaliadas.
+As metas serão definidas antes da avaliação final. Os números já medidos dos requisitos técnicos estão no [Painel de métricas](painel-de-metricas.md). Todo resultado deve informar o período de coleta e a quantidade de participantes ou respostas avaliadas.
 
 ## Uso e hábito
 

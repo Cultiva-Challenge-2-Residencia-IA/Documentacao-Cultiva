@@ -64,6 +64,7 @@ Os valores medidos mudam a cada ciclo, então não ficam aqui. Cada um tem a fon
 
 | O que | Onde |
 |---|---|
+| Todas as metas, com o número medido e a situação | [Painel de métricas](../painel-de-metricas.md) |
 | Escolha do modelo local | [Escolha do modelo local](../qualidade/modelo-local.md) (retrato de 19/11/2026) |
 | Fundamentação das respostas (RNF27) | `eval/fundamentacao/` |
 | Risco e sinais de alerta | `eval/risco/` e `eval/alerta/` |
